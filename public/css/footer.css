@@ -5,9 +5,9 @@
   overflow: clip;
   background: var(--black);
   color: var(--white);
-  /* design: 380px empty black above the heading, section ends at the portrait bottom */
+  /* design: empty black above heading, section ends at portrait bottom; padding tuned so buttons & copy clear δS=0 */
   height: calc(964 * var(--fu));
-  padding-top: calc(379 * var(--fu));
+  padding-top: calc(240 * var(--fu));
 }
 .footer__art {
   position: absolute; left: 50%; bottom: 0;
@@ -31,27 +31,27 @@
   max-width: var(--maxw); margin-inline: auto;
   padding-inline: calc(59 * var(--fu)) calc(45 * var(--fu));
 }
-.footer__left { width: calc(385 * var(--fu)); min-width: calc(340 * var(--u)); }
+.footer__left { width: calc(385 * var(--fu)); min-width: calc(340 * var(--fu)); }
 .footer__title {
   font-family: var(--font-display); font-weight: 600;
   font-size: var(--fs-footer-title); line-height: 1.26;
 }
-.footer__text { margin-top: calc(14 * var(--u)); font-size: var(--fs-body); line-height: 1.22; }
-.footer__actions { display: flex; gap: calc(15 * var(--u)); margin-top: calc(34 * var(--u)); }
+.footer__text { margin-top: calc(14 * var(--fu)); font-size: var(--fs-body); line-height: 1.22; }
+.footer__actions { display: flex; gap: calc(15 * var(--fu)); margin-top: calc(28 * var(--fu)); }
 .footer__btn {
   display: inline-flex; align-items: center; justify-content: center;
-  height: calc(44.6 * var(--u)); padding: 0 calc(36 * var(--u));
+  height: calc(44.6 * var(--fu)); min-height: 44px; padding: 0 calc(36 * var(--fu));
   border: 1px solid var(--white);
   font-weight: 500; font-size: var(--fs-small); white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .footer__btn--solid { background: var(--white); color: var(--black); }
-.footer__btn--line { padding-inline: calc(30 * var(--u)); }
+.footer__btn--line { padding-inline: calc(30 * var(--fu)); }
 .footer__btn:focus-visible, .footer__social a:focus-visible { outline-color: var(--white); }
-.footer__copy { margin-top: calc(43 * var(--u)); text-align: center; font-size: var(--fs-btn); line-height: 1.2; }
+.footer__copy { margin-top: calc(32 * var(--fu)); text-align: left; font-size: var(--fs-btn); line-height: 1.2; }
 
 .footer__social { list-style: none; padding: 0; margin: 0; margin-top: 3px; }
-.footer__social li + li { margin-top: calc(29 * var(--u)); }
+.footer__social li + li { margin-top: calc(29 * var(--fu)); }
 .footer__social a {
   display: grid; grid-template-columns: calc(198 * var(--fu)) auto; align-items: baseline;
   font-size: var(--fs-lead); line-height: 1.22; white-space: nowrap;
