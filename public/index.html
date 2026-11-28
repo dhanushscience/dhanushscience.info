@@ -1281,7 +1281,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
     gate.classList.add('gone');
     document.documentElement.classList.remove('gated');
     introStart = performance.now() + 50;  // audio is scheduled 50ms ahead; keep them in step
-    if (reduced) skipIntro(); else sfx.intro(traces);
+    // the logo draw plays even under reduced motion: it's a stroke drawn in place (no zoom or travel), and
+    // skipping it left those users with sound but no picture (many laptops/phones report reduced motion)
+    sfx.intro(traces);
   }
   $('enterSound').addEventListener('click', enter);
   snd.addEventListener('click', e => {
