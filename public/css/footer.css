@@ -1,6 +1,6 @@
 /* Footer: continues the black conversation area. --u scales the 1440 design down on narrower screens. */
 .footer {
-  --fu: calc(min(100vw, 1920px) / 1440);  /* shrinks below 1440, grows to 1920 */
+  --fu: min(calc(min(100vw, 1920px) / 1440), max(calc((100svh - 48px) / 812), 0.55px));  /* capped by viewport height on desktop so portrait never crops against top bar */
   position: relative;
   overflow: clip;
   background: var(--black);
@@ -62,7 +62,7 @@
 }
 
 @media (max-width: 768px) {
-  .footer { height: auto; padding: 48px var(--gutter) 0; display: flex; flex-direction: column; }
+  .footer { --fu: calc(min(100vw, 1920px) / 1440); height: auto; padding: 48px var(--gutter) 0; display: flex; flex-direction: column; }
   .footer__content { order: 1; flex-direction: column; gap: 0; padding: 0; width: 100%; }
   .footer__left { display: contents; }
   .footer__title { order: 1; } .footer__text { order: 2; } .footer__actions { order: 3; margin-bottom: 32px; }
