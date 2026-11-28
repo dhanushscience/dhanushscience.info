@@ -1,3 +1,4 @@
+# All crawlers, including AI/answer-engine bots (GPTBot, ClaudeBot, PerplexityBot, Google-Extended...), are welcome.
 User-agent: *
 Allow: /
 

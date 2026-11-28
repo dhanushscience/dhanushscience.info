@@ -1,0 +1,77 @@
+/* Shared chrome for the Astro pages (blog, posts, 404): header, iridescent rule, themed images, footer join.
+   Sizes are the Figma BLOG / 404 frames at 1440, scaled with --u. */
+
+/* same reset as the home page (inline in public/index.html) */
+* { margin: 0; box-sizing: border-box; }
+
+.site-header {
+  display: flex; align-items: center;
+  max-width: var(--maxw); margin-inline: auto;
+  height: calc(117 * var(--u));
+  padding: 0 calc(27 * var(--u)) 0 calc(92 * var(--u));
+}
+.site-header__logo { display: block; flex: none; }
+.site-header__logo img { height: calc(78 * var(--u)); width: auto; }
+.site-header__nav {
+  display: flex; gap: calc(52 * var(--u)); margin-left: auto;
+  font-family: var(--font-brand); font-size: var(--fs-nav); line-height: calc(44 * var(--u));
+}
+.site-header__nav a { color: var(--fg); transition: color var(--dur-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .site-header__nav a:hover { color: var(--accent); } }
+
+.theme-toggle {
+  margin-left: calc(37 * var(--u)); width: calc(44 * var(--u)); height: calc(44 * var(--u));
+  min-width: 44px; min-height: 44px;
+  display: grid; place-items: center; color: var(--fg);
+}
+.theme-toggle svg { grid-area: 1 / 1; transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.icon-moon { opacity: 0; transform: rotate(-90deg); }
+html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg); }
+html[data-theme="dark"] .icon-moon { opacity: 1; transform: none; }
+
+.site-line { height: calc(5 * var(--u)); min-height: 3px; }
+
+/* light/dark image pairs (src/themed.ts) */
+:root[data-theme="dark"] .only-light, :root:not([data-theme="dark"]) .only-dark { display: none; }
+
+/* Blog footer (Figma blog frame at 1440, --fu scales it): Back to Top above a black band; the head cut-out rises above the band's top edge. */
+.bfoot { --fu: calc(min(100vw, 1920px) / 1440); position: relative; margin-top: calc(24 * var(--fu)); }
+.bfoot__top { max-width: var(--maxw); margin-inline: auto; padding: 0 calc(160 * var(--fu)) calc(34 * var(--fu)) 0; text-align: right; }
+.bfoot__totop { font-size: var(--fs-lead); line-height: 1.22; color: var(--fg); display: inline-block; padding-block: 10px; }
+.bfoot__band { position: relative; height: calc(385 * var(--fu)); background: var(--black); color: var(--white); }
+.bfoot__portrait { position: absolute; left: 50%; bottom: 0; width: calc(1290 * var(--fu)); max-width: none; height: auto; transform: translateX(calc(-50% - 30 * var(--fu))); pointer-events: none; }
+.bfoot__content { position: relative; z-index: 1; display: flex; justify-content: space-between; max-width: var(--maxw); margin-inline: auto; padding: calc(95 * var(--fu)) calc(70 * var(--fu)) 0 calc(82 * var(--fu)); }
+.bfoot__left { display: flex; flex-direction: column; align-items: flex-start; }
+.bfoot__note { position: relative; margin-bottom: calc(26 * var(--fu)); font: 400 calc(28 * var(--fu)) / 1.2 "Nanum Pen Script", var(--font-body); color: var(--contrast); white-space: nowrap; }
+.bfoot__note svg { position: absolute; left: calc(150 * var(--fu)); bottom: calc(2 * var(--fu)); width: calc(210 * var(--fu)); height: auto; color: var(--white); overflow: visible; }
+.bfoot__title { font: 600 var(--fs-footer-title) / 1.26 var(--font-display); }
+.bfoot__btn { display: inline-flex; align-items: center; justify-content: center; height: calc(44.6 * var(--fu)); min-height: 44px; margin-top: calc(12 * var(--fu)); padding: 0 calc(36 * var(--fu)); background: var(--white); color: var(--black); border: 1px solid var(--white); font-weight: 500; font-size: var(--fs-small); white-space: nowrap; }
+.bfoot__totop:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bfoot__btn:focus-visible, .bfoot__social a:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.bfoot__copy { margin-top: calc(48 * var(--fu)); font-size: var(--fs-btn); line-height: 1.2; }
+.bfoot__social { list-style: none; padding: 0; margin: calc(8 * var(--fu)) 0 0; }
+.bfoot__social li + li { margin-top: calc(29 * var(--fu)); }
+.bfoot__social a { display: grid; grid-template-columns: calc(192 * var(--fu)) auto; align-items: baseline; font-size: var(--fs-lead); line-height: 1.22; white-space: nowrap; color: var(--white); }
+.bfoot__handle { color: var(--muted); transition: color var(--dur-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .bfoot__social a:hover .bfoot__handle { color: var(--white); } .bfoot__totop:hover { color: var(--accent); } }
+
+@media (max-width: 768px) {
+  .site-header { height: 72px; padding: 0 8px 0 16px; }
+  .site-header__logo img { height: 48px; }
+  .site-header__nav { gap: 18px; font-size: 12px; line-height: 44px; }
+  .theme-toggle { margin-left: 6px; }
+  .bfoot { margin-top: 0; }
+  /* phones: text first, the head cut-out closes the footer at the bottom (user request) */
+  .bfoot__top { padding: 0 var(--gutter) 24px; }
+  .bfoot__band { height: auto; display: flex; flex-direction: column; padding-bottom: 0; }
+  .bfoot__portrait { position: relative; left: auto; bottom: auto; display: block; width: 100%; transform: none; margin-top: 40px; order: 2; }
+  .bfoot__content { flex-direction: column; gap: 32px; padding: 40px var(--gutter) 0; order: 1; width: 100%; }
+  .bfoot__note { font-size: 24px; margin-bottom: 12px; }
+  .bfoot__note svg { display: none; }
+  .bfoot__title { font-size: 24px; }
+  .bfoot__btn { margin-top: 12px; }
+  .bfoot__copy { margin-top: 32px; font-size: 16px; }
+  .bfoot__social a { grid-template-columns: 9em auto; font-size: 18px; }
+  .bfoot__social li + li { margin-top: 12px; }
+}
+}

@@ -1,0 +1,105 @@
+/* Project section — Figma 68:4, y 972–2249 */
+.project { padding-block: calc(72 * var(--u)) calc(82 * var(--u)); }
+.project__head { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(32 * var(--u)); }
+.project__intro { width: calc(465 * var(--u)); max-width: 100%; margin: calc(24 * var(--u)) calc(14 * var(--u)) 0 0; text-align: right; font-size: var(--fs-body); line-height: 1.22; }
+
+.project__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(35 * var(--u)) calc(30 * var(--u));
+  grid-template-rows: calc(405 * var(--u)); grid-auto-rows: calc(306 * var(--u));
+  margin-top: calc(67 * var(--u));
+}
+
+.card { position: relative; background: var(--card); padding: calc(51 * var(--u)) calc(12 * var(--u)) 0 calc(47 * var(--u)); }
+.card__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-card-title); line-height: 1.2; }
+.card__text { margin-top: calc(9 * var(--u)); max-width: calc(338 * var(--u)); font-size: var(--fs-body); line-height: calc(22 * var(--u)); }
+.card:has(.card__art) { padding-top: calc(115 * var(--u)); }
+.card:has(.card__art) .card__text { max-width: calc(314 * var(--u)); }
+.card:has(img[src$="passvault.webp"]) .card__text { max-width: calc(278 * var(--u)); }
+.card.spectra { padding-top: calc(80 * var(--u)); }
+.card.spectra .card__text { margin-top: calc(24 * var(--u)); max-width: calc(201 * var(--u)); }
+.card--invert { background: var(--invert-bg); color: var(--invert-fg); }
+.gh {
+  position: absolute; left: calc(40 * var(--u)); bottom: calc(33 * var(--u)); width: calc(322 * var(--u)); max-width: calc(100% - calc(80 * var(--u))); height: calc(47 * var(--u));
+  display: flex; align-items: center; justify-content: center;
+  background: var(--invert-fg); color: var(--invert-bg); border: 1px solid var(--invert-fg);
+  font-weight: 600; font-size: var(--fs-small); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.gh:active { transform: scale(0.98); }
+
+/* product drawings: light-grey line art placed per the Figma layout, title/text sit above */
+.card__art { position: absolute; height: auto; z-index: 0; pointer-events: none; transition: transform var(--dur-base) var(--ease-out); }
+.card > .card__title, .card > .card__text { position: relative; z-index: 1; }
+img[src$="spectra.webp"].card__art { width: calc(183 * var(--u)); right: 0; top: calc(50% - 151 * var(--u)); }
+img[src$="percept.webp"].card__art { width: calc(284 * var(--u)); left: calc(66 * var(--u)); top: calc(16 * var(--u)); }
+img[src$="passvault.webp"].card__art { width: calc(318 * var(--u)); left: calc(42 * var(--u)); top: calc(20 * var(--u)); }
+img[src$="synapse.webp"].card__art { width: calc(279 * var(--u)); left: calc(89 * var(--u)); top: calc(16 * var(--u)); }
+img[src$="lane.webp"].card__art { width: calc(206 * var(--u)); right: calc(56 * var(--u)); top: calc(10 * var(--u)); }
+img[src$="jiva.webp"].card__art { width: calc(179 * var(--u)); right: calc(54 * var(--u)); top: calc(20 * var(--u)); }
+:root[data-theme="dark"] .card__art { filter: invert(1); mix-blend-mode: screen; opacity: .7; }
+
+/* OASIS */
+.oasis { grid-column: span 2; align-self: end; height: calc(400 * var(--u)); padding: calc(49 * var(--u)) 0 0 calc(55 * var(--u)); }
+.oasis__line { position: absolute; left: 0; right: 0; top: calc(-5 * var(--u)); height: calc(5 * var(--u)); transform-origin: left; }
+.oasis__title { line-height: 0; }
+.oasis__logo { width: calc(152 * var(--u)); height: auto; }
+.oasis .card__text { margin-top: calc(28 * var(--u)); max-width: calc(455 * var(--u)); }
+.oasis__actions { position: absolute; left: calc(55 * var(--u)); bottom: calc(50 * var(--u)); display: flex; gap: calc(20 * var(--u)); }
+.oasis__actions .btn { height: calc(69 * var(--u)); padding: 0 calc(30 * var(--u)); gap: calc(12 * var(--u)); }
+.oasis__actions .btn--solid { width: calc(225 * var(--u)); }
+.oasis__actions .btn--accent { width: calc(240 * var(--u)); }
+/* bigger than Figma so it reads as coming out of the box (user); bottom stays 24u above the card's bottom */
+.oasis__device { position: absolute; right: calc(45 * var(--u)); top: calc(-62 * var(--u)); width: calc(262 * var(--u)); height: auto; z-index: 2; transition: transform var(--dur-base) var(--ease-out); }
+
+/* hover: inset accent border fades in, device lifts */
+.card::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--accent); opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover::after { opacity: 1; }
+  .oasis:hover .oasis__device { transform: translateY(-6px); }
+  .card:hover .card__art { transform: translateY(-5px); }
+}
+
+/* demo dialog */
+.demo-dialog { border: 0; padding: 0; background: transparent; color: var(--white); width: min(1100px, calc(100vw - 32px)); max-width: none; max-height: none; overflow: visible; margin: auto; }
+.demo-dialog::backdrop { background: rgb(11 12 14 / 0.88); }
+.demo-dialog__frame { aspect-ratio: 16 / 9; width: 100%; background: var(--black); }
+.demo-dialog__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.demo-dialog__close { position: absolute; top: -48px; right: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--white); }
+
+/* tablet: 2 columns, OASIS spans both */
+@media (max-width: 1099px) {
+  .project { padding-block: 56px 64px; }
+  .project__grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: auto; gap: 24px; margin-top: 56px; }
+  .oasis { grid-column: 1 / -1; margin-top: 52px; align-self: stretch; }
+  .card:has(.card__art) { padding-top: 115px; }
+  .card.spectra { padding-top: 80px; min-height: 340px; }
+  .card.spectra .card__text { margin-top: 24px; }
+  .card { padding-bottom: 40px; min-height: 306px; }
+  .card--invert { padding-bottom: 120px; }
+}
+/* mobile: 1 column */
+@media (max-width: 768px) {
+  .project { padding-block: 40px 48px; }
+  .project__head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .project__intro { text-align: left; margin: 0; width: auto; }
+  .project__grid { grid-template-columns: 1fr; margin-top: 32px; gap: 20px; }
+  .card { padding: 32px 24px 32px; min-height: 0; }
+  .card:has(.card__art) { padding-top: 32px; min-height: 190px; }
+  .card:has(.card__art) .card__text, .card:has(img[src$="passvault.webp"]) .card__text { max-width: none; }
+  .card.spectra { padding-top: 48px; min-height: 360px; }
+  .card.spectra .card__text { max-width: 55%; }
+  /* drawings: top-right, partly behind the title/text */
+  .card__art { left: auto !important; right: 20px !important; top: 12px !important; width: 54% !important; max-width: none; }
+  img[src$="spectra.webp"].card__art { width: 46% !important; right: 0 !important; top: 24px !important; }
+  img[src$="lane.webp"].card__art, img[src$="jiva.webp"].card__art { width: 46% !important; }
+  .card:has(.card__art) .card__text { margin-top: 12px; }
+  /* taller drawings: keep the text clear of them */
+  .card:has(img[src$="synapse.webp"], img[src$="lane.webp"], img[src$="jiva.webp"]) .card__text { margin-top: 44px; }
+  .card.spectra .card__text { margin-top: 24px; }
+  .card--invert { padding-bottom: 104px; }
+  .gh { left: 24px; right: 24px; width: auto; max-width: none; }
+  .oasis { height: auto; margin-top: 70px; padding: 32px 24px; }
+  .oasis__device { width: 140px; right: 20px; top: -50px; }
+  .oasis .card__text { margin-top: 104px; }
+  .oasis__actions { position: static; flex-direction: column; margin-top: 28px; gap: 12px; }
+  .oasis__actions .btn, .oasis__actions .btn--solid, .oasis__actions .btn--accent { width: 100%; height: 56px; }
+}

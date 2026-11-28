@@ -21,3 +21,8 @@ Thumbs.db
 # design reference images (not part of the site)
 INSPIRATION.png
 MAIN_UI.png
+
+# design sources (mock, Figma exports, font originals) - never deployed
+private/
+.impeccable/hook.cache.json
+public/_preview-*.html
