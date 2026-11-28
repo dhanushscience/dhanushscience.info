@@ -12,7 +12,7 @@ export async function GET({ site }: APIContext) {
     })
     .join('');
   return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Dhanush Science Blog</title><link>${new URL('/blog/', site)}</link><description>Notes and write-ups on embedded systems, AI, connected devices and building Project OASIS.</description><language>en</language>${items}</channel></rss>`,
+    `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Dhanush Science Logbook</title><link>${new URL('/blog/', site)}</link><description>I write what I am learning, building, breaking, questioning, skills I have developed, and perspectives I have formed along the way.</description><language>en</language>${items}</channel></rss>`,
     { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } },
   );
 }

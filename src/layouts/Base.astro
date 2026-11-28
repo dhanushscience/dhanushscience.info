@@ -1,9 +1,9 @@
 ---
 interface Props {
-  title: string; description: string; active?: 'blog'; image?: string; type?: 'website' | 'article';
-  noindex?: boolean; published?: Date; jsonLd?: object[];
+  title: string; description: string; image?: string; type?: 'website' | 'article';
+  noindex?: boolean; published?: Date; jsonLd?: object[]; footer?: boolean;
 }
-const { title, description, active, image = '/og-default.png', type = 'website', noindex = false, published, jsonLd = [] } = Astro.props;
+const { title, description, image = '/og-default.jpg', type = 'website', noindex = false, published, jsonLd = [], footer = true } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const img = new URL(image, Astro.site);
 ---
@@ -16,9 +16,8 @@ const img = new URL(image, Astro.site);
 <meta name="description" content={description}>
 <meta name="author" content="Dhanush S.">
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
-<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href={url}>
-<link rel="alternate" type="application/rss+xml" title="Dhanush Science blog" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Dhanush Science Logbook" href="/rss.xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta property="og:site_name" content="Dhanush Science">
 <meta property="og:locale" content="en_IN">
@@ -27,6 +26,9 @@ const img = new URL(image, Astro.site);
 <meta property="og:description" content={description}>
 <meta property="og:url" content={url}>
 <meta property="og:image" content={img}>
+<meta property="og:image:alt" content="Dhanush Science">
+<meta name="theme-color" content="#F6F7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
 {published && <meta property="article:published_time" content={published.toISOString()} />}
 {published && <meta property="article:author" content="Dhanush S." />}
 <meta name="twitter:card" content="summary_large_image">
@@ -34,39 +36,63 @@ const img = new URL(image, Astro.site);
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={img}>
 {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
-<link rel="icon" href="/now/delta.svg" type="image/svg+xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!-- theme before first paint: saved choice, else the system setting (same as public/index.html) -->
+<script is:inline>(function(){var t;try{t=localStorage.getItem('ds-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script is:inline>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Sora:wght@400;600;700&family=Nanum+Pen+Script&display=swap">
+<link rel="preload" href="/fonts/Nebula-Regular.otf" as="font" type="font/otf" crossorigin>
+<slot name="head" />
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/menu.css">
+<link rel="stylesheet" href="/css/site-pages.css">
 </head>
-<body>
-<aside class="rail" aria-label="Site navigation">
-  <button class="theme" type="button" aria-label="Toggle light and dark theme">
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6.100 6.100l2.800 2.800M23.100 23.100l2.800 2.800M6.100 25.900l2.800-2.800M23.100 8.900l2.800-2.800"/></svg>
-  </button>
-  <nav class="rail-nav">
-    <a href="/#projects"><span>Work</span></a>
-    <a href="/#interests"><span>About</span></a>
-    <a href="/#ask"><span>Talk</span></a>
-    <a href="/blog/" class:list={{ active: active === 'blog' }} aria-current={active === 'blog' ? 'page' : undefined}><span>Blog</span></a>
+<body class="site-page">
+<header class="site-header">
+  <a class="site-header__logo" href="/" aria-label="Dhanush Science, home">
+    <img src="/img/logo-chrome.webp" width="118" height="186" alt="">
+  </a>
+  <nav class="site-header__nav" aria-label="Main">
+    <a href="/">HOME</a>
+    <a href="/#about">ABOUT</a>
+    <a href="/#project">PROJECT</a>
   </nav>
-  <slot name="bar" />
-  <a class="rail-me" href="/" aria-label="Dhanush Science, home"><span class="mark"><img src="/now/delta.svg" alt="" width="40" height="64"></span><b>Dhanush<br>Science</b></a>
-  <div class="ticks" aria-hidden="true"></div>
-  <div class="ticks-focus" aria-hidden="true"></div>
-  <span class="rail-ind" aria-hidden="true"></span>
-  <div class="ticks-fill" aria-hidden="true"></div>
-</aside>
-<main><div class="wrap page"><slot /></div></main>
-<script is:inline src="/site.js"></script>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+    <svg class="icon-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    <svg class="icon-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7z"/></svg>
+  </button>
+</header>
+<div class="site-line iridescent" aria-hidden="true"></div>
+
+<main id="main"><slot /></main>
+
+{footer && (
+<footer id="contact" class="bfoot">
+  <div class="bfoot__top"><a class="bfoot__totop" href="#top" id="to-top">[ Back to Top ]</a></div>
+  <div class="bfoot__band">
+    <img class="bfoot__portrait" src="/img/footer-top.webp" srcset="/img/footer-top.webp 1x, /img/footer-top@2x.webp 2x" width="1290" height="441" alt="" loading="lazy" decoding="async">
+    <div class="bfoot__content">
+      <div class="bfoot__left">
+        <p class="bfoot__note" aria-hidden="true">
+          <span>The reason: this blogs exists</span>
+          <svg viewBox="0 0 210 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 55C20 8 100 -4 150 40c12 12 22 24 36 38"/><path d="M162 62l24 16-20 12"/></svg>
+        </p>
+        <h2 class="bfoot__title">Let’s talk.</h2>
+        <a class="bfoot__btn" href="mailto:dhanushscience@proton.me?subject=Hello%20Dhanush">Send a Message</a>
+        <p class="bfoot__copy">© 2026 Dhanush Science</p>
+      </div>
+      <ul class="bfoot__social">
+        <li><a href="https://github.com/dhanushscience" target="_blank" rel="noopener"><span>[ GitHub ]</span><span class="bfoot__handle">dhanushscience</span></a></li>
+        <li><a href="https://www.linkedin.com/in/dhanushscience/" target="_blank" rel="noopener"><span>[ LinkedIn]</span><span class="bfoot__handle">in/dhanushscience</span></a></li>
+        <li><a href="https://www.youtube.com/@dhanushscience" target="_blank" rel="noopener"><span>[ YouTube ]</span><span class="bfoot__handle">@dhanushscience</span></a></li>
+        <li><a href="https://www.instagram.com/dhanushscience/" target="_blank" rel="noopener"><span>[ Instagram ]</span><span class="bfoot__handle">@dhanushscience</span></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+)}
+<script is:inline>document.getElementById('to-top')?.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});</script>
+<script is:inline src="/js/main.js" defer></script>
 </body>
 </html>
-
-<style is:global>
-/* fainter grid than the home page, so it never competes with reading */
-html:root{--grid:rgba(0,0,0,.022)}
-html:root[data-theme=dark]{--grid:rgba(255,255,255,.018)}
-.wrap.page{margin-inline:0;max-width:1400px;padding-block:clamp(28px,5vw,64px) clamp(48px,7vw,96px)}
-</style>

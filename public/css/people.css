@@ -1,0 +1,53 @@
+/* People — heading + 5 fanned cards. The section's bottom edge clips the cards (they run into the black
+   section below in the design), so no z-index coordination with the next section is needed. */
+.people {
+  position: relative;
+  padding-top: clamp(48px, 7.15vw, calc(103 * var(--u)));   /* manifesto bottom → heading */
+  overflow: hidden;
+}
+.people__title {
+  text-align: center; padding-inline: var(--gutter);
+  font-family: var(--font-display); font-weight: 600;
+  font-size: var(--fs-people); line-height: 1.25;
+}
+.people__fan {
+  position: relative; max-width: var(--maxw); margin: clamp(28px, 4.42vw, calc(64 * var(--u))) auto 0;
+  aspect-ratio: 1440 / 378.4;               /* fan top → cut line at the next section */
+}
+.pcard {
+  position: absolute; margin: 0;
+  left: calc(var(--cx) - var(--w) / 2); top: var(--top); width: var(--w);
+  aspect-ratio: var(--ar);
+  transform: rotate(var(--rot));
+  transition: translate var(--dur-base) var(--ease-out);
+}
+.pcard img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: calc(10 * var(--u)); }
+.pcard__name { /* sits on the card's top edge and rotates with it, so the names trace the fan's arc */
+  position: absolute; left: 0; right: 0; bottom: 100%; padding-bottom: 10px; text-align: center; pointer-events: none;
+  font: 600 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--fg); white-space: nowrap;
+  opacity: 0; transform: translateY(6px); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+/* small screens overlap the cards too much for a name to fit above each one */
+@media (hover: none), (pointer: coarse), (max-width: 768px) { .pcard__name { display: none; } }
+.pcard--specter { --cx: 16.35%; --w: 18.12%; --top: 18.9%; --ar: 260.9 / 326.8; z-index: 1; }
+.pcard--musk    { --cx: 83.75%; --w: 18.12%; --top: 18.9%; --ar: 260.9 / 326.8; z-index: 1; }
+.pcard--jobs    { --cx: 31.01%; --w: 19.45%; --top: 6.3%;  --ar: 280.1 / 361.1; z-index: 2; }
+.pcard--stark   { --cx: 69.1%;  --w: 19.45%; --top: 6.3%;  --ar: 280.1 / 361.1; z-index: 2; }
+.pcard--tesla   { --cx: 49.98%; --w: 21.05%; --top: 0;     --ar: 303.1 / 388.5; z-index: 3; }
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover { translate: 0 -8px; }
+  .pcard:hover .pcard__name { opacity: 1; transform: none; }
+}
+
+.br-mobile { display: none; }
+@media (max-width: 768px) {
+  .br-mobile { display: inline; } /* "the people who shaped / who i am." */
+  .people__title { font-size: min(var(--fs-people), 7.3vw); } /* keeps "the people who shaped" on one line down to 360 */
+  .people { padding-top: 56px; }
+  .people__fan { aspect-ratio: 390 / 215; margin-top: 32px; }
+  .pcard--specter { --cx: 15%; --w: 28.2%; --top: 17%; }
+  .pcard--musk    { --cx: 85%; --w: 28.2%; --top: 17%; }
+  .pcard--jobs    { --cx: 32%; --w: 30.8%; --top: 6%; }
+  .pcard--stark   { --cx: 68%; --w: 30.8%; --top: 6%; }
+  .pcard--tesla   { --cx: 50%; --w: 33.3%; --top: 0; }
+}

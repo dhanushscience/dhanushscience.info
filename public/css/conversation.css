@@ -1,0 +1,74 @@
+/* Conversation: black in both themes. z-index 5 lifts it over the people cards (which stay below). */
+.conversation {
+  position: relative;
+  z-index: 5;
+  background: var(--black);
+  color: var(--white);
+  padding-top: calc(60 * var(--u));
+}
+.conversation__head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: calc(40 * var(--u));
+}
+.conversation .title { line-height: 0.95; }
+.conversation .mask { display: block; }
+.conversation__note {
+  max-width: calc(546 * var(--u)); margin-bottom: calc(17 * var(--u));
+  text-align: right;
+  font-size: var(--fs-body); line-height: 1.22;
+}
+.conversation__who {
+  display: flex; align-items: center; gap: calc(25 * var(--u));
+  margin-top: calc(71 * var(--u));
+}
+.conversation__iam { font-size: var(--fs-lead); line-height: 1.2; }
+.roles { display: flex; flex-wrap: wrap; gap: calc(20 * var(--u)); }
+.chip {
+  width: calc(180 * var(--u)); height: calc(48 * var(--u));
+  border: 1px solid var(--white);
+  font-size: var(--fs-btn); line-height: 1;
+  text-align: center;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.chip[aria-pressed="true"] { background: var(--white); color: var(--black); }
+.chip:focus-visible, .question:focus-visible { outline-color: var(--white); }
+
+.questions {
+  display: grid; grid-template-columns: 1fr 1fr; gap: calc(35 * var(--u));
+  margin-top: calc(40 * var(--u));
+  padding-bottom: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.questions.is-out { opacity: 0; transition: opacity 120ms var(--ease-in); }
+.question {
+  position: relative;
+  display: flex; align-items: center;
+  min-height: calc(100 * var(--u));
+  padding: calc(16 * var(--u)) calc(56 * var(--u)) calc(16 * var(--u)) calc(55 * var(--u));
+  background: var(--card);
+  font-size: var(--fs-body); line-height: 1.22;
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+.question .icon-ne {
+  position: absolute; top: calc(16 * var(--u)); right: calc(15 * var(--u));
+  width: calc(23.6 * var(--u)); height: calc(23.6 * var(--u));
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .question:hover { background: rgb(112 132 160 / 0.18); }
+  .question:hover .icon-ne { transform: translate(3px, -3px); }
+}
+
+@media (max-width: 1099px) {
+  .conversation__head { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .conversation__note { text-align: left; }
+  .conversation__who { margin-top: 48px; }
+}
+@media (max-width: 768px) {
+  .conversation { padding-top: 32px; }
+  .conversation__who { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+  .chip { width: 100%; }
+  .questions { grid-template-columns: 1fr; gap: 16px; }
+  .question { padding-left: 24px; }
+}
+@media (max-width: 400px) { .chip { font-size: 16px; } }

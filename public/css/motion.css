@@ -1,0 +1,93 @@
+/* Motion start states (DESIGN.md §4). Everything here is scoped to html.has-motion, which
+   /js/motion.js adds only when GSAP loaded and reduced motion is off, so the page is fully
+   visible without it. Animated elements get .is-in when they reach their normal CSS state. */
+
+:root {
+  /* --iridescent mirrored (same stops, there and back) so the shimmer can loop without a seam;
+     its first half is exactly --iridescent */
+  --iridescent-loop: linear-gradient(90deg, #90D2FF 0%, #F3AED9 18.03%, #FFE19D 33.175%, #A1F0CF 50%,
+    #FFE19D 66.825%, #F3AED9 81.97%, #90D2FF 100%);
+  /* --iridescent turned top-to-bottom, for the thin typewriter caret (every stop shows on a 0.08em bar) */
+  --iridescent-v: linear-gradient(180deg, #90D2FF 0%, #F3AED9 36.06%, #FFE19D 66.35%, #A1F0CF 100%);
+}
+
+/* the one rule from lenis.css that matters here (its .lenis-stopped overflow rule would block the intro) */
+html.lenis, html.lenis body { height: auto; }
+
+/* reveals: opacity only, so unrevealed links stay focusable */
+html.has-motion :is([data-reveal], [data-reveal-item], [data-hero-step]):not(.is-in) { opacity: 0; }
+
+/* title box wipe: one .mask per visual line, as wide as its text; motion.js adds a .wipe block in the
+   text colour that covers the line, then the text shows (.mask.is-in), then the block leaves */
+html.has-motion [data-mask] .mask { display: block; width: fit-content; position: relative; }
+html.has-motion [data-mask]:not(.is-in) .mask:not(.is-in) > :not(.wipe) { opacity: 0; }
+.wipe { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); pointer-events: none; }
+
+/* lines draw from the left */
+html.has-motion [data-draw] { transform-origin: left center; }
+html.has-motion [data-draw]:not(.is-in) { transform: scaleX(0); }
+
+/* shimmer: starts at background-position 0 (= the static gradient), slides one full period */
+html.has-motion [data-shimmer].is-shimmering {
+  background-image: var(--iridescent-loop);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  animation: shimmer 8s linear infinite;
+}
+[data-shimmer].is-paused { animation-play-state: paused; }
+@keyframes shimmer { to { background-position: 200% 0; } }
+
+/* typewriter: every character keeps its space; the caret is an absolutely placed bar after the last
+   typed one (no layout). Solid while typing, blinking once .done is set. */
+.tw-word { white-space: nowrap; }
+html.has-motion .tw-char { opacity: 0; }
+html.has-motion .tw-char.on { opacity: 1; }
+.tw-char.caret { position: relative; }
+.tw-char.caret::after {
+  content: ""; position: absolute; left: 100%; top: 50%; width: 0.08em; height: 0.9em;
+  transform: translateY(-50%); background: var(--iridescent-v);
+}
+.tw.done .tw-char.caret::after { animation: tw-blink 1s steps(1) infinite; }
+@keyframes tw-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+
+/* hero wordmark slot (built by motion.js during the entrance only): every letter is a one-line cell
+   with the landed letter's width; its strip of random letters slides up inside it */
+.slot { vertical-align: top; height: 1lh; overflow: hidden; }
+.slot__strip, .slot__strip > span { display: block; }
+.slot {
+  -webkit-mask-image: linear-gradient(transparent, black var(--reel-fade, 0%), black calc(100% - var(--reel-fade, 0%)), transparent);
+  mask-image: linear-gradient(transparent, black var(--reel-fade, 0%), black calc(100% - var(--reel-fade, 0%)), transparent);
+}
+
+/* visor shine (motion.js sets box + mask): a band 3x the visor's width with the header logo's
+   gradient, moved like the logo's background (menu.css logo-shine); .is-loop runs on the logo clock */
+.shine {
+  position: absolute; overflow: hidden; pointer-events: none; mix-blend-mode: screen;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.shine > span {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 300%; transform: translateX(-100%);
+  background: linear-gradient(105deg, transparent 38%,
+    color-mix(in srgb, var(--accent) 45%, transparent) 46%,
+    color-mix(in srgb, var(--white) 85%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 45%, transparent) 54%, transparent 62%);
+}
+.shine.is-loop > span { animation: visor-shine 6s var(--ease-out) 1.8s infinite; }
+@keyframes visor-shine {
+  0% { transform: translateX(-100%); }
+  18%, 100% { transform: translateX(33.333%); }
+}
+
+/* people fan: offsets/rotation factor are tweened as variables inside the card's own transform
+   (people.css keeps `translate` for the hover lift) */
+html.has-motion [data-fan-card] {
+  transform: translate(var(--fan-x, 0px), calc(var(--fan-y, 0px) + var(--arc, 0px))) rotate(calc(var(--rot, 0deg) * var(--fan-k, 1)));
+}
+html.has-motion [data-fan]:not(.is-in) [data-fan-card] { opacity: 0; }
+
+/* loops never run under reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-shimmer], [data-loop], [data-loop] * { animation: none !important; }
+  .shine { display: none; }
+}

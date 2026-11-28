@@ -1,0 +1,220 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Themed from '../../components/Themed.astro';
+
+// 9 per page = the design's grid: 1 featured (2x2) + 8 small cards. Page 1 is /blog/, then /blog/2/ ...
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  return paginate(posts, { pageSize: 9 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const posts = page.data;
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const href = (n: number) => (n === 1 ? '/blog/' : `/blog/${n}/`);
+const pad = (n: number) => String(n).padStart(3, '0');
+const chevron = 'M12.5 2 2.5 13.7l10 11.6';
+const intro = 'I write what I am learning, building, breaking, questioning, skills I have developed, and perspectives I have formed along the way.';
+const title = page.currentPage === 1 ? 'Logbook | Dhanush Science' : `Logbook, page ${page.currentPage} | Dhanush Science`;
+---
+<Base title={title} description={intro} jsonLd={[{
+  '@context': 'https://schema.org', '@type': 'Blog', name: 'Dhanush Science Logbook', url: 'https://dhanushscience.info/blog/',
+  author: { '@type': 'Person', name: 'Dhanush S.', url: 'https://dhanushscience.info/' },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `https://dhanushscience.info/blog/${p.id}/`, datePublished: p.data.date.toISOString() })),
+}]}>
+  <div class="notes">
+    <div class="notes__head">
+      <h1 class="title">Logbook</h1>
+      <p class="notes__intro">{intro}</p>
+    </div>
+
+    <div class="notes__tools">
+      <div class="search">
+        <label class="visually-hidden" for="q">Search notes</label>
+        <svg width="29" height="29" viewBox="0 0 29 29" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12.5" cy="12.5" r="10"/><path d="m20 20 7 7"/></svg>
+        <input id="q" type="search" placeholder="Search Notes" autocomplete="off">
+      </div>
+      {page.lastPage > 1 && (
+        <nav class="pager" aria-label="Pagination">
+          {page.url.prev
+            ? <a class="pager__arrow" href={page.url.prev} aria-label="Previous page"><svg width="15" height="27" viewBox="0 0 15 27" aria-hidden="true"><path d={chevron}/></svg></a>
+            : <span class="pager__arrow is-off" aria-hidden="true"><svg width="15" height="27" viewBox="0 0 15 27"><path d={chevron}/></svg></span>}
+          <ol>
+            {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) => (
+              <li><a href={href(n)} aria-label={`Page ${n}`} aria-current={n === page.currentPage ? 'page' : undefined}>{pad(n)}</a></li>
+            ))}
+          </ol>
+          {page.url.next
+            ? <a class="pager__arrow pager__arrow--next" href={page.url.next} aria-label="Next page"><svg width="15" height="27" viewBox="0 0 15 27" aria-hidden="true"><path d={chevron}/></svg></a>
+            : <span class="pager__arrow pager__arrow--next is-off" aria-hidden="true"><svg width="15" height="27" viewBox="0 0 15 27"><path d={chevron}/></svg></span>}
+        </nav>
+      )}
+    </div>
+
+    {posts.length === 0 ? <p class="notes__status">First note coming soon.</p> : (
+      <ul class:list={['grid', { 'grid--solo': posts.length === 1 }]} id="grid">
+        {posts.map((p, i) => {
+          const { thumbnail: t, cover, coverDark } = p.data;
+          const [light, dark] = t?.light ? [t.light, t.dark] : [cover, coverDark];
+          return (
+            <li class:list={{ featured: i === 0 }} data-t={`${p.data.title} ${p.data.description}`.toLowerCase()}>
+              <a class="card" href={`/blog/${p.id}/`}>
+                <div class="card__thumb">
+                  {light
+                    ? <Themed light={light} dark={dark} alt="" width={1600} height={1000} {...(i === 0 ? {} : { loading: 'lazy' as const })} />
+                    : <span class="card__mark" aria-hidden="true">δ</span>}
+                </div>
+                <div class="card__body">
+                  <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+                  <h2 class="card__title">{p.data.title}</h2>
+                  <p class="card__text">{p.data.description}</p>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+    <p class="notes__status" id="status" aria-live="polite"></p>
+  </div>
+</Base>
+
+<script>
+  // shortcut: filters the cards on this page only; with more than 9 notes, search a JSON index of all posts instead
+  const q = document.querySelector<HTMLInputElement>('#q')!;
+  const grid = document.querySelector<HTMLElement>('#grid');
+  const items = [...document.querySelectorAll<HTMLElement>('#grid > li')];
+  const status = document.querySelector<HTMLElement>('#status')!;
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    for (const li of items) { const hit = li.dataset.t!.includes(v); li.hidden = !hit; if (hit) n++; }
+    grid?.classList.toggle('is-filtered', v !== '');
+    status.textContent = v && !n ? `No notes match “${q.value.trim()}”.` : '';
+  });
+</script>
+
+<style>
+  /* Figma BLOG frame at 1440: content starts at x=140, intro ends at x=1332, grid is 4 x 253 wide */
+  .notes {
+    max-width: var(--maxw); margin-inline: auto;
+    padding: calc(81 * var(--u)) calc(108 * var(--u)) 0 calc(140 * var(--u));
+  }
+  .notes__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .notes__intro {
+    max-width: calc(470 * var(--u)); margin-top: calc(32 * var(--u));
+    font-size: var(--fs-body); line-height: 1.22; text-align: right;
+  }
+
+  .notes__tools {
+    display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    width: calc(1147 * var(--u)); max-width: 100%;
+    margin-top: calc(85 * var(--u));
+  }
+  .search { position: relative; width: calc(500 * var(--u)); max-width: 100%; }
+  .search svg { position: absolute; left: calc(24 * var(--u)); top: 50%; width: calc(29 * var(--u)); height: auto; min-width: 22px; transform: translateY(-50%); pointer-events: none; }
+  .search input {
+    width: 100%; height: calc(59 * var(--u)); min-height: 48px;
+    padding: 0 calc(20 * var(--u)) 0 calc(79 * var(--u));
+    border: 1px solid var(--fg); border-radius: calc(6 * var(--u)); background: transparent; color: var(--fg);
+    font: 400 var(--fs-btn) / 1.2 var(--font-body);
+    appearance: none;
+  }
+  .search input::placeholder { color: var(--fg); opacity: 1; }
+  .search input:focus { outline: none; }
+  .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .search input::-webkit-search-cancel-button { cursor: pointer; }
+
+  .pager { display: flex; align-items: center; gap: calc(27 * var(--u)); font-family: var(--font-brand); font-size: clamp(22px, 2.222vw, calc(32 * var(--u))); line-height: 1; }
+  .pager ol { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+  .pager li { display: flex; align-items: center; }
+  .pager li + li::before {
+    content: ""; width: calc(9 * var(--u)); height: calc(9 * var(--u)); min-width: 6px; min-height: 6px; margin-inline: calc(22 * var(--u));
+    border-radius: 50%; background: color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  .pager ol a { color: color-mix(in srgb, var(--accent) 50%, transparent); transition: color var(--dur-fast) var(--ease-out); }
+  .pager ol a[aria-current="page"] { color: var(--fg); }
+  .pager__arrow { display: grid; place-items: center; min-width: 32px; min-height: 44px; color: var(--fg); }
+  .pager__arrow svg { width: calc(15 * var(--u)); height: auto; min-width: 11px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .pager__arrow--next svg { transform: scaleX(-1); }
+  .pager__arrow.is-off { opacity: 0.3; }
+  @media (hover: hover) and (pointer: fine) { .pager ol a:hover { color: var(--fg); } }
+
+  /* grid: 4 columns, the newest note spans 2 x 2 */
+  .grid {
+    list-style: none; margin: calc(72 * var(--u)) 0 0; padding: 0;
+    width: calc(1140 * var(--u)); max-width: 100%;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: calc(325.5 * var(--u)); gap: calc(32 * var(--u)) calc(42.4 * var(--u));
+    /* no bottom padding: the footer (site-pages.css) pulls up so the portrait's hair starts just under the cards */
+  }
+  .grid > li[hidden] { display: none; }
+  .featured { grid-column: span 2; grid-row: span 2; }
+  .grid.is-filtered .featured { grid-column: auto; grid-row: auto; }
+
+  .card {
+    display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    background: var(--card);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .card__thumb { flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; display: grid; place-items: center; background: var(--card); }
+  .card__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-reveal) var(--ease-out); }
+  .card__mark { font: 600 calc(64 * var(--u)) / 1 var(--font-display); color: var(--accent); }
+  .card__body { display: flex; flex-direction: column; gap: calc(8 * var(--u)); min-height: 0; padding: calc(16 * var(--u)) calc(18 * var(--u)); }
+  .card__body time { font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--accent); }
+  .card__title {
+    font: 600 clamp(18px, 1.389vw, calc(20 * var(--u))) / 1.25 var(--font-display);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card__text {
+    font-size: 15px; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .grid:not(.is-filtered) .featured .card__body { gap: calc(14 * var(--u)); padding: calc(28 * var(--u)) calc(32 * var(--u)); }
+  .grid:not(.is-filtered) .featured .card__title { font-size: clamp(24px, 2.222vw, calc(32 * var(--u))); line-height: 1.2; }
+  .grid:not(.is-filtered) .featured .card__text { font-size: var(--fs-body); line-height: 1.45; -webkit-line-clamp: 4; }
+  .grid:not(.is-filtered) .featured .card__body time { font-size: 16px; }
+
+  /* one note on the page: the featured card runs the full grid width, image left, text right */
+  .grid--solo { grid-auto-rows: auto; }
+  .grid--solo .featured { grid-column: 1 / -1; grid-row: auto; }
+  .grid--solo .featured .card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(42.4 * var(--u)); }
+  .grid--solo .featured .card__body { justify-content: center; padding-left: 0; }
+  .grid--solo .featured .card__title { -webkit-line-clamp: 3; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover { transform: translateY(-4px); }
+    .card:hover .card__thumb :global(img) { transform: scale(1.03); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card__thumb :global(img) { transition: none; }
+    .card:hover, .card:hover .card__thumb :global(img) { transform: none; }
+  }
+
+  .notes__status { margin-top: 24px; font-size: var(--fs-body); }
+  .notes__status:empty { display: none; }
+
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 24px; }
+    .featured { grid-row: auto; }
+  }
+  @media (max-width: 768px) {
+    .notes { padding: 48px var(--gutter) 0; }
+    .notes__head { flex-direction: column; gap: 16px; }
+    .notes__intro { text-align: left; max-width: 34em; margin: 0; }
+    .notes__tools { margin-top: 32px; }
+    .search { width: 100%; }
+    .search input { padding-left: 52px; }
+    .search svg { left: 16px; }
+    .grid { margin-top: 32px; padding-bottom: 64px; }
+    .card__body, .grid:not(.is-filtered) .featured .card__body { padding: 16px; }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .featured { grid-column: auto; }
+    .grid--solo .featured .card { display: flex; }
+    .grid--solo .featured .card__body { padding-left: 16px; }
+  }
+</style>

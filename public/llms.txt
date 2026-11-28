@@ -1,0 +1,28 @@
+# Dhanush Science
+
+> Dhanush S. (Dhanush Science) is an entrepreneur and technology builder who makes embedded systems, voice AI and connected devices. He is the creator of the open-source Project OASIS.
+
+## Who is Dhanush Science?
+Dhanush S., known online as Dhanush Science, builds embedded systems, voice AI and connected devices. His work spans hardware, firmware and software, from a wireless voice-first computer interface (Project OASIS) to medical and safety devices. His approach: learn through creation, experiment across disciplines, understand how things work, and bring ideas into reality. Credentials shown on the site: 10 of 14 hackathon projects awarded, and 100+ minds inspired and guided.
+
+## What has he built?
+- [OASIS](https://dhanushscience.github.io/PROJECT-OASIS/): a wireless three-button pad and offline Windows app. Hold to dictate or trigger commands locally, with context-aware buttons that adapt to your active window.
+- SPECTRA: static test rig for solid-propellant rocket motors with automated countdown ignition, thrust measurement, and data logging.
+- PERCEPT: non-contact thermal imaging and mathematical modelling estimate intraocular pressure for rapid, painless glaucoma screening.
+- PASSVAULT: offline hardware credential key with biometric fingerprint authentication that auto-types your logins.
+- SYNAPSE: low-cost, switch-controlled tendon actuation restores grasp, release, and daily hand function for paralysis patients.
+- LANE: image processing and LiDAR system analyzing speed, distance, time, and road rules to guide safe heavy vehicle overtaking.
+- JIVA: battery-free CPR guide device with real-time compression depth and BPM feedback, and hospital dispatch telemetry.
+- [Open-source work on GitHub](https://github.com/dhanushscience): firmware sandboxes, low-level microcode, experimental schematics, and source repos.
+
+## Site
+- [Home](https://dhanushscience.info/): intro, projects (#project), about (#about), people who shaped him (#people), start a conversation (#conversation).
+- [Logbook](https://dhanushscience.info/blog/): writing on what he is learning, building, breaking and questioning.
+- [RSS feed](https://dhanushscience.info/rss.xml)
+
+## How to contact him?
+- Email: dhanushscience@proton.me
+- [GitHub](https://github.com/dhanushscience)
+- [LinkedIn](https://www.linkedin.com/in/dhanushscience/)
+- [YouTube](https://www.youtube.com/@dhanushscience)
+- [Instagram](https://www.instagram.com/dhanushscience/)

@@ -1,0 +1,140 @@
+/* Hero + site header (Figma 68:4, y 0-900). Layout is flex/grid; the vertical δS=0 and fade are genuinely layered. */
+.hero {
+  --u: var(--hu); /* hero-local unit, see base.css */
+  /* column width + side margins follow the page (so the hero lines up with the strip and sections); sizes use --hu */
+  --maxw: calc(1440 * var(--pu));
+  --gutter: clamp(16px, 5.33vw, calc(77 * var(--pu)));
+  --fs-card-title: clamp(28px, 2.778vw, calc(40 * var(--u)));
+  --fs-lead: clamp(18px, 1.667vw, calc(24 * var(--u)));
+  --fs-btn: clamp(16px, 1.389vw, calc(20 * var(--u)));
+  --fs-body: clamp(16px, 1.25vw, calc(18 * var(--u)));
+  --fs-nav: clamp(12px, 1.389vw, calc(20 * var(--u)));
+  --hero-pad: var(--gutter);
+  position: relative;
+  display: flex; flex-direction: column;
+  min-height: 100svh;
+  overflow: clip;
+}
+.hero__stage {
+  position: relative; flex: 1;
+  width: 100%; max-width: var(--maxw); margin-inline: auto;
+  min-height: max(min(55.556vw, calc(800 * var(--u))), 520px);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 var(--hero-pad) calc(92 * var(--u));
+}
+
+/* header */
+.site-header {
+  position: absolute; z-index: 3; top: 0; left: 0; right: 0; max-width: var(--maxw); margin-inline: auto;
+  display: flex; align-items: flex-start;
+  padding-left: calc(var(--hero-pad) - calc(7 * var(--u))); padding-right: calc(28 * var(--u));
+}
+.site-header__logo { display: block; margin-top: calc(30 * var(--u)); flex: none; }
+.site-header__logo img { width: calc(118 * var(--u)); height: auto; }
+.site-header__nav {
+  display: flex; gap: calc(52 * var(--u)); margin: calc(36 * var(--u)) 0 0 clamp(24px, 9.3vw, calc(134 * var(--u)));
+  font-family: var(--font-brand); font-size: var(--fs-nav); line-height: calc(44 * var(--u));
+}
+.site-header__nav a { color: var(--fg); }
+.theme-toggle {
+  position: relative; margin: calc(35 * var(--u)) 0 0 auto; width: calc(44 * var(--u)); height: calc(44 * var(--u));
+  display: grid; place-items: center; color: var(--fg);
+}
+.theme-toggle svg { grid-area: 1 / 1; transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.icon-moon { opacity: 0; transform: rotate(-90deg); }
+html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg); }
+html[data-theme="dark"] .icon-moon { opacity: 1; transform: none; }
+
+/* layered visual */
+.hero__visual { position: absolute; inset: 0; pointer-events: none; }
+/* capped by the hero unit (height-aware) so short windows never crop the head; 769 x 754 at 1440 x 900 */
+.hero__portrait { position: absolute; right: 1.25%; bottom: 0; width: min(53.4%, calc(769 * var(--u))); height: auto; }
+.hero__vertical {
+  position: absolute; top: 14.45%; right: 3.4%;
+  writing-mode: vertical-rl; text-orientation: sideways;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(80px, 13.889vw, calc(200 * var(--u))); line-height: 1.045; white-space: nowrap;
+  color: var(--accent-30);
+}
+.hero__fade { position: absolute; left: 0; right: 0; bottom: 0; height: 14.75%; background: linear-gradient(to bottom, transparent, var(--bg)); opacity: .5; }
+
+/* copy */
+.hero__copy { position: relative; z-index: 2; }
+.hero__wordmark {
+  margin: 3px 0 -3px 4px; font-family: var(--font-brand); font-weight: 400;
+  font-size: var(--fs-card-title); line-height: 1.15; letter-spacing: 2px; white-space: nowrap;
+}
+.hero__tagline {
+  margin: 0 0 calc(26 * var(--u)) 4px; max-width: min(calc(505 * var(--u)), 45vw);
+  font-size: var(--fs-lead); line-height: 1.208;
+}
+.hero__cta { display: flex; flex-wrap: wrap; gap: calc(33 * var(--u)); }
+.hero__cta .btn { min-height: calc(58 * var(--u)); padding-inline: calc(32 * var(--u)); }
+.hero__cta .btn--line { padding-inline: calc(25 * var(--u)); }
+
+/* formula strip */
+/* strip uses the page unit/gutter (not the hero's --hu) so its left edge lines up with .wrap sections below */
+.hero__strip {
+  --pu: max(1px, calc(min(100vw, 1920px) / 1440));
+  --sg: clamp(16px, 5.33vw, calc(77 * var(--pu)));
+  width: 100%; max-width: calc(1440 * var(--pu)); margin-inline: auto; padding-inline: var(--sg);
+}
+.hero__rule { height: 1px; background: var(--accent); transform-origin: left; }
+.hero__rule--top { margin-right: 0; } /* user: ends with the bottom line (Figma overhung it to 18px from the edge) */
+.hero__formula {
+  position: relative; height: calc(98 * var(--u));
+  display: flex; align-items: center; gap: calc(26 * var(--u));
+  padding-left: calc(7 * var(--u)); /* Figma: label sits 7px in from the lines, text starts at +144 */
+}
+.hero__formula-sym {
+  flex: none; width: calc(111 * var(--u));
+  font-family: var(--font-display); font-weight: 700; font-size: var(--fs-card-title); line-height: 1;
+}
+.hero__formula p { margin: 0; max-width: calc(518 * var(--u)); font-size: var(--fs-body); line-height: 1.22; }
+.hero__formula p:not(.hero__stat) { flex: none; width: calc(506 * var(--u)); }
+.hero__stat { flex: 1 1 0; align-self: stretch; display: flex; align-items: center; gap: 16px; padding-left: calc(15 * var(--u)); border-left: 1px solid var(--accent); }
+.hero__stat strong { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-card-title); line-height: 1; white-space: nowrap; }
+/* user: the two stat cells share the space after the description equally, content centred (no empty tail) */
+.hero__stat { justify-content: center; padding-left: 0; }
+.hero__stat span { white-space: nowrap; }
+.hero__stat em { font-style: normal; color: var(--accent); }
+
+/* desktop: the first screen is everything above the formula strip, which starts at the fold */
+@media (min-width: 1025px) {
+  .hero { min-height: 0; }
+  .hero__stage { flex: none; min-height: max(100svh, 520px); }
+}
+
+/* tablet: tighter */
+@media (max-width: 1099px) {
+  .hero { --hero-pad: 24px; }
+  .site-header__nav { gap: 32px; }
+  .hero__cta { gap: 16px; }
+  .hero__formula p:not(.hero__stat) { width: auto; flex: 1 1 0; min-width: 200px; max-width: none; }
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .hero { --hero-pad: 16px; min-height: 0; }
+  .hero__stage { min-height: 0; justify-content: flex-start; padding-bottom: 32px; }
+  .site-header { position: relative; align-items: center; padding: 12px 16px; margin: 0 -16px; }
+  .site-header__logo { margin: 0; }
+  .site-header__logo img { width: auto; height: 58px; }
+  .site-header__nav { gap: 18px; margin: 0 0 0 auto; line-height: 44px; font-size: 11px; }
+  .theme-toggle { margin: 0 0 0 8px; }
+  .hero__visual { position: relative; inset: auto; margin: 0 -16px; aspect-ratio: 769 / 754; }
+  .hero__portrait { right: 0; width: 100%; }
+  .hero__vertical { font-size: 27vw; right: 1%; top: 10%; } /* bigger, tucked behind the shoulder like desktop */
+  .hero__copy { margin-top: 8px; }
+  .hero__wordmark { font-size: min(6.4vw, 40px); letter-spacing: 1px; }
+  .hero__tagline { max-width: none; }
+  .hero__cta .btn { flex: 1 1 auto; padding-inline: 16px; }
+  .hero__rule--top { margin-right: 0; }
+  .hero__formula { display: grid; grid-template-columns: 1fr 1fr; align-items: start; height: auto; padding: 20px 0 0; gap: 0; }
+  .hero__formula-sym { grid-column: 1 / -1; margin-bottom: 8px; }
+  .hero__formula p:not(.hero__stat) { grid-column: 1 / -1; width: auto; margin: 0 0 20px; }
+  .hero__stat { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; align-self: stretch; padding: 16px 0 16px 0; border-top: 1px solid var(--accent); }
+  .hero__stat:nth-of-type(2) { border-left: 0; padding-left: 0; }
+  .hero__stat:nth-of-type(3) { border-left: 1px solid var(--accent); padding-left: 16px; }
+  .hero__formula-sym { width: auto; }
+}

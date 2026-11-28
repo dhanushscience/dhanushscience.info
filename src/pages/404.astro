@@ -1,9 +1,108 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Page not found | Dhanush Science" description="This page does not exist." noindex>
-  <p class="mono" style="color:var(--orange)">404</p>
-  <h1 style="font:800 clamp(28px,4vw,48px)/1 var(--f-display);text-transform:uppercase;margin:12px 0 18px">Page not found</h1>
-  <p style="color:var(--muted);margin-bottom:24px">That page doesn't exist or has moved.</p>
-  <a class="btn hot" href="/">Back to home</a>
+<Base title="Page not found | Dhanush Science" description="This page does not exist." noindex footer={false}>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Nanum+Pen+Script&display=swap">
+  </Fragment>
+  <!-- Figma 404 frame at 1440: glasses 896 wide at y=150, the 404 row below, everything centred -->
+  <div class="e404">
+    <a class="e404__home" href="/" aria-label="Return to home page">
+      <img class="e404__glasses" src="/img/glasses-404.webp" srcset="/img/glasses-404.webp 1x, /img/glasses-404@2x.webp 2x" width="896" height="386" alt="">
+      <span class="e404__hint" aria-hidden="true">
+        <span>click here to<br>return to home</span>
+        <svg viewBox="0 0 90 150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M70 2C84 30 78 70 50 100C38 113 22 125 8 138"/>
+          <path d="M6 114c1 12 1 18 2 24 8-1 14-1 22-3"/>
+        </svg>
+      </span>
+    </a>
+    <div class="e404__row">
+      <div class="e404__code">
+        <p class="e404__note" aria-hidden="true">
+          <span>The reason: Blackhole</span>
+          <svg viewBox="0 0 118 47" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 3.5C30 -0.5 62 2 84 13c14 7 23 17 27 31"/>
+            <path d="M101 37.5l10.5 7.5 5.5-11.5"/>
+          </svg>
+        </p>
+        <h1>
+          <span class="visually-hidden">404 error: page not found. The reason: a black hole.</span>
+          <span class="e404__num" aria-hidden="true">4<i></i>4</span>
+          <span class="e404__err" aria-hidden="true">ERROR</span>
+        </h1>
+      </div>
+      <span class="e404__bar" aria-hidden="true"></span>
+      <div class="e404__copy">
+        <p>Space-time curvature at this address is too severe; please navigate to a stable coordinate.</p>
+        <a class="btn btn--solid e404__back" href="/">Back to home</a>
+      </div>
+    </div>
+  </div>
 </Base>
+
+<style>
+  .e404 { --k: var(--u); display: flex; flex-direction: column; align-items: center; padding: calc(14 * var(--k)) var(--gutter) calc(72 * var(--k)); overflow: clip; }
+  /* the webp's visible shape sits 3.5 (896-wide units) right of the image centre: nudge the link left to centre it */
+  .e404__home { position: relative; display: block; width: calc(896 * var(--k)); flex: none; margin-right: calc(7 * var(--k)); }
+  .e404__glasses { display: block; width: 100%; max-width: none; animation: float 7s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(calc(-10 * var(--k))) rotate(-0.6deg); } }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .e404__home { transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+    .e404__home:hover { transform: translateY(calc(-4 * var(--k))) scale(1.03); }
+  }
+  @media (prefers-reduced-motion: reduce) { .e404__glasses { animation: none; } }
+  .e404__hint { position: absolute; left: 79%; top: calc(2 * var(--k)); display: block; color: var(--fg); pointer-events: none; }
+  .e404__hint span { display: block; font: 400 calc(24 * var(--k)) / 1.05 "Nanum Pen Script", var(--font-body); white-space: nowrap; }
+  .e404__hint svg { display: block; width: calc(70 * var(--k)); height: auto; margin: calc(6 * var(--k)) 0 0 calc(-26 * var(--k)); }
+  .e404__back { display: none; }
+
+  .e404__row { display: flex; align-items: flex-start; margin-top: calc(20 * var(--k)); padding-left: calc(10 * var(--k)); }
+  .e404__code { position: relative; flex: none; width: calc(203 * var(--k)); }
+
+  .e404__note {
+    position: absolute; right: calc(100% - 95 * var(--k)); bottom: calc(100% - 1 * var(--k));
+    display: flex; align-items: flex-start; gap: calc(6 * var(--k));
+    font: 400 clamp(22px, 6vw, 28px) / 1.25 "Nanum Pen Script", var(--font-body); white-space: nowrap; color: var(--fg);
+  }
+  .e404__note span { transform: translateY(calc(-17 * var(--k))); }
+  .e404__note svg { width: calc(118 * var(--k)); height: auto; flex: none; }
+
+  .e404__num {
+    display: flex; align-items: center; gap: calc(8 * var(--k)); width: calc(200 * var(--k));
+    font: 700 calc(89 * var(--k)) / 1 var(--font-body); letter-spacing: 0; margin-top: calc(-7 * var(--k));
+  }
+  /* the middle 0 is a black hole; measured on private/404.png: 4s 71px tall, hole 60 x 74, ~10px gaps */
+  .e404__num i { flex: none; width: calc(60 * var(--k)); height: calc(74 * var(--k)); border-radius: 50%; background: var(--fg); }
+  :global(html[data-theme="dark"]) .e404__num i { background: var(--black); border: calc(1.5 * var(--k)) solid var(--white); }
+  .e404__err {
+    display: block; margin-top: calc(-6 * var(--k));
+    font: 700 calc(40 * var(--k)) / 1.25 var(--font-body); letter-spacing: 0.32em; margin-right: -0.32em;
+  }
+
+  .e404__bar { position: relative; flex: none; width: calc(5 * var(--k)); height: calc(128 * var(--k)); margin: calc(9 * var(--k)) calc(21 * var(--k)) 0 calc(23 * var(--k)); }
+  /* the brand line, turned upright (blue at the top) */
+  .e404__bar::before { content: ""; position: absolute; left: 100%; top: 0; width: calc(128 * var(--k)); height: calc(5 * var(--k)); background: var(--iridescent); transform-origin: 0 0; transform: rotate(90deg); }
+
+  .e404__copy { width: calc(521 * var(--k)); margin-top: calc(22 * var(--k)); }
+  .e404__copy p { font-size: clamp(18px, 1.944vw, calc(28 * var(--k))); line-height: 1.22; }
+  .e404__copy .btn { margin-top: calc(28 * var(--k)); }
+
+  @media (max-width: 768px) {
+    .e404 { --k: 0.7px; padding-top: 16px; }
+    .e404__home { width: min(100%, 520px); margin-right: 0; }
+    .e404__hint { display: none; }
+    .e404__row { flex-direction: column; align-items: center; text-align: center; margin-top: 24px; padding-left: 0; }
+    .e404__code { width: auto; }
+    .e404__note { position: static; justify-content: center; margin-bottom: 8px; }
+    .e404__note span { transform: none; }
+    .e404__note svg { display: none; }
+    .e404__num { width: auto; justify-content: center; margin-top: 0; }
+    .e404__err { margin-right: -0.32em; }
+    .e404__bar { margin: 20px 0; width: calc(128 * var(--k)); height: 4px; }
+    .e404__bar::before { left: 0; width: 100%; height: 100%; transform: none; }
+    .e404__copy { width: auto; max-width: 30ch; margin: 0; }
+    .e404__copy .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 24px; }
+    .e404__back { display: inline-flex; }
+  }
+</style>

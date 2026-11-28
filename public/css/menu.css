@@ -1,0 +1,94 @@
+/* Quick-access menu + header logo shine. */
+.qmenu__btn {
+  position: fixed; top: 24px; right: 24px; z-index: 50; width: 52px; height: 52px;
+  background: var(--solid-bg); color: var(--solid-fg); border: 0; padding: 0; cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(-16px);
+  transition: opacity .35s var(--ease-out), transform .5s var(--ease-enter), visibility 0s .5s, background-color .3s var(--ease-out), translate .4s var(--ease-out);
+  translate: calc(var(--mx, 0) * 6px) calc(var(--my, 0) * 6px); /* pointer drift, set by menu.js */
+}
+.qmenu.is-shown .qmenu__btn { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.qmenu.is-open .qmenu__btn { background: var(--solid-bg); color: var(--solid-fg); }
+
+/* Back to top: slides out to the left of the menu button on hover or keyboard focus. */
+.qmenu__top {
+  position: fixed; top: 24px; right: calc(24px + 52px); z-index: 50; height: 52px; margin: 0; padding: 0 16px; border: 0;
+  display: flex; align-items: center; gap: 8px; background: var(--solid-bg); color: var(--solid-fg); cursor: pointer;
+  font: 600 14px/1 var(--font-body);
+  opacity: 0; visibility: hidden; transform: translateX(16px);
+  transition: opacity .25s var(--ease-out), transform .25s var(--ease-out), visibility 0s .25s, translate .4s var(--ease-out);
+  translate: calc(var(--mx, 0) * 6px) calc(var(--my, 0) * 6px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qmenu.is-shown:not(.is-open):hover .qmenu__top { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+}
+.qmenu.is-shown:not(.is-open):has(.qmenu__btn:focus-visible) .qmenu__top,
+.qmenu.is-shown:not(.is-open):has(.qmenu__top:focus-visible) .qmenu__top { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.qmenu__btn:focus-visible, .qmenu__top:focus-visible, .qmenu__panel a:focus-visible, .qmenu__theme:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.qmenu__bar {
+  position: absolute; left: 15px; width: 22px; height: 2px; background: currentColor;
+  transition: transform .4s var(--ease-enter);
+}
+.qmenu__bar:nth-child(1) { top: 21px; }
+.qmenu__bar:nth-child(2) { top: 29px; }
+.qmenu.is-open .qmenu__bar:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+.qmenu.is-open .qmenu__bar:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+
+.qmenu__panel {
+  position: fixed; inset: 0; z-index: 49; background: var(--bg); color: var(--fg); /* follows the page theme (user request) */
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 120px var(--hero-pad, 64px) 40px;
+  clip-path: inset(0 0 100% 0); transition: clip-path .38s var(--ease-in);
+  overflow-y: auto; scrollbar-width: none;
+}
+.qmenu__panel::-webkit-scrollbar { display: none; }
+.qmenu.is-open .qmenu__panel { clip-path: inset(0); transition: clip-path .5s var(--ease-enter); }
+.qmenu__nav { display: flex; flex-direction: column; gap: .1em; font: 600 var(--fs-title)/1.1 var(--font-display); }
+.qmenu__nav a {
+  color: inherit; text-decoration: none; width: fit-content;
+  opacity: 0; transform: translateY(24px); transition: opacity .2s var(--ease-in), transform .2s var(--ease-in);
+}
+.qmenu.is-open .qmenu__nav a {
+  opacity: 1; transform: none; transition: opacity .6s var(--ease-enter), transform .6s var(--ease-enter);
+  transition-delay: calc(180ms + var(--i) * 60ms);
+}
+.qmenu__nav a:hover { opacity: .6; }
+.qmenu__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font: 500 14px/1 var(--font-body); margin-top: 40px; }
+.qmenu__social { display: flex; gap: 28px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.qmenu__social a, .qmenu__theme { color: var(--fg); text-decoration: none; background: none; border: 0; padding: 8px 0; font: inherit; cursor: pointer; }
+.qmenu__social a:hover, .qmenu__theme:hover { opacity: .6; }
+/* theme switch sits top-left, level with the close button (user request) */
+.qmenu__theme { position: absolute; top: 24px; left: var(--hero-pad, 64px); width: 52px; height: 52px; padding: 0; display: grid; place-items: center; border: 1px solid currentColor; }
+.qmenu__theme .qm-moon, :root[data-theme="dark"] .qmenu__theme .qm-sun { display: none; }
+:root[data-theme="dark"] .qmenu__theme .qm-moon { display: block; }
+@media (max-width: 768px) { .qmenu__theme { top: 16px; left: 16px; } }
+
+@media (max-width: 768px) {
+  .qmenu__btn { top: 16px; right: 16px; }
+  .qmenu__top { top: 16px; right: calc(16px + 52px); }
+  .qmenu__panel { padding: 96px 16px 24px; }
+  .qmenu__nav { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qmenu__btn, .qmenu__top, .qmenu__bar, .qmenu__panel, .qmenu__nav a { transition: none !important; }
+  .qmenu__btn, .qmenu__top { translate: none; }
+}
+
+/* Header logo shine: a sweep clipped to the logo silhouette. */
+.site-header__logo { position: relative; }
+.site-header__logo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url(/img/logo-chrome.webp) center / 100% 100% no-repeat;
+          mask: url(/img/logo-chrome.webp) center / 100% 100% no-repeat;
+  background: linear-gradient(105deg, transparent 38%,
+    color-mix(in srgb, var(--accent) 45%, transparent) 46%,
+    color-mix(in srgb, var(--white) 95%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 45%, transparent) 54%, transparent 62%) 150% 0 / 300% 100% no-repeat;
+  mix-blend-mode: screen;
+  animation: logo-shine 6s var(--ease-out) 1.8s infinite;
+}
+@keyframes logo-shine {
+  0% { background-position: 150% 0; }
+  18%, 100% { background-position: -50% 0; }
+}
+.tab-hidden .site-header__logo::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .site-header__logo::after { animation: none; display: none; } }

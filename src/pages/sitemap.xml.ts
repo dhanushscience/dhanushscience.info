@@ -8,6 +8,7 @@ export async function GET({ site }: APIContext) {
   const body = [
     url('/', posts[0]?.data.date),
     url('/blog/', posts[0]?.data.date),
+    ...Array.from({ length: Math.ceil(posts.length / 9) - 1 }, (_, i) => url(`/blog/${i + 2}/`, posts[0]?.data.date)), // page size 9 = [...page].astro
     ...posts.map((p) => url(`/blog/${p.id}/`, p.data.date)),
   ].join('');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>`, {
