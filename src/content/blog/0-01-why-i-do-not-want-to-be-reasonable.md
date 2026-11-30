@@ -75,7 +75,7 @@ Almost every rule in this world was made up by someone. Some protect you, like a
 
 So I question everything. When I hit a wall, I ask: **why is this wall even there in the first place?** Sometimes there is a real reason, and I respect it. But often, the only thing holding the wall up is that nobody ever asked.
 
-## 4. Self-belief is not comman
+## 4. Self-belief is not common
 
 *Short version: Do not ask "Is this a good move?" Ask "Is it safe?" If the downside is temporary and the upside is life-changing, trust yourself.*
 
