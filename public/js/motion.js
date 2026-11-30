@@ -21,7 +21,7 @@
   gsap.registerPlugin(ScrollTrigger, ...(SplitText ? [SplitText] : []));
   html.classList.add('has-motion');
   const rise = parseFloat(getComputedStyle(html).getPropertyValue('--rise')) || 24;
-  const once = (trigger, onEnter) => ScrollTrigger.create({ trigger, start: 'top 82%', once: true, onEnter });
+  const once = (trigger, onEnter, start = 'top 82%') => ScrollTrigger.create({ trigger, start, once: true, onEnter });
   // end state = the element's own CSS: drop the hidden state and the inline tween values
   const settle = (els, props) => { for (const el of [].concat(els)) { el.classList.add('is-in'); if (props) gsap.set(el, { clearProps: props }); } };
   const stagger = n => n > 1 ? Math.min(0.06, 0.3 / (n - 1)) : 0;
@@ -235,7 +235,7 @@
           .to(cards, { opacity: 1, duration: 0.25, ease: 'power3.out' }, 0)
           .to(cards, { '--fan-x': '0px', '--fan-y': '0px', '--fan-k': 1, duration: 0.9, ease: 'expo.out', stagger: { each: 0.06, from: 'center' } }, 0.15)
           .set(cards, { clearProps: 'opacity' });
-      }));
+      }), 'center 70%');  // the whole fan is on screen, not just its top edge
       const k = mobile ? 0.5 : 1;
       // arc: outer cards rise more, ending at their designed spot (cards are clipped below)
       gsap.fromTo(cards, { '--arc': (i, c) => Math.abs(parseFloat(getComputedStyle(c).getPropertyValue('--lift')) || 0) * k + 'px' }, {

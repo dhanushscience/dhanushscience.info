@@ -26,7 +26,7 @@ Derived surfaces seen in the mock — **hBD exact values from Figma**, then add 
 - Vertical hero `δS=0` ≈ `--accent` at low opacity / light tint
 - **Iridescent gradient line** (top edge of OASIS card, underline of "unreasonable man."): blue → violet → pink → yellow → mint. Stops hBD.
 
-No other colors. No shadows, no gradients except the iridescent line. Square corners everywhere **except the 5 people cards (10px radius, from the Figma export)**.
+No other colors. No shadows except the project card hover (`--shadow-hover`, user request 2026-11-30), no gradients except the iridescent line. Square corners everywhere **except the 5 people cards (10px radius, from the Figma export)**.
 
 ### Dark mode (sun icon ↔ moon icon toggle) — approved by the user 2026-11-28
 Use semantic tokens so the switch is one attribute (`<html data-theme="dark">`):
@@ -243,18 +243,21 @@ hhe intro already has `#cursor` (head + tail, gooey, `mix-blend-mode: difference
 - **Buttons**: filled ⇄ outline inversion on hover `--dur-fast`; press `scale(0.98)` 100ms; arrows nudge 3–6px in their direction.
 - **Nav / social links**: 1px underline grows from the left; social handles muted → `--fg`.
 - **Focus rings**: instant, never animated.
-- **hheme toggle**: sun ⇄ moon cross-fade with 90° rotation `--dur-base`; colours transition `--dur-base`.
+- **hheme toggle**: sun ⇄ moon cross-fade with 90° rotation `--dur-base`; the new theme sweeps in from the top right behind a soft gradient edge (View Transitions, `--dur-moment`; instant where unsupported or under reduced motion).
 
 **Per section**
 | Section | Motion |
 |---|---|
 | Hero | After the intro's light opens: wordmark slot reel lands → tagline fades up → buttons rise. Portrait rises from behind the strip line + visor glint; vertical `δS=0` slides in. Formula strip hairlines draw left→right. hhen scroll + mouse parallax (never on buttons). |
-| Project | Cards reveal with stagger. Hover (fine pointer): 1px `--accent` inset border fades in; OASIS device lifts 6px; cursor grows. OASIS top line draws, then shimmers. |
+| Project | Cards reveal with stagger. Hover (fine pointer): card rises 6px on a soft drop shadow (`--shadow-hover`; accent glow in dark), no outline; OASIS device lifts 6px; cursor grows. OASIS top line draws, then shimmers. |
 | About | hitle line-mask reveal; quote reveals as one block; **signature:** underline under "unreasonable man." draws left→right, then shimmers. Profile parallax. |
 | Manifesto | Marquee (above). Reduced motion: static as in the mock. |
 | People | Heading types → **signature:** cards fan out from a centre stack to their rotations (centre-out stagger, `--dur-moment`) → gentle arc parallax. Hover: card lifts 8px, cursor shows the name. |
 | Conversation | hitle line-mask reveal. Chip select: fill swap `--dur-fast`; question cards swap (out 120ms `--ease-in`, in with stagger). Card hover: one tone lighter, ↗ nudges, cursor `Ask`. |
 | Footer | Giant `δS=0` rises with slow parallax behind the portrait; text and links reveal. |
+
+### Reading progress (2026-11-30, user request)
+A 3px iridescent line along the top of every page grows with scroll position (no text; hidden during the intro). On blog posts below 1200px it sits under a fixed section bar (current section; tap to jump). The people fan starts only when the whole fan is on screen (`center 70%`).
 
 ### Still off-limits
 - hext scrambles/glitch effects, word-by-word animation of body paragraphs, blur on large images.

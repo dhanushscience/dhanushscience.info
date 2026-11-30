@@ -41,7 +41,7 @@ Personal portfolio for Dhanush Science. One page: an existing scroll-driven intr
 ## Design fidelity guardrails
 1. **Match the design exactly.** Figma (via MCP) > `private/mainpage.png` > `DESIGN.md`. Don't "improve", restyle, reorder or add sections.
 1b. **Figma is placed, not responsive** (absolute positions, no auto-layout). Take sizes, spacing, colours and type from it, but **never copy absolute `left/top` coordinates** or fixed pixel widths from `get_design_context` output. Rebuild every section with flex/grid, `clamp()` type, and `max-width` containers so it matches the mock at 1440px and flows correctly from 360px to 1920px+ (DESIGN.md §3). Check 360, 390, 768, 1024, 1440 and 1920.
-2. **Colors**: only the 4 brand tokens in `DESIGN.md` plus the derived surfaces and dark-mode semantic tokens listed there, all as CSS custom properties. No raw hex in rules, no new colors, no shadows, no gradients except the iridescent line, no border-radius except the people cards (10px).
+2. **Colors**: only the 4 brand tokens in `DESIGN.md` plus the derived surfaces and dark-mode semantic tokens listed there, all as CSS custom properties. No raw hex in rules, no new colors, no shadows except the project card hover (`--shadow-hover`), no gradients except the iridescent line, no border-radius except the people cards (10px).
 3. **Fonts**: Nebula = nav + wordmark only. Sora = headings/display. Montserrat = body/UI. No other families, no system-font fallbacks that visibly differ.
 4. **Copy is verbatim** from DESIGN.md (user corrections already applied there). Don't rewrite or "fix" it.
 5. **TBD values** in DESIGN.md: read them from Figma. If Figma isn't connected, ask — don't eyeball and move on.

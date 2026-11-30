@@ -41,6 +41,7 @@
   --solid-fg: var(--white);
   --invert-bg: var(--black);               /* EXPLORE card */
   --invert-fg: var(--white);
+  --shadow-hover: 0 24px 48px -16px rgb(11 12 14 / 0.22), 0 6px 16px -8px rgb(11 12 14 / 0.12);  /* project card hover */
 
   /* fonts */
   --font-brand: "Nebula", "Sora", sans-serif;
@@ -87,6 +88,7 @@
   --solid-fg: var(--black);
   --invert-bg: var(--white);
   --invert-fg: var(--black);
+  --shadow-hover: 0 24px 48px -16px rgb(112 132 160 / 0.4), 0 6px 20px -8px rgb(112 132 160 / 0.28);
   color-scheme: dark;
 }
 
@@ -108,6 +110,16 @@ body { overflow-x: clip; }
 html.theme-ready, html.theme-ready body {
   transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
+
+/* theme switch (main.js): the new theme sweeps in from the toggle's corner behind a soft gradient edge */
+html.theme-wipe, html.theme-wipe *, html.theme-wipe *::before, html.theme-wipe *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  -webkit-mask: linear-gradient(to bottom left, black 40%, transparent 60%) no-repeat 100% 0% / 250% 250%;
+  mask: linear-gradient(to bottom left, black 40%, transparent 60%) no-repeat 100% 0% / 250% 250%;
+  animation: theme-wipe var(--dur-moment) ease-in-out;
+}
+@keyframes theme-wipe { from { -webkit-mask-position: 0% 100%; mask-position: 0% 100%; } }
 
 ::selection { background: var(--contrast); color: var(--black); }
 
@@ -191,5 +203,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* iridescent line (OASIS top edge, quote underline) */
 .iridescent { background: var(--iridescent); }
+
+/* reading progress (main.js), every page; hidden while the home intro is on screen */
+.scroll-progress {
+  position: fixed; left: 0; right: 0; top: var(--progress-top, 0px); height: 3px; z-index: 48;
+  transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+body:has(.track) .scroll-progress { display: none; }
 
 /* reveal hidden states apply only once motion.js has added .has-motion (content visible without JS) */
