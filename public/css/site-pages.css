@@ -3,15 +3,18 @@
 
 /* same reset as the home page (inline in public/index.html) */
 * { margin: 0; box-sizing: border-box; }
+/* no visible scrollbars (same as the home page); scrolling still works */
+html, .side, .secbar ol { scrollbar-width: none; }
+html::-webkit-scrollbar, .side::-webkit-scrollbar, .secbar ol::-webkit-scrollbar { display: none; }
 
 .site-header {
   display: flex; align-items: center;
   max-width: var(--maxw); margin-inline: auto;
-  height: calc(117 * var(--u));
+  height: calc(76 * var(--u)); min-height: 60px;
   padding: 0 calc(27 * var(--u)) 0 calc(92 * var(--u));
 }
 .site-header__logo { display: block; flex: none; }
-.site-header__logo img { height: calc(78 * var(--u)); width: auto; }
+.site-header__logo img { height: calc(56 * var(--u)); width: auto; }
 .site-header__nav {
   display: flex; gap: calc(52 * var(--u)); margin-left: auto;
   font-family: var(--font-brand); font-size: var(--fs-nav); line-height: calc(44 * var(--u));
@@ -56,8 +59,8 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: none; }
 @media (hover: hover) and (pointer: fine) { .bfoot__social a:hover .bfoot__handle { color: var(--white); } .bfoot__totop:hover { color: var(--accent); } }
 
 @media (max-width: 768px) {
-  .site-header { height: 72px; padding: 0 8px 0 16px; }
-  .site-header__logo img { height: 70px; }
+  .site-header { height: 60px; padding: 0 8px 0 16px; }
+  .site-header__logo img { height: 48px; }
   .site-header__nav { gap: 18px; font-size: 12px; line-height: 44px; }
   .theme-toggle { margin-left: 6px; }
   .bfoot { margin-top: 0; }

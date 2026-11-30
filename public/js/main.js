@@ -15,9 +15,14 @@
 
   /* 1. Theme toggle */
   var toggle = document.getElementById('theme-toggle');
+  var wipeRun = 0;
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
+    labelToggle(theme);
+  }
+
+  function labelToggle(theme) {
     if (!toggle) return;
     var dark = theme === 'dark';
     toggle.setAttribute('aria-pressed', String(dark));
@@ -27,9 +32,17 @@
   if (toggle) {
     applyTheme(root.getAttribute('data-theme') || (darkQuery && darkQuery.matches ? 'dark' : 'light'));
     toggle.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
+      // the button state, not data-theme: that one only changes once the wipe has taken its first snapshot
+      var next = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
       storageSet('ds-theme', next);
+      if (!document.startViewTransition || (reduceMotion && reduceMotion.matches)) { applyTheme(next); return; }
+      labelToggle(next);  // at once: the intro's own toggle copies the label right after this click
+      root.classList.add('theme-wipe');
+      var run = ++wipeRun;  // a second click skips the first wipe: only the last one cleans up
+      var done = function () { if (run === wipeRun) root.classList.remove('theme-wipe'); };
+      var wipe = document.startViewTransition(function () { root.setAttribute('data-theme', next); });
+      wipe.ready.catch(function () {});  // a skipped wipe rejects `ready`; the theme still changes
+      wipe.finished.then(done, done);
     });
   }
 
@@ -47,6 +60,21 @@
   requestAnimationFrame(function () {
     requestAnimationFrame(function () { root.classList.add('theme-ready'); });
   });
+
+  /* Reading progress: the iridescent line along the top follows the scroll position */
+  var bar = document.createElement('div');
+  bar.className = 'scroll-progress iridescent';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  function progress() {
+    var max = root.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
+  }
+  window.addEventListener('scroll', progress, { passive: true });
+  window.addEventListener('resize', progress);
+  // page height changes without a scroll too (images, fonts, the intro collapsing)
+  if (window.ResizeObserver) new ResizeObserver(progress).observe(document.body);
+  progress();
 
   /* 2. Role chips -> question set */
   var SUBJECTS = {

@@ -50,10 +50,10 @@ img[src$="jiva.webp"].card__art { width: calc(179 * var(--u)); right: calc(54 * 
 /* bigger than Figma so it reads as coming out of the box (user); bottom stays 24u above the card's bottom */
 .oasis__device { position: absolute; right: calc(45 * var(--u)); top: calc(-62 * var(--u)); width: calc(262 * var(--u)); height: auto; z-index: 2; transition: transform var(--dur-base) var(--ease-out); }
 
-/* hover: inset accent border fades in, device lifts */
-.card::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--accent); opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-out); }
+/* hover: the card rises on a soft drop shadow, device lifts (`translate`, so GSAP's reveal `transform` is untouched) */
+.card { transition: translate var(--dur-reveal) var(--ease-enter), box-shadow var(--dur-reveal) var(--ease-enter); }
 @media (hover: hover) and (pointer: fine) {
-  .card:hover::after { opacity: 1; }
+  .card:hover { translate: 0 -6px; box-shadow: var(--shadow-hover); }
   .oasis:hover .oasis__device { transform: translateY(-6px); }
   .card:hover .card__art { transform: translateY(-5px); }
 }

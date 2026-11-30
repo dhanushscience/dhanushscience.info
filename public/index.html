@@ -48,6 +48,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Sora:wght@400;600;700&display=swap">
 <link rel="preload" href="/fonts/Nebula-Regular.otf" as="font" type="font/otf" crossorigin>
+<!-- the intro's chrome texture (SVG pattern, found late by the parser): fetch it with the HTML -->
+<link rel="preload" href="/logo-texture.png" as="image" fetchpriority="high">
 <style>
   /* the intro opens onto the current theme (tokens from /css/base.css) */
   :root { --paper: var(--bg); --ink: var(--fg); --trace: var(--fg); --ink-soft: color-mix(in srgb, var(--ink) 62%, transparent); }
@@ -91,6 +93,12 @@
   .grain {
     position: absolute; inset: 0; opacity: .08; pointer-events: none; mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* the glow ahead (the vanishing point), flaring into a burst as you break out into the light */
+  .core {
+    position: absolute; left: 50%; top: 50%; width: 100vmax; height: 100vmax; margin: -50vmax;
+    opacity: 0; pointer-events: none; mix-blend-mode: screen; transform: scale(.3);
+    background: radial-gradient(closest-side, #f4f8ff, #cfe0ffb0 12%, #8ea8ff40 38%, #5a4cff14 62%, transparent);
   }
   /* the light at the end of the tunnel: a circle that grows to fill the screen, glow on the wrapper */
   .aperture { position: absolute; inset: 0; filter: drop-shadow(0 0 24px #fff9) drop-shadow(0 0 60px #fff4); }
@@ -317,6 +325,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
         <div class="nebula" id="nebula"></div>
         <div class="grain"></div>
         <canvas class="bits" id="bits"></canvas>
+        <div class="core" id="core"></div>
         <div class="aperture"><div class="light" id="light"></div></div>
       </div>
 
@@ -607,6 +616,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
   const sheenGrad = $('sheenGrad'), irisGrad = $('irisGrad'), hint = $('hint');
   const lamp = $('lamp');
   const env = { lx: 80, ly: 60 };  // smoothed cursor position for the gloss lamp
+  const core = $('core');
   const inside = $('inside'), bits = $('bits'), nebula = $('nebula'), light = $('light'), portalShape = $('portalShape');
   const hot = $('hot'), hotGrad = $('hotGrad'), hotStroke = $('hotStroke'), coolStroke = $('coolStroke');
   const outline = $('outline'), tip = $('tip'), tracesG = $('traces');
@@ -749,6 +759,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
   }
 
   // ---- binary tunnel: bits in 3D, flying outward from the centre ----
+  // Motion blur is real, two ways: every streak is drawn over the path it covered during a short
+  // "shutter" (from its depth `vel * EXPO` ago to now, so it flips when scrolling back), and the canvas
+  // only fades (doesn't clear), so fast things leave an afterglow. All rates use dt.
   const bctx = bits.getContext('2d');
   const glyph = ch => {  // pre-rendered digit sprites, scaled per bit (far cheaper than text per bit)
     const c = document.createElement('canvas'); c.width = 48; c.height = 64;
@@ -756,105 +769,159 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, 24, 34); return c;
   };
   const glyphs = [glyph('0'), glyph('1')];
+  // streak sprite, tail (left) to head (right): violet tail, blue-white body, white head, warm leading
+  // edge. The colour bands stretch with the streak, so the chromatic fringe only shows at speed.
+  const streak = (() => {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 16;
+    const g = c.getContext('2d'), lg = g.createLinearGradient(0, 0, 128, 0);
+    lg.addColorStop(0, 'rgba(80,60,255,0)'); lg.addColorStop(.4, 'rgba(100,110,255,.35)');
+    lg.addColorStop(.78, 'rgba(190,220,255,.9)'); lg.addColorStop(.92, '#fff'); lg.addColorStop(1, 'rgba(255,140,110,.85)');
+    g.fillStyle = lg; g.fillRect(0, 0, 128, 16);
+    const vg = g.createLinearGradient(0, 0, 0, 16);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(.5, '#000'); vg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'destination-in'; g.fillStyle = vg; g.fillRect(0, 0, 128, 16);
+    return c;
+  })();
+  let R = 1;  // canvas pixels per CSS pixel
+  // one streak along the ray from the vanishing point (ox, oy) through unit (ux, uy), from radius r0
+  // (where it was) to r1 (where it is now); never shorter than its width, so slow ones read as dots
+  function smear(ox, oy, ux, uy, r0, r1, wd) {
+    let l = r1 - r0;
+    if (Math.abs(l) < wd) { l = l < 0 ? -wd : wd; r0 = r1 - l; }
+    bctx.setTransform(R * ux * l, R * uy * l, -R * uy * wd, R * ux * wd, R * (ox + ux * r0), R * (oy + uy * r0));
+    bctx.drawImage(streak, 0, -.5, 1, 1);
+  }
   const field = Array.from({ length: 450 }, () => ({
     x: (Math.random() * 2 - 1) * 1.6, y: (Math.random() * 2 - 1), d: Math.random(), b: Math.random() < .5 ? 1 : 0,
   })).filter(p => Math.hypot(p.x, p.y) > .08);  // keep the very centre clear for the light
-  // deep space behind the tunnel: twinkling stars + a faint nebula (pre-rendered once)
-  // warp stars: 3D points that stretch into streaks the faster you go
-  const stars = Array.from({ length: 420 }, () => {
+  // warp stars in three depth layers: far ones crawl and barely shift with the camera, near ones rush
+  const LAYER = [{ v: .45, w: .5, a: .45, par: .25 }, { v: 1, w: .9, a: .75, par: .55 }, { v: 1.9, w: 1.5, a: 1, par: 1 }];
+  const stars = Array.from({ length: 540 }, (_, i) => {
     const a = Math.random() * 6.283, r = 0.15 + Math.random() ** 0.7 * 2.2;  // keep a clear core
-    return { x: Math.cos(a) * r, y: Math.sin(a) * r, d: Math.random(), w: 0.5 + Math.random() };
+    return { x: Math.cos(a) * r, y: Math.sin(a) * r, d: Math.random(), w: 0.5 + Math.random(), L: LAYER[i % 3] };
   });
-  let starTravel = 0;
-  function drawSpace(now, z, spin, w, h, cx, cy, f, dt, drive) {
-    // nebula is a CSS layer (smooth at full resolution); it just follows the same slow spin
-    nebula.style.transform = `rotate(${spin * 0.15}rad) scale(${1 + z * 0.4 + drive * 0.3})`;
-    // warp drive: speed and streak length both grow with `drive` (0 cruising .. 1 full jump)
-    starTravel += dt * 0.00025 * (1 + drive * 7);
-    const len = 0.015 + drive * 0.22;                     // streak length in depth units
-    bctx.save();
-    bctx.translate(cx, cy);
-    bctx.rotate(spin * 0.15);
-    bctx.strokeStyle = '#cfe3ff';
-    bctx.lineCap = 'round';
+  const frac = v => v - Math.floor(v);
+  let starTravel = 0, starVel = 0;
+  function drawSpace(now, z, spin, w, h, ox, oy, sx, sy, f, dt, drive, scrollV) {
+    // nebula: the farthest layer, a CSS gradient that follows the slow spin and only a little of the drift
+    nebula.style.transform = `translate(${sx * .15}px, ${sy * .15}px) rotate(${spin * 0.15}rad) scale(${1 + z * 0.4 + drive * 0.5})`;
+    // warp drive: cruising speed climbs steeply with `drive`; the scroll itself pushes (or pulls) the stars
+    const target = 0.0003 + drive * 0.0012 + drive ** 3 * 0.0025 + scrollV * 2.2;
+    starVel += (target - starVel) * (1 - Math.exp(-dt / 140));
+    starTravel += starVel * dt;
+    const EXPO = 60 + drive * 140;             // shutter, ms: longer at speed = longer streaks
+    const bright = 0.55 + drive * 0.45;
+    const c = Math.cos(spin * 0.15), s0 = Math.sin(spin * 0.15);
+    bctx.globalCompositeOperation = 'lighter';  // overlapping streaks bloom where they crowd
     for (const s of stars) {
-      const d = 1 - ((s.d + starTravel) % 1);
+      const v = starVel * s.L.v, d = 1 - frac(s.d + starTravel * s.L.v);
       if (d < 0.02) continue;
-      const tail = Math.min(1, d + len);
-      const x1 = s.x / d * f, y1 = s.y / d * f, x0 = s.x / tail * f, y0 = s.y / tail * f;
-      if (Math.abs(x0) > w || Math.abs(y0) > h) continue;
-      bctx.globalAlpha = Math.min(1, (1 - d) * 1.6) * (0.5 + drive * 0.5);
-      bctx.lineWidth = Math.min(2.6, s.w * (0.6 + (1 - d) * 1.4));
-      bctx.beginPath(); bctx.moveTo(x0, y0); bctx.lineTo(x1 + 0.01, y1); bctx.stroke();
+      const d0 = Math.min(1, Math.max(0.02, d + v * EXPO));  // depth one shutter ago
+      const x = s.x * c - s.y * s0, y = s.x * s0 + s.y * c, rr = Math.hypot(x, y);
+      const r1 = rr / d * f;
+      const vx = ox + sx * s.L.par, vy = oy + sy * s.L.par;
+      if (Math.abs(x / d * f) > w || Math.abs(y / d * f) > h) continue;
+      bctx.globalAlpha = Math.min(1, (1 - d) * 1.6) * s.L.a * bright;
+      smear(vx, vy, x / rr, y / rr, rr / d0 * f, r1, Math.min(3.5, s.w * s.L.w * (1 + (1 - d) * 2)));
     }
-    bctx.restore();
-    // faint glow at the vanishing point: the light you're heading toward
-    const glow = bctx.createRadialGradient(cx, cy, 0, cx, cy, f * 1.4);
-    // core brightens into the jump
-    glow.addColorStop(0, `rgba(235,244,255,${0.06 + drive * 0.14})`); glow.addColorStop(1, 'rgba(235,244,255,0)');
-    bctx.globalAlpha = 1; bctx.fillStyle = glow; bctx.fillRect(0, 0, w, h);
+    bctx.setTransform(R, 0, 0, R, 0, 0);
+    bctx.globalCompositeOperation = 'source-over';
   }
 
   function sizeBits() {
-    const r = Math.min(devicePixelRatio || 1, 2);
-    bits.width = innerWidth * r; bits.height = innerHeight * r;
-    bctx.setTransform(r, 0, 0, r, 0, 0);
+    R = Math.min(devicePixelRatio || 1, 1.5);  // streaks are soft anyway; keeps phones at 60fps
+    bits.width = innerWidth * R; bits.height = innerHeight * R;
+    bctx.setTransform(R, 0, 0, R, 0, 0);
   }
   // time tunnel: twisting hexagon rings + spiralling bits; scrolling speed = warp speed
-  let lastNow = 0, lastZ = 0, zVel = 0, travelAcc = 0;
+  let lastNow = 0, lastZ = 0, zVel = 0, scrollV = 0, travelAcc = 0, lastTravel = 0, bitVel = 0;
   function drawBits(now, z) {
-    const w = innerWidth, h = innerHeight, cx = w / 2, cy = h / 2, f = Math.min(w, h) * 0.175;
-    if (!lastNow || now - lastNow > 200) lastZ = z;    // first frame / tunnel re-entered: no fake speed spike
-    const dt = Math.min(50, now - (lastNow || now)); lastNow = now;
-    zVel += (Math.abs(z - lastZ) / Math.max(dt, 1) * 1000 - zVel) * 0.05; lastZ = z;  // scroll speed, eased
+    const w = innerWidth, h = innerHeight, f = Math.min(w, h) * 0.175;
+    const fresh = !lastNow || now - lastNow > 200;  // first frame / tunnel re-entered: no fake speed spike
+    if (fresh) lastZ = z;
+    const dt = Math.max(1, Math.min(50, now - (lastNow || now))); lastNow = now;
+    const k = 1 - Math.exp(-dt / 300);
+    zVel += (Math.abs(z - lastZ) / dt * 1000 - zVel) * k;  // scroll speed, eased
+    scrollV += ((z - lastZ) / dt - scrollV) * k;          // signed, per ms
+    lastZ = z;
     const warp = Math.min(3, zVel * 6);                 // 0 at rest, up to 3 when scrolling fast
     travelAcc += dt * 0.00016 * (1 + warp);
     const travel = travelAcc + z * 1.8;                 // drift + scroll position
+    if (fresh) { lastTravel = travel; bitVel = 0; }
+    bitVel += ((travel - lastTravel) / dt - bitVel) * (1 - Math.exp(-dt / 120)); lastTravel = travel;
     const spin = now * 0.00008 + z * 1.5;
-    bctx.clearRect(0, 0, w, h);
     // warp drive builds through the passage (accelerating) and scrolling fast adds a boost
     const drive = clamp(span(z, .3, .78) ** 2 + warp / 3 * 0.4);
     lastDrive = drive;
-    drawSpace(now, z, spin, w, h, cx, cy, f, dt, drive);
-    bctx.strokeStyle = '#fff';
+    // afterglow: fade what's there instead of clearing; it lingers longer the faster we go
+    const fade = fresh ? 1 : 1 - Math.exp(-dt / (5 + 18 * drive * drive));
+    bctx.setTransform(R, 0, 0, R, 0, 0);
+    if (fade > .97) bctx.clearRect(0, 0, w, h);
+    else { bctx.globalCompositeOperation = 'destination-out'; bctx.globalAlpha = fade; bctx.fillRect(0, 0, w, h); bctx.globalCompositeOperation = 'source-over'; }
+    // camera: a slow drift with speed and a fine shake at the peak, both settling as the light opens
+    // (none under reduced motion); near layers shift more than far ones (parallax)
+    const open = 1 - span(z, .7, .82);
+    const drift = reduced ? 0 : drive * open * Math.min(w, h) * 0.03;
+    const shake = reduced ? 0 : clamp((drive - .6) / .4) ** 2 * open * 2.4;
+    const sx = Math.sin(now * 0.00037) * drift + (Math.sin(now * 0.031) + Math.sin(now * 0.047 + 1.3)) * shake;
+    const sy = Math.cos(now * 0.00029) * drift + (Math.sin(now * 0.037 + .7) + Math.sin(now * 0.053 + 2.1)) * shake;
+    const cx = w / 2, cy = h / 2;
+    drawSpace(now, z, spin, w, h, cx, cy, sx, sy, f, dt, drive, scrollV);
+    const ox = cx + sx, oy = cy + sy; camX = sx; camY = sy;
+    const EXPO = 60 + drive * 140;
 
-    // tunnel walls: hexagon rings coming at you, each twisted a little more than the last
+    // tunnel walls: hexagon rings coming at you, each twisted a little more than the last; each is
+    // drawn at three moments of the shutter, with a red/blue fringe at speed
+    bctx.lineJoin = 'round';
+    const fringe = clamp((drive - .35) / .5);
     for (let i = 0; i < 8; i++) {
-      const d = 1 - ((i / 8 + travel) % 1);
+      const d = 1 - frac(i / 8 + travel);
       if (d < 0.03) continue;
-      const r = 1.9 * f / d, rot = spin + d * 1.2;
-      // fades in far, out near; the tunnel brightens as you speed up
-      bctx.globalAlpha = Math.min(1, (1 - d) * 1.2) * Math.min(1, d / 0.2) * (0.12 + warp * 0.06);
-      bctx.lineWidth = Math.min(1.5, 0.4 / d);
-      bctx.beginPath();
-      for (let k = 0; k <= 6; k++) {
-        const a = rot + k * Math.PI / 3;
-        bctx[k ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      const rot = spin + d * 1.2;
+      const a0 = Math.min(1, (1 - d) * 1.2) * Math.min(1, d / 0.2) * (0.12 + warp * 0.06 + drive * 0.1);
+      for (let j = 2; j >= 0; j--) {
+        const dj = Math.min(1, d + bitVel * EXPO * j / 2), r = 1.9 * f / dj;
+        const hex = (rs, col, al) => {
+          bctx.strokeStyle = col; bctx.globalAlpha = al;
+          bctx.beginPath();
+          for (let q = 0; q <= 6; q++) { const a = rot + q * Math.PI / 3; bctx[q ? 'lineTo' : 'moveTo'](ox + Math.cos(a) * r * rs, oy + Math.sin(a) * r * rs); }
+          bctx.stroke();
+        };
+        bctx.lineWidth = Math.min(1.5, 0.4 / dj);
+        const al = a0 * (j ? 0.35 / j : 1);
+        if (fringe > 0 && !j) {
+          bctx.globalCompositeOperation = 'lighter';
+          hex(1 + .012 * fringe, '#ff3d6e', al * fringe * .6); hex(1 - .012 * fringe, '#3db4ff', al * fringe * .6);
+          bctx.globalCompositeOperation = 'source-over';
+        }
+        hex(1, '#fff', al);
       }
-      bctx.stroke();
     }
 
-    // bits: spiral as they fly, and stretch into streaks with scroll speed
+    // bits: spiral as they fly; at speed each trails a streak over its shutter path
+    const bw = Math.max(warp, drive * 2.5);
     for (const p of field) {
-      const d = 1 - ((p.d + travel) % 1);    // depth: 1 = far away, ~0 = rushing past the camera
+      const d = 1 - frac(p.d + travel);    // depth: 1 = far away, ~0 = rushing past the camera
       if (d < 0.04) continue;
       const a = spin * 0.6 + (1 - d) * 0.6, c = Math.cos(a), s0 = Math.sin(a);
       const x = p.x * c - p.y * s0, y = p.x * s0 + p.y * c;
-      const sx = cx + x / d * f, sy = cy + y / d * f;
-      if (sx < -80 || sy < -80 || sx > w + 80 || sy > h + 80) continue;
+      const sxp = ox + x / d * f, syp = oy + y / d * f;
+      if (sxp < -80 || syp < -80 || sxp > w + 80 || syp > h + 80) continue;
       if (Math.random() < 0.01) p.b ^= 1;     // bits flip
       const s = Math.min(40, 7.5 / d);       // grows as it nears the camera, capped
       // fade in from the distance and out again before it reaches the camera: no giant digits
       const alpha = Math.min(1, (1 - d) * 2) * Math.min(1, (d - 0.04) / 0.18) * (p.b ? 0.85 : 0.5);
-      const bw = Math.max(warp, drive * 2.5);
-      if (bw > 0.3 && d < 0.6) {             // warp streak trailing back toward the centre
-        const d2 = d + 0.03 * bw;
-        bctx.globalAlpha = alpha * 0.35;
-        bctx.lineWidth = 1;
-        bctx.beginPath(); bctx.moveTo(cx + x / d2 * f, cy + y / d2 * f); bctx.lineTo(sx, sy); bctx.stroke();
+      if (bw > 0.3 && d < 0.7) {
+        const d0 = Math.min(1, Math.max(0.04, d + bitVel * EXPO * (0.6 + bw * .5)));
+        const rr = Math.hypot(x, y);
+        bctx.globalCompositeOperation = 'lighter';
+        bctx.globalAlpha = alpha * Math.min(.8, bw * .35);
+        smear(ox, oy, x / rr, y / rr, rr / d0 * f, rr / d * f, Math.min(4, s * .12));
+        bctx.setTransform(R, 0, 0, R, 0, 0);
+        bctx.globalCompositeOperation = 'source-over';
       }
       bctx.globalAlpha = alpha;
-      bctx.drawImage(glyphs[p.b], sx - s * .375, sy - s / 2, s * .75, s);
+      bctx.drawImage(glyphs[p.b], sxp - s * .375, syp - s / 2, s * .75, s);
     }
     bctx.globalAlpha = 1;
   }
@@ -872,8 +939,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
   document.addEventListener('pointerleave', () => cursor.style.opacity = 0);
   document.addEventListener('pointerenter', () => m.seen && (cursor.style.opacity = 1));
 
-  // any intent to move on skips to the end of the intro (keeps the chrome flash)
-  const skipIntro = () => { introStart = Math.min(introStart, performance.now() - T.flow[1]); };
+  // any intent to move on skips to the end of the intro (keeps the chrome flash); input on the gate
+  // (a long press on Enter, a stray tap) is not one: it would play out the intro unseen under the gate
+  const skipIntro = () => { if (!root.classList.contains('gated')) introStart = Math.min(introStart, performance.now() - T.flow[1]); };
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, skipIntro, { passive: true }));
 
   // pointer in logo units (at rest, before zoom)
@@ -914,6 +982,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
     bits.style.opacity = nebula.style.opacity = bitsAmt;
     if (bitsAmt > 0) drawBits(now, z);
     const L = span(z, .7, .95);
+    // vanishing-point glow brightens with the drive, then bursts as the light breaks open (softer under
+    // reduced motion); gone before the light covers the screen, so the hand-off is plain --paper
+    const burst = span(z, .62, .74) * (1 - span(z, .76, .88)) * (reduced ? .4 : 1);
+    core.style.opacity = (Math.min(1, .3 + lastDrive * .35 + burst * .45) * span(z, .3, .45) * (1 - span(z, .8, .9))).toFixed(3);
+    core.style.transform = `translate(${camX * .55}px, ${camY * .55}px) scale(${.2 + lastDrive * .2 + burst * .7})`;
     light.style.transform = `scale(${L * L})`;
     // the hero (main page) fades in with the light's last growth, fully there the moment the light
     // covers the screen (CSS pins it to the screen meanwhile); its entrance starts with the fade
@@ -933,10 +1006,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
     }
 
     // ---- sound: warp starts faint as the warp begins, grows with it, fades as the light opens;
-    //      the arrival sound starts as the light begins to open ----
+    //      the arrival sound plays as the hero lands (html.arrived), once; going back until the hero
+    //      is gone again re-arms it ----
     sfx.update(span(z, .3, .75) * (1 - L), bitsAmt > 0 ? lastDrive : 0);
-    if (L > 0.05 && !fx.chime) { fx.chime = true; sfx.arrival(); }
-    if (z < 0.6) fx.chime = false;
+    if (a > .95 && !fx.chime) { fx.chime = true; sfx.arrival(); }
+    if (a === 0) fx.chime = false;
 
     // ---- gloss: the lamp follows the cursor, so the highlight glides along the chrome ----
     const [lx, ly] = m.seen ? toLogo(m.x, m.y) : [80, 60];
@@ -1076,6 +1150,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
   function finish() {
     const y = Math.max(0, -hero.getBoundingClientRect().top);  // keeps the hero where it is on screen (pinned or in flow)
     done = true; hold = false;
+    if (!skipped && !fx.chime) { fx.chime = true; sfx.arrival(); }  // collapsed early (in-page link mid-arrival)
     track.remove(); gate.remove();
     // a skipped load must not scroll: that would cancel the browser's scroll restoration
     if (!skipped) scrollTo(0, y);
@@ -1103,7 +1178,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
   };
 
   // ---- sound: everything synthesised with Web Audio, no files ----
-  let lastDrive = 0;
+  let lastDrive = 0, camX = 0, camY = 0;
   const fx = { chime: false };
   const sfx = (() => {
     let ctx, out, noiseBuf, bed, on = false;
@@ -1192,9 +1267,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
     function blackHole(t) {
       const d = t, dur = 5.5, lp = ctx.createBiquadFilter(), dg = ctx.createGain();
       lp.type = 'lowpass'; lp.frequency.value = 700; lp.Q.value = 2;
+      // fast swell: it marks the moment the home page lands, so it has to be heard right then
       dg.gain.setValueAtTime(0.0001, d);
-      dg.gain.exponentialRampToValueAtTime(0.09, d + 1.4);
-      dg.gain.setValueAtTime(0.09, d + 2.6);
+      dg.gain.exponentialRampToValueAtTime(0.09, d + 0.12);
+      dg.gain.setValueAtTime(0.09, d + 2.2);
       dg.gain.exponentialRampToValueAtTime(0.0001, d + dur);
       lp.connect(dg); dg.connect(out);
       [[65, 0.21], [98, 0.33], [147, 0.27]].forEach(([f, rate]) => {
@@ -1205,7 +1281,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
         wob.connect(wd); wd.connect(o.frequency);
         o.connect(lp); [o, wob].forEach(n => { n.start(d); n.stop(d + dur + 0.1); });
       });
-      hiss(d, dur - 0.5, 'bandpass', 350, 180, 0.8, 0.03, 1.5);       // cosmic hiss
+      hiss(d, dur - 0.5, 'bandpass', 350, 180, 0.8, 0.03, 0.4);       // cosmic hiss
     }
     // "locked in": a precision part seating into place. Dry and short: latch double-click,
     // a solid low thunk for the body, and a small puff of air. No sweep, no ringing.
@@ -1281,6 +1357,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
     gate.classList.add('gone');
     document.documentElement.classList.remove('gated');
     introStart = performance.now() + 50;  // audio is scheduled 50ms ahead; keep them in step
+    introDrawn = false;                    // always a fresh intro, whatever ran under the gate
     // the logo draw plays even under reduced motion: it's a stroke drawn in place (no zoom or travel), and
     // skipping it left those users with sound but no picture (many laptops/phones report reduced motion)
     sfx.intro(traces);

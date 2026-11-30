@@ -6,16 +6,18 @@ import { themeImages } from '../../themed';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (p) => !p.data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  posts.sort((a, b) => +b.data.date - +a.data.date);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, more: posts.filter((p) => p.id !== post.id).slice(0, 3) } }));
 }
 
-const { post } = Astro.props;
+const { post, more } = Astro.props;
 const { title, description, date, cover, coverDark, thumbnail } = post.data;
 const body = themeImages(post.rendered?.html ?? '');
 const toc = (post.rendered?.metadata?.headings ?? []).filter((h) => h.depth === 2);
 const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 220));
 const share = cover || thumbnail?.light || undefined;
-const when = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const when = fmt(date);
 const postUrl = new URL(`/blog/${post.id}/`, Astro.site).href;
 const person = { '@type': 'Person', name: 'Dhanush S.', url: 'https://dhanushscience.info/' };
 const jsonLd = [
@@ -46,13 +48,70 @@ const jsonLd = [
     {cover && <Themed class="cover" light={cover} dark={coverDark} alt={title} width={1200} height={750} />}
     <div class="prose" set:html={body} />
   </article>
-  {toc.length > 1 && (
-    <nav class="toc" aria-labelledby="toc-h">
-      <p id="toc-h">On this page</p>
-      <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
-    </nav>
+  {(toc.length > 1 || more.length > 0) && (
+    <div class="side">
+      {toc.length > 1 && (
+        <nav class="toc" aria-labelledby="toc-h">
+          <p id="toc-h">On this page</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      {more.length > 0 && (
+        <nav class="more" aria-labelledby="more-h">
+          <h2 id="more-h">More notes</h2>
+          <ul>{more.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></a></li>)}</ul>
+        </nav>
+      )}
+    </div>
   )}
   </div>
+  {toc.length > 1 && (
+    <details class="secbar">
+      <summary>
+        <span class="visually-hidden">Sections. Current:</span>
+        <span class="secbar__now">On this page</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+      </summary>
+      <nav aria-label="Sections">
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    </details>
+  )}
+  <script is:inline>
+    (function () {
+      var bar = document.querySelector('.secbar');
+      if (!bar) return;
+      var title = document.querySelector('.reader h1');
+      var now = bar.querySelector('.secbar__now');
+      var summary = bar.querySelector('summary');
+      var links = [].slice.call(bar.querySelectorAll('a'));
+      var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      function update() {
+        var on = title.getBoundingClientRect().bottom < 0;
+        bar.classList.toggle('is-on', on);
+        if (!on) bar.open = false;
+        var cur = -1;
+        // 96 = just below the bar plus the headings' scroll-margin
+        heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 96) cur = i; });
+        links.forEach(function (a, i) {
+          if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        });
+        var text = cur < 0 ? 'On this page' : links[cur].textContent;
+        if (now.textContent !== text) now.textContent = text;
+      }
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+      links.forEach(function (a) { a.addEventListener('click', function () { bar.open = false; }); });
+      document.addEventListener('pointerdown', function (e) { if (!bar.contains(e.target)) bar.open = false; });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || !bar.open) return;
+        bar.open = false;
+        summary.focus();
+      });
+      bar.addEventListener('focusout', function (e) { if (e.relatedTarget && !bar.contains(e.relatedTarget)) bar.open = false; });
+    })();
+  </script>
 </Base>
 
 <style>
@@ -62,15 +121,37 @@ const jsonLd = [
     padding: calc(72 * var(--u)) var(--gutter) calc(120 * var(--u));
     font-size: var(--fs-body);
   }
-  .toc { display: none; }
+  .toc, .secbar { display: none; }
+  .more { margin-top: 64px; }
   @media (min-width: 1200px) {
     .reader { grid-template-columns: minmax(0, 68ch) calc(260 * var(--u)); }
-    .toc { display: block; position: sticky; top: 40px; align-self: start; max-height: calc(100vh - 80px); overflow-y: auto; margin-top: calc(150 * var(--u)); }
+    /* short viewports: the whole column scrolls, so nothing is cut off */
+    .side { position: sticky; top: 40px; align-self: start; max-height: calc(100vh - 80px); overflow-y: auto; margin-top: calc(150 * var(--u)); }
+    .side a:focus-visible { outline-offset: -2px; }
+    .toc { display: block; }
+    .more { margin-top: 0; }
+    .toc + .more { margin-top: 40px; }
   }
-  .toc p { font: 600 14px/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .08em; padding-bottom: 12px; border-bottom: 1px solid var(--fg); }
-  .toc ol { list-style: none; margin: 0; padding: 0; }
-  .toc a { display: block; padding: 11px 0; border-bottom: 1px solid var(--accent-30); font: 500 14px/1.4 var(--font-body); transition: color var(--dur-fast) var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .toc a:hover { color: var(--accent); } .back:hover { color: var(--accent); } }
+  .toc p, .more h2 { font: 600 14px/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .08em; padding-bottom: 12px; border-bottom: 1px solid var(--fg); }
+  .side ol, .side ul { list-style: none; margin: 0; padding: 0; }
+  .side a { display: block; padding: 11px 0; border-bottom: 1px solid var(--accent-30); font: 500 14px/1.4 var(--font-body); transition: color var(--dur-fast) var(--ease-out); }
+  .more time { display: block; margin-top: 4px; font-size: 13px; color: var(--accent); }
+  @media (hover: hover) and (pointer: fine) { .side a:hover, .back:hover { color: var(--accent); } }
+
+  /* narrow screens: current-section bar; the reading-progress line (z 48) sits on its bottom edge */
+  @media (max-width: 1199.98px) {
+    :global(:root:has(.secbar.is-on)) { --progress-top: calc(49px + env(safe-area-inset-top, 0px)); }
+    .secbar.is-on { display: block; position: fixed; inset: 0 0 auto; z-index: 47; padding-top: env(safe-area-inset-top, 0px); background: var(--bg); border-bottom: 1px solid var(--accent-30); }
+    .secbar summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 48px; padding: 0 var(--gutter); font: 600 14px/1.4 var(--font-body); cursor: pointer; list-style: none; }
+    .secbar summary::-webkit-details-marker { display: none; }
+    .secbar__now { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .secbar svg { flex: none; }
+    .secbar[open] svg { transform: rotate(180deg); }
+    .secbar ol { list-style: none; margin: 0; padding: 3px 0 0; max-height: calc(100dvh - 52px - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--accent-30); }
+    .secbar a { display: flex; align-items: center; min-height: 48px; padding: 8px var(--gutter) 8px calc(var(--gutter) - 3px); border-left: 3px solid transparent; font: 500 15px/1.4 var(--font-body); }
+    .secbar a[aria-current] { border-left-color: var(--accent); background: var(--card); font-weight: 600; }
+    .secbar summary:focus-visible, .secbar a:focus-visible { outline-offset: -2px; }
+  }
 
   .back { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; font-weight: 500; font-size: 16px; transition: color var(--dur-fast) var(--ease-out); }
   .meta { margin: calc(24 * var(--u)) 0 14px; font-weight: 500; font-size: 15px; color: var(--accent); }
@@ -83,6 +164,8 @@ const jsonLd = [
   .prose :global(h2) { font: 600 clamp(24px, 2.083vw, calc(30 * var(--u))) / 1.25 var(--font-display); margin-top: 2em; }
   .prose :global(h3) { font: 600 20px/1.3 var(--font-display); margin-top: 1.8em; }
   .prose :global(h2), .prose :global(h3) { scroll-margin-top: 24px; }
+  /* clear the section bar */
+  @media (max-width: 1199.98px) { .prose :global(h2), .prose :global(h3) { scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px)); } }
   .prose :global(a) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .prose :global(a:hover) { text-decoration-color: currentColor; }
   .prose :global(strong) { font-weight: 600; }
