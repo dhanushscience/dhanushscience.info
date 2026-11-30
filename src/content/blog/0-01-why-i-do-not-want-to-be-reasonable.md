@@ -6,6 +6,7 @@ description: >-
 date: 2026-11-30
 thumbnail:
   light: /images/blog/02_TheDelusional_L.png
+cover: /images/blog/02_TheDelusional_L.png
 draft: true
 ---
 > **The 30-second version**
