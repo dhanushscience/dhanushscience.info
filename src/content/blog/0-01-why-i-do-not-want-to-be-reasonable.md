@@ -18,8 +18,7 @@ draft: false
 
 ---
 
-##   
-1. You were not born afraid of taking risks
+## 1. You were not born afraid of taking risks
 
 When you were born, you were an extreme risk taker.
 
@@ -90,7 +89,7 @@ Most people respond to that warning by asking, "Is this a good move?" I ask a di
 ![upside.png](/images/blog/upside.png)
 
 For most big decisions, the answer looks like that sketch: a **temporary survival downside** and a **potential life-changing upside**. Money can be earned again. Skills can be learned.   
-  
+
 Permanent damage to your health or safety is different, and it deserves real caution. But if the downside is recoverable, the answer should not be a reflexive **"NO"**.
 
 I believed I could figure things out along the way. That belief did not come from nowhere. It came from every time I had been stuck on a hard problem and eventually found a way through. Each of those moments was a small piece of evidence that said "*I can do this"*
@@ -99,7 +98,7 @@ But belief alone is not enough. One of my earlier attempts taught me that the ha
 
 **I would say if that decision does not kill you should take that risk!** 
 
-## 5. I did not know how, but I knew "I will" 
+## 5. I did not know how, but I knew "I will"
 
 *Short version: When I saw an Instagram ad, I did not think "someone else already built that." I thought "I can build my own."*
 
@@ -108,7 +107,7 @@ Project OASIS started when I came across a three-button device concept from Aina
 ![image.png](/images/blog/image.png)
 
 Post: [PROJECT OASIS](https://lnkd.in/p/d4Sk5kEG)  
-  
+
 After using it every day, I hit a limitation: for most things, I still had to go back to the keyboard. Then one day, scrolling through Instagram, I saw ad for Wispr Flow showing voice-to-text typing.
 
 My first thought was: *what if I combined voice with my own three-button device?*
@@ -160,7 +159,7 @@ That is why I believe in choosing an environment that challenges you. For me, ha
 *Short version: Most people raise their effort only when the stakes are high. The best keep their standards even when nothing seems to be on the line.*
 
 Most people put in more effort when the stakes are high, and ease off when they are low. My friends put more effort for more credit subject assignment and for low credit subject they almost  zero efforts, Even  I remember one of my lecturer asked me *"isteal iduke bekitha?" ("was it necessary this much effort?")*  when I come prepared for a low credit biology subject presentation.   
-  
+
 **Top people never drop their standards, even when the stakes are low**, because their standards were never about the stakes. They are about who they believe they are.
 
 Self-belief is not just the confidence you feel before a big moment. **It is how you show up when nothing seems to be on the line.**
@@ -193,7 +192,7 @@ Take that one item and do this today:
 4. **Take one small step before this week ends.** Register. Message someone. Build the first rough version.
 
 You do not need everyone to believe in your idea. You do not even need the whole plan.   
-  
+
 **You only need to believe in yourself enough to begin.**
 
 Being unreasonable is not about believing you can do absolutely anything. It is about refusing to let the limits of your current environment become the limits of your imagination.
