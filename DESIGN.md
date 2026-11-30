@@ -257,7 +257,7 @@ hhe intro already has `#cursor` (head + tail, gooey, `mix-blend-mode: difference
 | Footer | Giant `δS=0` rises with slow parallax behind the portrait; text and links reveal. |
 
 ### Reading progress (2026-11-30, user request)
-A 3px iridescent line along the top of every page grows with scroll position (no text; hidden during the intro). On blog posts below 1200px it sits under a fixed section bar (current section; tap to jump). The people fan starts only when the whole fan is on screen (`center 70%`).
+A 3px iridescent line along the top of every page grows with scroll position (no text; hidden during the intro). On blog posts below 1200px it sits under a fixed section bar (current section; tap to jump, opening as a bordered pop-up panel with a shadow over the dimmed article). The people fan starts only when the whole fan is on screen (`center 70%`).
 
 ### Still off-limits
 - hext scrambles/glitch effects, word-by-word animation of body paragraphs, blur on large images.
