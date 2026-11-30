@@ -66,7 +66,9 @@
   .qmenu__btn { top: 16px; right: 16px; }
   .qmenu__top { top: 16px; right: calc(16px + 52px); }
   .qmenu__panel { padding: 96px 16px 24px; }
-  .qmenu__nav { font-size: 40px; }
+  /* sized so "Start a conversation" (about 10.4em wide) stays on one line down to 320; the gap keeps entries apart */
+  .qmenu__nav { font-size: min(40px, calc((100vw - 32px) / 10.6)); gap: 12px; }
+  .qmenu__nav a { padding-block: 7px; white-space: nowrap; }  /* 44px tap height even at 320 */
 }
 @media (prefers-reduced-motion: reduce) {
   .qmenu__btn, .qmenu__top, .qmenu__bar, .qmenu__panel, .qmenu__nav a { transition: none !important; }

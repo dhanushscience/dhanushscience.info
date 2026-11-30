@@ -104,6 +104,8 @@ const jsonLd = [
       update();
       links.forEach(function (a) { a.addEventListener('click', function () { bar.open = false; }); });
       document.addEventListener('pointerdown', function (e) { if (!bar.contains(e.target)) bar.open = false; });
+      // the dimmed backdrop belongs to the bar itself; closing on click (not pointerdown) keeps the tap off the article
+      bar.addEventListener('click', function (e) { if (e.target === bar) bar.open = false; });
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape' || !bar.open) return;
         bar.open = false;
@@ -147,9 +149,13 @@ const jsonLd = [
     .secbar__now { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     .secbar svg { flex: none; }
     .secbar[open] svg { transform: rotate(180deg); }
-    .secbar ol { list-style: none; margin: 0; padding: 3px 0 0; max-height: calc(100dvh - 52px - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--accent-30); }
-    .secbar a { display: flex; align-items: center; min-height: 48px; padding: 8px var(--gutter) 8px calc(var(--gutter) - 3px); border-left: 3px solid transparent; font: 500 15px/1.4 var(--font-body); }
-    .secbar a[aria-current] { border-left-color: var(--accent); background: var(--card); font-weight: 600; }
+    /* open: a separate pop-up panel over the dimmed article */
+    .secbar[open]::before { content: ""; position: fixed; inset: calc(49px + env(safe-area-inset-top, 0px)) 0 0; z-index: -1; background: color-mix(in srgb, var(--black) 72%, transparent); touch-action: none; }
+    .secbar nav { position: absolute; top: calc(100% + 12px); left: 12px; right: 12px; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); border: 1px solid var(--accent); box-shadow: var(--shadow-hover); }
+    .secbar ol { list-style: none; margin: 0; padding: 0; max-height: calc(100dvh - 88px - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; }
+    .secbar li + li { border-top: 1px solid var(--accent-30); }
+    .secbar a { display: flex; align-items: center; min-height: 48px; padding: 8px 16px 8px 13px; border-left: 3px solid transparent; font: 500 15px/1.4 var(--font-body); }
+    .secbar a[aria-current] { border-left-color: var(--fg); background: var(--accent-30); font-weight: 600; }
     .secbar summary:focus-visible, .secbar a:focus-visible { outline-offset: -2px; }
   }
 
