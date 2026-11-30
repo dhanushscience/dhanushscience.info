@@ -13,7 +13,7 @@ draft: false
 > - Every hard decision I have made started with believing I could do it before I had any proof.
 > - When people say "That's too risky," ask "Is it safe?" Most big bets have a temporary downside and a life-changing upside.
 > - Most rules are assumptions disguised as rules. Ask why the wall is even there.
-> - Nobody is truly disciplined. People run on quiet belief, the discomfort of falling behind, and the right environment.
+> - Nobody is truly disciplined. People run on delusional belief, the discomfort of falling behind, and the right environment.
 > - The 0.01% believe in themselves first, and never drop their standards, even when the stakes are low.
 
 ---
