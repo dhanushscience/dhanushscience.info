@@ -1,10 +1,11 @@
 ---
 title: "First-Principles Thinking: What I Ask Before I Build"
-description: How one judge's question taught me first-principles thinking,
-  leading to a patent and an SIH 2025 win.
+description: >-
+  How one judge's question taught me first-principles thinking, leading to a
+  patent and an SIH 2025 win.
 date: 2026-11-26
 thumbnail:
-  light: /images/blog/THUMBNAIL_BLOG-3.png
+  light: /images/blog/01_FristPrinicple.png
 draft: false
 ---
 > **The 30-second version**
