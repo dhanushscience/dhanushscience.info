@@ -1,8 +1,8 @@
 ---
 title: "0.01%: Why I Do Not Want to Be Reasonable"
 description: >-
-  What if the confidence people call "delusional" is exactly what it takes to
-  build something new?
+  What if delusional self-belief is the sixth sense you were born with, waiting
+  to be used?
 date: 2026-11-30
 thumbnail:
   light: /images/blog/02_TheDelusional_L.png
