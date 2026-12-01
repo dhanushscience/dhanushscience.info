@@ -28,7 +28,7 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
       <p class="alog__time" aria-live="polite"></p>
       <input type="range" min="0" max="1000" step="1" value="0" aria-label="Seek in the audio">
       <div class="alog__bars" aria-hidden="true">
-        {bars.map((h) => <i style={`--h:${h};--w:${h > 16 || h === 12.294 ? 2.072 : 1.733}`} />)}
+        {bars.map((h, i) => <i style={`--h:${h};--w:${h > 16 || h === 12.294 ? 2.072 : 1.733};--x:${(i / (bars.length - 1)) * 100}%`} />)}
       </div>
     </div>
     <audio src={src} preload="metadata"></audio>
@@ -133,8 +133,9 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
 
   .alog__bars, input { left: calc(18 * var(--k)); width: calc(238.3 * var(--k)); }
   .alog__bars { top: calc(245 * var(--k)); height: calc(25 * var(--k)); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
-  i { width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); background: var(--accent); }
-  .is-started i:not(.on) { opacity: 0.3; }
+  i { width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); background: var(--accent-30); }
+  /* played bars are slices of one rainbow as wide as the waveform, the same line as the reading progress */
+  i.on { background: var(--iridescent) var(--x) 0 / calc(238.3 * var(--k)) 100%; }
   /* invisible native slider over the bars: keyboard, touch and screen readers come with it */
   input { top: calc(257.5 * var(--k) - 22px); height: 44px; z-index: 1; opacity: 0; appearance: none; cursor: pointer; }
   input::-webkit-slider-thumb { appearance: none; width: 2px; height: 44px; }

@@ -150,7 +150,7 @@ hwo lines, edge to edge, alternating black / white phrases:
 - Optional per-post audio (`audio` field, uploaded in Pages CMS to `public/audio/`, MP3/M4A). No audio = no player. Component: `src/components/AudioLog.astro`.
 - Copy: `audio log` / `Direct neural-to-audio broadcasts` / `Play` (`Pause` while playing) / length as `4 min 13 sec`, read from the file.
 - Closed by default (user, 2026-12-01): a small `--card` row with a waveform icon, `audio log`, the length (`Playing` while playing) and a chevron; no headphones. Click opens the full card; click its title to close. Audio keeps playing when closed.
-- Open card box = `--card`, same as the post's summary box (replaces Figma's lavender); button `--solid-bg`/`--solid-fg`; bars `--accent`, unplayed 30% once started; bars are the seek control. Same in both themes.
+- Open card box = `--card`, same as the post's summary box (replaces Figma's lavender); button `--solid-bg`/`--solid-fg`; bars `--accent-30`, played part filled with `--iridescent` (user, 2026-12-01); bars are the seek control. Same in both themes.
 - Place: ≥1200px top of the right column; narrower, below the post intro and above the cover (open card max 360px wide).
 - Native `<audio>`, so it keeps playing with the screen locked; Media Session names it on the lock screen. Playback ends on leaving the post.
 
