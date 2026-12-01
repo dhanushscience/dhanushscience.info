@@ -8,10 +8,10 @@ const small = [7.277, 7.277, 7.277, 9.584, 7.277, 7.277, 7.277, 9.584, 7.277, 7.
 const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24.132, 12.294];
 ---
 <section class="alog" aria-label="Audio log" data-title={title}>
-  <!-- closed by default: a small card that stays out of the reader's way -->
+  <!-- closed by default: a one-card row with the headphones, so readers notice there is audio -->
   <details class="alog__in">
     <summary>
-      <svg class="alog__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8v4M7.7 4v12M12.3 6.5v7M17 8v4"/></svg>
+      <img class="alog__thumb" src="/img/headphone.webp" width="228" height="243" alt="">
       <span class="alog__name">audio log</span>
       <span class="alog__sub">Direct neural-to-audio broadcasts</span>
       <span class="alog__mini"></span>
@@ -93,30 +93,32 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
 </script>
 
 <style>
-  .alog { width: fit-content; max-width: 100%; margin: 0 0 24px; }
-  .alog:has([open]) { width: 100%; max-width: 360px; margin: 0 auto 40px; }
-  .alog:has([open]) .alog__in { container-type: inline-size; } /* closed, the card sizes to its text */
+  .alog { width: 100%; max-width: 360px; margin: 0 0 24px; }
+  .alog:has([open]) { margin: 0 auto 40px; }
+  /* sizes follow the card width in both states, so the player keeps its shape while it is closing */
+  .alog__in { container-type: inline-size; interpolate-size: allow-keywords; }
+  summary, .alog__box { --k: calc(100cqw / 268.33); }
 
-  /* closed: one quiet row, same tint as the post's summary box */
-  summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; background: var(--card); font: 500 14px/1.3 var(--font-body); cursor: pointer; list-style: none; }
+  /* closed: headphones, name, tagline and length, full column width */
+  summary { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "pic name chev" "pic sub chev" "pic mini chev"; align-items: center; column-gap: 14px; row-gap: 2px; padding: 12px 14px; background: var(--card); font: 500 13px/1.35 var(--font-body); cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  .alog__icon, .alog__chev { flex: none; }
-  .alog__icon { color: var(--accent); }
-  .alog__name { font: 600 15px/1.2 var(--font-display); white-space: nowrap; }
-  .alog__mini { color: var(--accent); }
-  .alog__chev { margin-left: auto; }
-  .alog__sub { display: none; }
+  .alog__thumb { grid-area: pic; width: 68px; height: auto; transition: transform var(--dur-fast) var(--ease-out); }
+  .alog__name { grid-area: name; font: 600 18px/1.2 var(--font-display); white-space: nowrap; }
+  .alog__sub { grid-area: sub; }
+  .alog__mini { grid-area: mini; color: var(--accent); }
+  .alog__chev { grid-area: chev; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { summary:hover .alog__thumb { transform: rotate(-6deg) scale(1.06); } }
 
   /* open: the summary becomes the design's centred title, and closes the card again */
-  [open] { --k: calc(100cqw / 268.33); text-align: center; }
-  [open] summary { position: relative; flex-direction: column; gap: 0; padding: 0; background: none; }
-  [open] .alog__icon, [open] .alog__mini { display: none; }
+  [open], .alog__box { text-align: center; }
+  [open] summary { position: relative; display: flex; align-items: center; flex-direction: column; gap: 0; padding: 0; background: none; }
+  [open] .alog__thumb, [open] .alog__mini { display: none; }
   [open] .alog__name { font: 600 calc(32 * var(--k)) / 1.25 var(--font-display); }
-  [open] .alog__sub { display: block; font: 400 calc(15 * var(--k)) / 1.2 var(--font-body); }
+  [open] .alog__sub { font: 400 calc(15 * var(--k)) / 1.2 var(--font-body); }
   [open] .alog__chev { position: absolute; right: 0; top: calc(12 * var(--k)); transform: rotate(180deg); }
   .alog__box { position: relative; height: calc(289 * var(--k)); margin-top: calc(51.5 * var(--k)); background: var(--card); }
-  img, button, .alog__time, input, .alog__bars { position: absolute; margin: 0; }
-  img { left: calc(16.7 * var(--k)); top: calc(-62 * var(--k)); width: calc(227 * var(--k)); max-width: none; height: auto; pointer-events: none; }
+  .alog__box img, button, .alog__time, input, .alog__bars { position: absolute; margin: 0; }
+  .alog__box img { left: calc(16.7 * var(--k)); top: calc(-62 * var(--k)); width: calc(227 * var(--k)); max-width: none; height: auto; pointer-events: none; }
 
   button {
     left: 50%; translate: -50% 0; top: calc(178 * var(--k)); width: calc(111.2 * var(--k)); height: calc(29.8 * var(--k));
@@ -136,6 +138,26 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
   i { width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); background: var(--accent-30); }
   /* played bars are slices of one rainbow as wide as the waveform, the same line as the reading progress */
   i.on { background: var(--iridescent) var(--x) 0 / calc(238.3 * var(--k)) 100%; }
+  /* open / close: the player grows out of the small card and shrinks back (browsers without ::details-content just switch) */
+  .alog { transition: margin .5s var(--ease-enter); }
+  .alog__in::details-content { display: flow-root; block-size: 0; overflow: clip; opacity: 0; transition: block-size .55s var(--ease-enter), opacity .35s var(--ease-out), content-visibility .55s allow-discrete; }
+  .alog__in[open]::details-content { block-size: auto; opacity: 1; }
+  /* the clipped area starts 40px above the card's gap, so the floating headphones stay inside it; same look */
+  [open] summary { z-index: 2; margin-bottom: -40px; }
+  [open] .alog__box { margin-top: calc(51.5 * var(--k) + 40px); }
+  summary { animation: alog-back .45s var(--ease-enter); }
+  [open] summary { animation-name: alog-in; }
+  @keyframes alog-in { from { opacity: 0; translate: 0 10px; } }
+  @keyframes alog-back { from { opacity: 0; translate: 0 -10px; } }
+  /* headphones hover in place, like the glasses on the 404 page */
+  .alog__thumb { animation: alog-float 6s ease-in-out infinite; }
+  .alog__box img { animation: alog-float 7s ease-in-out infinite; }
+  @keyframes alog-float { 50% { translate: 0 -7px; rotate: -2deg; } }
+  @media (prefers-reduced-motion: reduce) {
+    .alog, .alog__in::details-content { transition: none; }
+    summary, [open] summary, .alog__thumb, .alog__box img { animation: none; }
+  }
+
   /* invisible native slider over the bars: keyboard, touch and screen readers come with it */
   input { top: calc(257.5 * var(--k) - 22px); height: 44px; z-index: 1; opacity: 0; appearance: none; cursor: pointer; }
   input::-webkit-slider-thumb { appearance: none; width: 2px; height: 44px; }
