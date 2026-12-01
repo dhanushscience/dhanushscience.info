@@ -6,6 +6,7 @@ description: >-
 date: 2026-11-26
 thumbnail:
   light: /images/blog/01_FristPrinicple.png
+audio: /audio/first-principles-thinking-what-i-ask-before-i-build.m4a
 draft: false
 ---
 > **The 30-second version**
