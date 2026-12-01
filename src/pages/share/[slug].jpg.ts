@@ -1,12 +1,12 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import sharp from 'sharp';
-import { shareSource } from '../../themed';
+import { live, shareSource } from '../../themed';
 
 // Every post's link-preview picture, built from its cover or thumbnail: 1200x630 baseline JPEG under
 // 300 KB, so chat apps show the large card whatever was uploaded.
 export const getStaticPaths = (async () => {
-  const posts = await getCollection('blog', (p) => !p.data.draft);
+  const posts = await getCollection('blog', live);
   return posts.flatMap((p) => {
     const src = shareSource(p.data);
     return src ? [{ params: { slug: p.id }, props: { file: 'public' + decodeURI(src) } }] : [];

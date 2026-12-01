@@ -3,10 +3,10 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Themed from '../../components/Themed.astro';
 import AudioLog from '../../components/AudioLog.astro';
-import { clip, shareSource, themeImages, uploaded } from '../../themed';
+import { clip, live, shareSource, themeImages, uploaded } from '../../themed';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', (p) => !p.data.draft);
+  const posts = await getCollection('blog', live);
   posts.sort((a, b) => +b.data.date - +a.data.date);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post, more: posts.filter((p) => p.id !== post.id).slice(0, 3) } }));
 }
