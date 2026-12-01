@@ -8,6 +8,14 @@ export function uploaded(src: string | null | undefined): string | undefined {
   return existsSync('public' + file) ? src : undefined;
 }
 
+// The picture a post is shared with (cover first, else the thumbnail), if that file exists.
+export const shareSource = (d: { cover?: string | null; thumbnail?: { light?: string | null } | null }) =>
+  uploaded(d.cover) ?? uploaded(d.thumbnail?.light);
+
+// Link-preview text kept short enough for a tidy card: cut at a word, with an ellipsis.
+export const clip = (text: string, max = 110) =>
+  text.length <= max ? text : text.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s.,;:!?-]+$/, '') + '…';
+
 // Light/dark image pairs by file name: photo.png + photo-dark.png in public/.
 export function darkOf(src: string): string | undefined {
   const dark = src.replace(/(\.\w+)$/, '-dark$1');

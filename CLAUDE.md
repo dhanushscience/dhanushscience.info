@@ -81,6 +81,7 @@ In place:
 - `public/llms.txt`: plain-language answers (who, what built, contact) + links.
 
 Rules for new/changed pages:
+- Blog link previews are automatic, keep them that way: `src/pages/share/[slug].jpg.ts` builds a 1200x630 baseline JPEG (< 300 KB, nothing cropped) from the cover or thumbnail; `og:title` is the post title without the suffix; `og:description` is clipped to 110 characters (`clip` in `src/themed.ts`). Never point `og:image` at a raw upload.
 - Every page: unique `<title>` (<=60 chars, "| Dhanush Science" suffix), unique description (~150 chars), canonical, one `<h1>`, OG image (default `/og-default.jpg`, 1200x630, < 300 KB). Non-content pages get `noindex`.
 - JSON-LD only for facts visible on the page; no invented claims. Validate with `JSON.parse` after editing.
 - Do not mark up the conversation question cards as `FAQPage`: they are questions asked *to* him, not answered Q&A.
