@@ -38,7 +38,7 @@ const img = new URL(image, Astro.site);
 <meta name="twitter:title" content={shareTitle}>
 <meta name="twitter:description" content={shareDescription}>
 <meta name="twitter:image" content={img}>
-{jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+{jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <!-- theme before first paint: saved choice, else the system setting (same as public/index.html) -->
 <script is:inline>(function(){var t;try{t=localStorage.getItem('ds-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
