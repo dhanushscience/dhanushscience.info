@@ -56,6 +56,9 @@
 .qmenu__social { display: flex; gap: 28px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
 .qmenu__social a, .qmenu__theme { color: var(--fg); text-decoration: none; background: none; border: 0; padding: 8px 0; font: inherit; cursor: pointer; }
 .qmenu__social a:hover, .qmenu__theme:hover { opacity: .6; }
+/* quiet legal link at the bottom of the menu: small, dimmed, 44px tap height */
+.qmenu__legal { color: var(--fg); opacity: .65; text-decoration: none; font-size: 12px; padding: 16px 0; }
+.qmenu__legal:hover { opacity: 1; }
 /* theme switch sits top-left, level with the close button (user request) */
 .qmenu__theme { position: absolute; top: 24px; left: var(--hero-pad, 64px); width: 52px; height: 52px; padding: 0; display: grid; place-items: center; border: 1px solid currentColor; }
 .qmenu__theme .qm-moon, :root[data-theme="dark"] .qmenu__theme .qm-sun { display: none; }

@@ -26,3 +26,6 @@ MAIN_UI.png
 private/
 .impeccable/hook.cache.json
 public/_preview-*.html
+
+# launch video renders
+brag-output*/
