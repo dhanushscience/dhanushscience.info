@@ -211,6 +211,7 @@
 <link rel="stylesheet" href="/css/footer.css">
 <link rel="stylesheet" href="/css/motion.css">
 <link rel="stylesheet" href="/css/menu.css">
+<link rel="stylesheet" href="/css/logbook.css">
 </head>
 <body>
 <!-- intro plays once per tab session: seen -> start on the home page (before first paint) -->
@@ -571,6 +572,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
   </div>
 </section>
 
+  <section id="logbook" class="logbook" aria-labelledby="logbook-title">
+  <div class="wrap">
+    <div class="logbook__head">
+      <h2 class="title" id="logbook-title" data-reveal>Logbook</h2>
+      <p class="logbook__note" data-reveal>I write what I am learning, building, breaking, questioning, skills I have developed, and perspectives I have formed along the way.</p>
+    </div>
+    <div class="logbook__posts" data-logbook></div>
+    <a class="logbook__all" href="/blog/" data-cursor="Read">[ Read more ]</a>
+  </div>
+</section>
+
 </main>
 <footer id="contact" class="footer">
   <div class="footer__art" aria-hidden="true">
@@ -592,6 +604,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
       <li data-reveal-item><a href="https://www.linkedin.com/in/dhanushscience/" target="_blank" rel="noopener"><span class="footer__label">[ LinkedIn]</span><span class="footer__handle">in/dhanushscience</span></a></li>
       <li data-reveal-item><a href="https://www.youtube.com/@dhanushscience" target="_blank" rel="noopener"><span class="footer__label">[ YouTube ]</span><span class="footer__handle">@dhanushscience</span></a></li>
       <li data-reveal-item><a href="https://www.instagram.com/dhanushscience/" target="_blank" rel="noopener"><span class="footer__label">[ Instagram ]</span><span class="footer__handle">@dhanushscience</span></a></li>
+      <li data-reveal-item><a href="/blog/"><span class="footer__label">[ Blog ]</span><span class="footer__handle">Logbook</span></a></li>
     </ul>
   </div>
 </footer>
