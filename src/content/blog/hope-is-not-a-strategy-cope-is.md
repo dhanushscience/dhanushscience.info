@@ -1,5 +1,5 @@
 ---
-title: "Hope Is Not a Strategy. C.O.P.E. Is."
+title: Hope Is Not a Strategy C.O.P.E. Is
 description: >-
   When you are building from zero, you need a repeatable system: Curiosity
   Obsession Purpose Ego
