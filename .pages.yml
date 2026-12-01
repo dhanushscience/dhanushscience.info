@@ -30,7 +30,7 @@ content:
       - { name: description, label: "Short description (card + Google result, aim for 120-155 characters)", type: text, required: true }
       - { name: date, label: Date, type: date, required: true }
       - name: thumbnail
-        label: Thumbnail (blog card, 1600x1000)
+        label: "Thumbnail (blog and home card: 1600x1000 px, PNG or JPG, filled to the edges)"
         type: object
         fields:
           - { name: light, label: "Light mode image (empty = use the cover)", type: image }
@@ -38,6 +38,7 @@ content:
       - { name: cover, label: "Cover image (top of post + social preview, use JPG or PNG)", type: image }
       - { name: coverDark, label: "Cover image for dark mode (optional)", type: image }
       - { name: audio, label: "Audio log (MP3 or M4A, empty = no player)", type: file, options: { media: audio, extensions: [mp3, m4a] } }
+      - { name: comingSoon, label: "Coming soon (teaser card on the home and blog pages; the post cannot be opened until you switch this off)", type: boolean, default: false }
       - { name: draft, label: Draft (hide from the site), type: boolean, default: false }
       - { name: body, label: Post, type: rich-text, description: "Dark mode image: upload photo.png and photo-dark.png, then insert only photo.png" }
 

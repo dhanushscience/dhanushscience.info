@@ -8,6 +8,15 @@ export function uploaded(src: string | null | undefined): string | undefined {
   return existsSync('public' + file) ? src : undefined;
 }
 
+// Published: has a page and is listed on the blog, feed and sitemap. Drafts and "Coming soon" posts are not.
+export const live = (p: { data: { draft: boolean; comingSoon: boolean } }) => !p.data.draft && !p.data.comingSoon;
+
+// List order on the home and blog pages: published posts (newest first), then "Coming soon" ones (earliest date first).
+export const listed = <T extends { data: { draft: boolean; comingSoon: boolean; date: Date } }>(posts: T[]) => [
+  ...posts.filter(live).sort((a, b) => +b.data.date - +a.data.date),
+  ...posts.filter((p) => !p.data.draft && p.data.comingSoon).sort((a, b) => +a.data.date - +b.data.date),
+];
+
 // The picture a post is shared with (cover first, else the thumbnail), if that file exists.
 export const shareSource = (d: { cover?: string | null; thumbnail?: { light?: string | null } | null }) =>
   uploaded(d.cover) ?? uploaded(d.thumbnail?.light);

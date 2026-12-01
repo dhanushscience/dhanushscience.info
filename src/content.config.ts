@@ -15,6 +15,7 @@ const blog = defineCollection({
     cover: image,
     coverDark: image,
     audio: z.string().nullish(), // e.g. /audio/my-note.mp3
+    comingSoon: z.boolean().default(false), // teaser card on the home and blog pages: no post page yet
     draft: z.boolean().default(false),
   }),
 });

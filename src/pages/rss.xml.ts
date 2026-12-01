@@ -1,10 +1,11 @@
 import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import { live } from '../themed';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export async function GET({ site }: APIContext) {
-  const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const posts = (await getCollection('blog', live)).sort((a, b) => +b.data.date - +a.data.date);
   const items = posts
     .map((p) => {
       const link = new URL(`/blog/${p.id}/`, site);
