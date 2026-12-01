@@ -3,7 +3,7 @@ interface Props {
   title: string; description: string; image?: string; type?: 'website' | 'article';
   noindex?: boolean; published?: Date; jsonLd?: object[]; footer?: boolean;
 }
-const { title, description, image = '/og-default.jpg', type = 'website', noindex = false, published, jsonLd = [], footer = true } = Astro.props;
+const { title, description, image = '/og-default.jpg?v=2', type = 'website', noindex = false, published, jsonLd = [], footer = true } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const img = new URL(image, Astro.site);
 ---
