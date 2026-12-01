@@ -75,13 +75,13 @@ Personal portfolio for Dhanush Science. One page: an existing scroll-driven intr
 
 ## SEO / AEO
 In place:
-- `public/index.html` `<head>`: unique title + description, canonical, robots, theme-color (light/dark), Open Graph + Twitter `summary_large_image` (image `/og-default.jpg?v=2`, 1200x750 from `private/sharecard.png`; share title/description differ from `<title>` by user request), RSS alternate, JSON-LD `@graph` (`WebSite`, `Person`, `ProfilePage`, `ItemList` of `CreativeWork` projects).
+- `public/index.html` `<head>`: unique title + description, canonical, robots, theme-color (light/dark), Open Graph + Twitter `summary_large_image` (image `/og-default.jpg?v=3`, 1200x630 baseline JPEG from `private/sharecard.png`; share title/description differ from `<title>` by user request), RSS alternate, JSON-LD `@graph` (`WebSite`, `Person`, `ProfilePage`, `ItemList` of `CreativeWork` projects).
 - `src/layouts/Base.astro` handles title/description/canonical/OG/Twitter/`noindex` for blog + 404; posts add `BlogPosting` + `BreadcrumbList`, the index adds `Blog`. Blog index title is "Logbook | Dhanush Science".
 - `public/robots.txt` allows everything (AI crawlers included, on purpose, for answer engines) and points to `/sitemap.xml`. `src/pages/sitemap.xml.ts` lists `/`, `/blog/`, extra blog pages, posts (with lastmod). `/rss.xml` from `src/pages/rss.xml.ts`.
 - `public/llms.txt`: plain-language answers (who, what built, contact) + links.
 
 Rules for new/changed pages:
-- Every page: unique `<title>` (<=60 chars, "| Dhanush Science" suffix), unique description (~150 chars), canonical, one `<h1>`, OG image (default `/og-default.jpg`, 1200x750, < 300 KB). Non-content pages get `noindex`.
+- Every page: unique `<title>` (<=60 chars, "| Dhanush Science" suffix), unique description (~150 chars), canonical, one `<h1>`, OG image (default `/og-default.jpg`, 1200x630, < 300 KB). Non-content pages get `noindex`.
 - JSON-LD only for facts visible on the page; no invented claims. Validate with `JSON.parse` after editing.
 - Do not mark up the conversation question cards as `FAQPage`: they are questions asked *to* him, not answered Q&A.
 - When projects, bio, or contact links change, update together: the home JSON-LD, `public/llms.txt`, and the meta description.
