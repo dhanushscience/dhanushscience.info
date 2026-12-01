@@ -1,6 +1,16 @@
 media:
-  input: public/images/blog
-  output: /images/blog
+  # the first library is the default for every image field and the post body
+  - name: images
+    label: Images
+    input: public/images/blog
+    output: /images/blog
+    categories: [image]
+  - name: audio
+    label: Audio
+    input: public/audio
+    output: /audio
+    extensions: [mp3, m4a]
+    rename: safe
 content:
   - name: blog
     label: Blog posts
@@ -27,6 +37,7 @@ content:
           - { name: dark, label: "Dark mode image (optional)", type: image }
       - { name: cover, label: "Cover image (top of post + social preview, use JPG or PNG)", type: image }
       - { name: coverDark, label: "Cover image for dark mode (optional)", type: image }
+      - { name: audio, label: "Audio log (MP3 or M4A, empty = no player)", type: file, options: { media: audio, extensions: [mp3, m4a] } }
       - { name: draft, label: Draft (hide from the site), type: boolean, default: false }
       - { name: body, label: Post, type: rich-text, description: "Dark mode image: upload photo.png and photo-dark.png, then insert only photo.png" }
 

@@ -1,0 +1,143 @@
+---
+// "audio log" player (Figma nodes 117:5-117:98). Sizes are in Figma px of the 268.33px-wide lavender box (--k).
+interface Props { src: string; title: string }
+const { src, title } = Astro.props;
+const six = [17.045, 24.132, 24.132, 12.294, 17.045, 17.045];
+const nine = [24.132, 24.132, 12.294, 17.045, 24.132, 24.132, 12.294, 17.045, 17.045];
+const small = [7.277, 7.277, 7.277, 9.584, 7.277, 7.277, 7.277, 9.584, 7.277, 7.277, 7.277, 15.445];
+const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24.132, 12.294];
+---
+<section class="alog" aria-label="Audio log" data-title={title}>
+  <!-- closed by default: a small card that stays out of the reader's way -->
+  <details class="alog__in">
+    <summary>
+      <svg class="alog__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8v4M7.7 4v12M12.3 6.5v7M17 8v4"/></svg>
+      <span class="alog__name">audio log</span>
+      <span class="alog__sub">Direct neural-to-audio broadcasts</span>
+      <span class="alog__mini"></span>
+      <svg class="alog__chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+    </summary>
+    <div class="alog__box">
+      <img src="/img/headphone.webp" width="228" height="243" alt="">
+      <button type="button">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="i-play" d="M1 0l15 8-15 8z"/><path class="i-pause" d="M2 0h4.5v16H2zM9.5 0H14v16H9.5z"/>
+        </svg>
+        <span>Play</span>
+      </button>
+      <p class="alog__time" aria-live="polite"></p>
+      <input type="range" min="0" max="1000" step="1" value="0" aria-label="Seek in the audio">
+      <div class="alog__bars" aria-hidden="true">
+        {bars.map((h) => <i style={`--h:${h};--w:${h > 16 || h === 12.294 ? 2.072 : 1.733}`} />)}
+      </div>
+    </div>
+    <audio src={src} preload="metadata"></audio>
+  </details>
+</section>
+
+<script>
+  const el = document.querySelector<HTMLElement>('.alog');
+  if (el) {
+    const audio = el.querySelector('audio')!;
+    const button = el.querySelector('button')!;
+    const label = button.querySelector('span')!;
+    const time = el.querySelector<HTMLElement>('.alog__time')!;
+    const mini = el.querySelector<HTMLElement>('.alog__mini')!;
+    const range = el.querySelector('input')!;
+    const bars = [...el.querySelectorAll('i')];
+
+    const words = (s: number) => `${Math.floor(s / 60)} min ${Math.floor(s % 60)} sec`;
+    const short = () => { mini.textContent = audio.paused ? time.textContent : 'Playing'; }; // text on the closed card
+    const length = () => { if (Number.isFinite(audio.duration)) time.textContent = words(audio.duration); short(); };
+    const progress = () => {
+      const p = audio.duration ? audio.currentTime / audio.duration : 0;
+      range.value = String(Math.round(p * 1000));
+      range.setAttribute('aria-valuetext', words(audio.currentTime));
+      el.classList.toggle('is-started', audio.currentTime > 0);
+      bars.forEach((b, i) => b.classList.toggle('on', i < p * bars.length));
+    };
+    const state = () => {
+      el.classList.toggle('is-playing', !audio.paused);
+      label.textContent = audio.paused ? 'Play' : 'Pause';
+      short();
+    };
+    const fail = () => { time.textContent = 'Audio unavailable'; short(); };
+
+    audio.addEventListener('durationchange', length);
+    audio.addEventListener('timeupdate', progress);
+    audio.addEventListener('play', state);
+    audio.addEventListener('pause', state);
+    audio.addEventListener('ended', () => { audio.currentTime = 0; });
+    audio.addEventListener('error', fail);
+    if (audio.error) fail(); else length(); // either may have happened before this script ran
+
+    button.addEventListener('click', () => {
+      if (!audio.paused) return audio.pause();
+      // names the track on the lock screen; the browser keeps playing with the screen off
+      if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({
+        title: el.dataset.title, artist: 'Dhanush Science', album: 'audio log',
+        artwork: [{ src: '/img/headphone.webp', sizes: '684x729', type: 'image/webp' }],
+      });
+      audio.play().catch((e) => { if (e.name !== 'AbortError') fail(); });
+    });
+    range.addEventListener('input', () => { if (audio.duration) audio.currentTime = (+range.value / 1000) * audio.duration; });
+
+    // one player, two places: under the intro on narrow screens, top of the right column on wide ones
+    const wide = matchMedia('(min-width: 1200px)');
+    const lead = document.querySelector('.reader .lead')!;
+    const side = document.querySelector('.reader .side')!;
+    const place = () => (wide.matches ? side.prepend(el) : lead.after(el));
+    wide.addEventListener('change', place);
+    place();
+  }
+</script>
+
+<style>
+  .alog { width: fit-content; max-width: 100%; margin: 0 0 24px; }
+  .alog:has([open]) { width: 100%; max-width: 360px; margin: 0 auto 40px; }
+  .alog:has([open]) .alog__in { container-type: inline-size; } /* closed, the card sizes to its text */
+
+  /* closed: one quiet row, same tint as the post's summary box */
+  summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; background: var(--card); font: 500 14px/1.3 var(--font-body); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .alog__icon, .alog__chev { flex: none; }
+  .alog__icon { color: var(--accent); }
+  .alog__name { font: 600 15px/1.2 var(--font-display); white-space: nowrap; }
+  .alog__mini { color: var(--accent); }
+  .alog__chev { margin-left: auto; }
+  .alog__sub { display: none; }
+
+  /* open: the summary becomes the design's centred title, and closes the card again */
+  [open] { --k: calc(100cqw / 268.33); text-align: center; }
+  [open] summary { position: relative; flex-direction: column; gap: 0; padding: 0; background: none; }
+  [open] .alog__icon, [open] .alog__mini { display: none; }
+  [open] .alog__name { font: 600 calc(32 * var(--k)) / 1.25 var(--font-display); }
+  [open] .alog__sub { display: block; font: 400 calc(15 * var(--k)) / 1.2 var(--font-body); }
+  [open] .alog__chev { position: absolute; right: 0; top: calc(12 * var(--k)); transform: rotate(180deg); }
+  .alog__box { position: relative; height: calc(289 * var(--k)); margin-top: calc(51.5 * var(--k)); background: var(--card); }
+  img, button, .alog__time, input, .alog__bars { position: absolute; margin: 0; }
+  img { left: calc(16.7 * var(--k)); top: calc(-62 * var(--k)); width: calc(227 * var(--k)); max-width: none; height: auto; pointer-events: none; }
+
+  button {
+    left: 50%; translate: -50% 0; top: calc(178 * var(--k)); width: calc(111.2 * var(--k)); height: calc(29.8 * var(--k));
+    display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--k));
+    background: var(--solid-bg); color: var(--solid-fg);
+    font: 400 calc(14 * var(--k)) / 1 var(--font-brand); text-transform: capitalize;
+  }
+  button::after { content: ""; position: absolute; inset: -8px 0; } /* 44px tap target */
+  button svg { flex: none; width: calc(13 * var(--k)); height: auto; }
+  .i-pause, .is-playing .i-play { display: none; }
+  .is-playing .i-pause { display: inline; }
+
+  .alog__time { inset-inline: 0; top: calc(216 * var(--k)); font: 400 calc(12 * var(--k)) / calc(14 * var(--k)) var(--font-brand); }
+
+  .alog__bars, input { left: calc(18 * var(--k)); width: calc(238.3 * var(--k)); }
+  .alog__bars { top: calc(245 * var(--k)); height: calc(25 * var(--k)); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  i { width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); background: var(--accent); }
+  .is-started i:not(.on) { opacity: 0.3; }
+  /* invisible native slider over the bars: keyboard, touch and screen readers come with it */
+  input { top: calc(257.5 * var(--k) - 22px); height: 44px; z-index: 1; opacity: 0; appearance: none; cursor: pointer; }
+  input::-webkit-slider-thumb { appearance: none; width: 2px; height: 44px; }
+  input::-moz-range-thumb { width: 2px; height: 44px; border: 0; }
+  input:focus-visible + .alog__bars { outline: 2px solid var(--accent); outline-offset: 4px; }
+</style>

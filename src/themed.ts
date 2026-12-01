@@ -1,12 +1,17 @@
 import { existsSync } from 'node:fs';
 
+// The path, only if that file is really in public/ (empty field or deleted upload = nothing).
+export function uploaded(src: string | null | undefined): string | undefined {
+  if (!src?.startsWith('/')) return;
+  let file = src;
+  try { file = decodeURIComponent(src); } catch { /* a literal % in the name */ }
+  return existsSync('public' + file) ? src : undefined;
+}
+
 // Light/dark image pairs by file name: photo.png + photo-dark.png in public/.
 export function darkOf(src: string): string | undefined {
   const dark = src.replace(/(\.\w+)$/, '-dark$1');
-  if (dark === src || !src.startsWith('/')) return;
-  let file = dark;
-  try { file = decodeURIComponent(dark); } catch { /* a literal % in the name */ }
-  return existsSync('public' + file) ? dark : undefined;
+  return dark === src ? undefined : uploaded(dark);
 }
 
 // Adds the dark twin next to every <img> in a post body that has one.
