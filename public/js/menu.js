@@ -21,6 +21,7 @@
       <div class="qmenu__foot">
         <ul class="qmenu__social">${SOCIALS.map(([t, h]) =>
           `<li><a href="${h}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul>
+        <a class="qmenu__legal" href="/legal/">Legal</a>
         <button class="qmenu__theme" type="button" aria-label="Switch theme"><svg class="qm-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="qm-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7z"/></svg></button>
       </div>
     </div>`;

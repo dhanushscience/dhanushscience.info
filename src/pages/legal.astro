@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Legal | Dhanush Science" description="Copyright and trademark notice for the Dhanush Science visual identity and original logo artwork." noindex footer={false}>
+  <section class="legal">
+    <h1>Legal</h1>
+    <p>© 2026 Dhanush Science. All rights reserved.</p>
+    <p>The Dhanush Science visual identity and original logo artwork are independently created. Reproduction, redistribution or commercial use without permission is prohibited.</p>
+    <p>DHANUSH SCIENCE™</p>
+  </section>
+</Base>
+
+<style>
+  .legal { max-width: calc(640px + 2 * var(--gutter)); min-height: 50vh; padding: 64px var(--gutter) 96px; }
+  .legal h1 { font: 600 var(--fs-footer-title) / 1.2 var(--font-display); margin-bottom: 24px; }
+  .legal p { font-size: var(--fs-body); line-height: 1.6; margin-top: 16px; }
+</style>
