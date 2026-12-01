@@ -146,10 +146,14 @@ hwo lines, edge to edge, alternating black / white phrases:
 
 ---
 
+### 2.8 Logbook teaser and footer Blog link (2026-12-01, user request; not in Figma)
+- Section between 2.6 and 2.7, page background, no divider lines, spaced like the Project → About transition (82 units above the title, 48px on phones), fitting one screen: title `Logbook` left, note (the blog's own intro line) right, like the other section headers; centred below, four cards from `/logbook.json` (`src/pages/logbook.json.ts`): published posts newest first, then posts with the CMS `Coming soon` switch on (poster `/img/coming-soon.webp`, not links; no post page, feed or sitemap entry; the blog page lists them too, after the published posts, with the same poster and no link). Thumbnails are 1600 × 1000. Small cards (thumbnail, date, title, description, `Read the post →`; phones: picture + date + title rows), then `[ Read more ]` (plain text link, right-aligned) → `/blog/`. Cards are built at load by `public/js/main.js`, styles in `public/css/logbook.css`.
+- Footer links gain a fifth row `[ Blog ]` `Logbook` → `/blog/` (same tab); the list starts slightly lower on desktop.
+
 ### Blog post: audio log (2026-12-01, user request; Figma nodes `117:5`–`117:98`)
 - Optional per-post audio (`audio` field, uploaded in Pages CMS to `public/audio/`, MP3/M4A). No audio = no player. Component: `src/components/AudioLog.astro`.
 - Copy: `audio log` / `Direct neural-to-audio broadcasts` / `Play` (`Pause` while playing) / length as `4 min 13 sec`, read from the file.
-- Closed by default (user, 2026-12-01): a small `--card` row with a waveform icon, `audio log`, the length (`Playing` while playing) and a chevron; no headphones. Click opens the full card; click its title to close. Audio keeps playing when closed.
+- Closed by default (user, 2026-12-01): a full-width (max 360px) `--card` row with small headphones, `audio log`, `Direct neural-to-audio broadcasts`, the length (`Playing` while playing) and a chevron (user, same day: the old small row went unnoticed). Opening and closing animate (card grows into the player); both headphone images float gently like the 404 glasses. All motion off under reduced motion. Click opens the full card; click its title to close. Audio keeps playing when closed.
 - Open card box = `--card`, same as the post's summary box (replaces Figma's lavender); button `--solid-bg`/`--solid-fg`; bars `--accent-30`, played part filled with `--iridescent` (user, 2026-12-01); bars are the seek control. Same in both themes.
 - Place: ≥1200px top of the right column; narrower, below the post intro and above the cover (open card max 360px wide).
 - Native `<audio>`, so it keeps playing with the screen locked; Media Session names it on the lock screen. Playback ends on leaving the post.

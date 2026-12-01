@@ -50,7 +50,7 @@
 .footer__btn:focus-visible, .footer__social a:focus-visible { outline-color: var(--white); }
 .footer__copy { margin-top: calc(32 * var(--fu)); text-align: left; font-size: var(--fs-btn); line-height: 1.2; }
 
-.footer__social { list-style: none; padding: 0; margin: 0; margin-top: 3px; }
+.footer__social { list-style: none; padding: 0; margin: 0; margin-top: calc(48 * var(--fu)); } /* sits a little lower than the heading (user request) */
 .footer__social li + li { margin-top: calc(29 * var(--fu)); }
 .footer__social a {
   display: grid; grid-template-columns: calc(198 * var(--fu)) auto; align-items: baseline;

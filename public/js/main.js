@@ -188,3 +188,32 @@
     });
   }
 })();
+
+// Logbook teaser (home page): four cards from /logbook.json (built from the blog posts, so the CMS drives them).
+// "Coming soon" cards have no url and are not links. If the file cannot be read, the heading and "[ Read more ]" remain.
+(async () => {
+  const box = document.querySelector('[data-logbook]');
+  if (!box) return;
+  try {
+    const res = await fetch('/logbook.json');
+    if (!res.ok) return;
+    const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text || '' });
+    box.append(...(await res.json()).map(post => {
+      const card = el(post.url ? 'a' : 'article', post.url ? 'post' : 'post post--soon');
+      if (post.url) { card.href = post.url; card.dataset.cursor = 'Read'; }
+      const pic = (src, cls) => {
+        const img = Object.assign(el('img', cls), { alt: '', width: 1600, height: 1000, loading: 'lazy', decoding: 'async' });
+        img.src = src;
+        return img;
+      };
+      card.append(...(post.dark ? [pic(post.image, 'only-light'), pic(post.dark, 'only-dark')] : [pic(post.image, '')]));
+      const date = post.date ? new Date(post.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'Coming soon...!';
+      const body = el('div', 'post__body');
+      body.append(el('span', 'post__date', date), el('h3', 'post__title', post.title), el('p', 'post__text', post.description));
+      if (post.url) body.append(el('span', 'post__more', 'Read the post →'));
+      card.append(body);
+      return card;
+    }));
+    window.ScrollTrigger?.refresh(); // the page grew: re-measure scroll animations below
+  } catch (e) { /* keep the static heading and link */ }
+})();
