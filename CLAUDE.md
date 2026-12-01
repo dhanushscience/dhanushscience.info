@@ -15,7 +15,7 @@ Personal portfolio for Dhanush Science. One page: an existing scroll-driven intr
 - Files in `public/` are served from the site root: `public/img/a.webp` → `/img/a.webp`. Always use root-absolute paths (`/img/…`, `/fonts/…`) in `public/index.html`.
 - Don't touch `public/CNAME`, the deploy workflow, or blog files unless asked. Nav `BLOG` → `/blog/`.
 - Fonts: Sora + Montserrat via Google Fonts; Nebula self-hosted: `public/fonts/Nebula-Regular.otf` (free for personal use only — flag it if the site turns commercial).
-- Only third-party JS on the home page: GSAP 3.15.1 + ScrollTrigger and Lenis 1.3.27 from jsdelivr, exact versions (DESIGN.md §4). Lenis must stay stopped while the intro runs.
+- Only third-party JS on the home page: GSAP 3.15.1 + ScrollTrigger and Lenis 1.3.27 from jsdelivr, exact versions with `integrity` hashes (a version bump needs new `sha384` values) (DESIGN.md §4). Lenis must stay stopped while the intro runs.
 
 ## Files
 - `public/index.html` — intro (logo portal, `.track` / `.stage`, inline style/script) followed by the main page sections (`#top` hero, `#project`, `#about`, `.manifesto`, `#people`, `#conversation`, `#contact` footer). (The old-design home is in git history on `main`.)

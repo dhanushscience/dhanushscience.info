@@ -4,7 +4,7 @@ media:
     label: Images
     input: public/images/blog
     output: /images/blog
-    categories: [image]
+    extensions: [png, jpg, jpeg, webp, gif] # no SVG: it can run script on the site
   - name: audio
     label: Audio
     input: public/audio

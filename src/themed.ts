@@ -5,6 +5,7 @@ export function uploaded(src: string | null | undefined): string | undefined {
   if (!src?.startsWith('/')) return;
   let file = src;
   try { file = decodeURIComponent(src); } catch { /* a literal % in the name */ }
+  if (file.split(/[\\/]/).includes('..')) return; // never reach outside public/
   return existsSync('public' + file) ? src : undefined;
 }
 
