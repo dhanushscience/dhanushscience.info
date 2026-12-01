@@ -6,6 +6,7 @@ description: >-
 date: 2026-11-30
 thumbnail:
   light: /images/blog/02_TheDelusional_L.png
+audio: /audio/0-01-why-i-do-not-want-to-be-reasonable.m4a
 draft: false
 ---
 > **The 30-second version**
