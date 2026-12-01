@@ -19,12 +19,14 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
     </summary>
     <div class="alog__box">
       <img src="/img/headphone.webp" width="228" height="243" alt="">
-      <button type="button">
+      <button type="button" class="alog__skip alog__skip--back" data-skip="-5" aria-label="Back 5 seconds">&lt;&lt; 5</button>
+      <button type="button" class="alog__play">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path class="i-play" d="M1 0l15 8-15 8z"/><path class="i-pause" d="M2 0h4.5v16H2zM9.5 0H14v16H9.5z"/>
         </svg>
         <span>Play</span>
       </button>
+      <button type="button" class="alog__skip alog__skip--next" data-skip="5" aria-label="Forward 5 seconds">5 &gt;&gt;</button>
       <p class="alog__time" aria-live="polite"></p>
       <input type="range" min="0" max="1000" step="1" value="0" aria-label="Seek in the audio">
       <div class="alog__bars" aria-hidden="true">
@@ -39,7 +41,7 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
   const el = document.querySelector<HTMLElement>('.alog');
   if (el) {
     const audio = el.querySelector('audio')!;
-    const button = el.querySelector('button')!;
+    const button = el.querySelector<HTMLButtonElement>('.alog__play')!;
     const label = button.querySelector('span')!;
     const time = el.querySelector<HTMLElement>('.alog__time')!;
     const mini = el.querySelector<HTMLElement>('.alog__mini')!;
@@ -80,6 +82,32 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
       });
       audio.play().catch((e) => { if (e.name !== 'AbortError') fail(); });
     });
+    for (const b of el.querySelectorAll<HTMLElement>('[data-skip]')) b.addEventListener('click', () => {
+      if (audio.duration) audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + Number(b.dataset.skip)));
+    });
+
+    // The bars show this recording's own loudness. Read once, when the card is first opened, so a closed card costs nothing.
+    // If it cannot be read, the drawn default pattern stays.
+    const wave = async () => {
+      const file = await (await fetch(audio.src)).arrayBuffer();
+      // 8 kHz is plenty for bar heights and keeps a long recording small in memory
+      const sound = await new OfflineAudioContext(1, 1, 8000).decodeAudioData(file);
+      const data = sound.getChannelData(0);
+      const step = Math.floor(data.length / bars.length);
+      const loud = bars.map((_, i) => {
+        let sum = 0;
+        for (let j = i * step; j < (i + 1) * step; j++) sum += data[j] * data[j];
+        return Math.sqrt(sum / step);
+      });
+      const min = Math.min(...loud), range = Math.max(...loud) - min;
+      if (!(range > 0)) return;
+      bars.forEach((b, i) => { // 4 to 25 design px; the power spreads out speech, which is mostly similar loudness
+        b.style.setProperty('--h', String(4 + 21 * ((loud[i] - min) / range) ** 1.6));
+        b.style.setProperty('--w', '1.9');
+      });
+    };
+    el.querySelector('details')!.addEventListener('toggle', () => { wave().catch(() => {}); }, { once: true });
+
     range.addEventListener('input', () => { if (audio.duration) audio.currentTime = (+range.value / 1000) * audio.duration; });
 
     // one player, two places: under the intro on narrow screens, top of the right column on wide ones
@@ -120,14 +148,24 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
   .alog__box img, button, .alog__time, input, .alog__bars { position: absolute; margin: 0; }
   .alog__box img { left: calc(16.7 * var(--k)); top: calc(-62 * var(--k)); width: calc(227 * var(--k)); max-width: none; height: auto; pointer-events: none; }
 
-  button {
+  .alog__play {
     left: 50%; translate: -50% 0; top: calc(178 * var(--k)); width: calc(111.2 * var(--k)); height: calc(29.8 * var(--k));
     display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--k));
     background: var(--solid-bg); color: var(--solid-fg);
     font: 400 calc(14 * var(--k)) / 1 var(--font-brand); text-transform: capitalize;
   }
   button::after { content: ""; position: absolute; inset: -8px 0; } /* 44px tap target */
-  button svg { flex: none; width: calc(13 * var(--k)); height: auto; }
+  /* 5-second jumps, either side of Play */
+  .alog__skip {
+    top: calc(178 * var(--k)); width: max(44px, calc(46 * var(--k))); height: calc(29.8 * var(--k));
+    border: 0; padding: 0; background: none; color: inherit; cursor: pointer;
+    font: 400 calc(12 * var(--k)) / 1 var(--font-brand); white-space: nowrap;
+  }
+  .alog__skip--back { right: calc(50% + 62 * var(--k)); }
+  .alog__skip--next { left: calc(50% + 62 * var(--k)); }
+  .alog__skip:hover { color: var(--accent); }
+  .alog__skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .alog__play svg { flex: none; width: calc(13 * var(--k)); height: auto; }
   .i-pause, .is-playing .i-play { display: none; }
   .is-playing .i-pause { display: inline; }
 
@@ -135,7 +173,7 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
 
   .alog__bars, input { left: calc(18 * var(--k)); width: calc(238.3 * var(--k)); }
   .alog__bars { top: calc(245 * var(--k)); height: calc(25 * var(--k)); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
-  i { width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); background: var(--accent-30); }
+  i { width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); background: var(--accent-30); transition: height .5s var(--ease-enter); }
   /* played bars are slices of one rainbow as wide as the waveform, the same line as the reading progress */
   i.on { background: var(--iridescent) var(--x) 0 / calc(238.3 * var(--k)) 100%; }
   /* open / close: the player grows out of the small card and shrinks back (browsers without ::details-content just switch) */
@@ -154,7 +192,7 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
   .alog__box img { animation: alog-float 7s ease-in-out infinite; }
   @keyframes alog-float { 50% { translate: 0 -7px; rotate: -2deg; } }
   @media (prefers-reduced-motion: reduce) {
-    .alog, .alog__in::details-content { transition: none; }
+    .alog, .alog__in::details-content, i { transition: none; }
     summary, [open] summary, .alog__thumb, .alog__box img { animation: none; }
   }
 
