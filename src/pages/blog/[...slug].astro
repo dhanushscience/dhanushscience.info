@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Themed from '../../components/Themed.astro';
-import { themeImages } from '../../themed';
+import AudioLog from '../../components/AudioLog.astro';
+import { themeImages, uploaded } from '../../themed';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (p) => !p.data.draft);
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 
 const { post, more } = Astro.props;
 const { title, description, date, cover, coverDark, thumbnail } = post.data;
+const audio = uploaded(post.data.audio);
 const body = themeImages(post.rendered?.html ?? '');
 const toc = (post.rendered?.metadata?.headings ?? []).filter((h) => h.depth === 2);
 const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 220));
@@ -45,10 +47,11 @@ const jsonLd = [
     <p class="meta"><time datetime={date.toISOString()}>{when}</time> · {minutes} min read</p>
     <h1>{title}</h1>
     <p class="lead">{description}</p>
+    {audio && <AudioLog src={audio} title={title} />}
     {cover && <Themed class="cover" light={cover} dark={coverDark} alt={title} width={1200} height={750} />}
     <div class="prose" set:html={body} />
   </article>
-  {(toc.length > 1 || more.length > 0) && (
+  {(audio || toc.length > 1 || more.length > 0) && (
     <div class="side">
       {toc.length > 1 && (
         <nav class="toc" aria-labelledby="toc-h">

@@ -146,6 +146,14 @@ hwo lines, edge to edge, alternating black / white phrases:
 
 ---
 
+### Blog post: audio log (2026-12-01, user request; Figma nodes `117:5`–`117:98`)
+- Optional per-post audio (`audio` field, uploaded in Pages CMS to `public/audio/`, MP3/M4A). No audio = no player. Component: `src/components/AudioLog.astro`.
+- Copy: `audio log` / `Direct neural-to-audio broadcasts` / `Play` (`Pause` while playing) / length as `4 min 13 sec`, read from the file.
+- Closed by default (user, 2026-12-01): a small `--card` row with a waveform icon, `audio log`, the length (`Playing` while playing) and a chevron; no headphones. Click opens the full card; click its title to close. Audio keeps playing when closed.
+- Open card box = `--card`, same as the post's summary box (replaces Figma's lavender); button `--solid-bg`/`--solid-fg`; bars `--accent`, unplayed 30% once started; bars are the seek control. Same in both themes.
+- Place: ≥1200px top of the right column; narrower, below the post intro and above the cover (open card max 360px wide).
+- Native `<audio>`, so it keeps playing with the screen locked; Media Session names it on the lock screen. Playback ends on leaving the post.
+
 ## 3. Responsive (generated — the Figma has desktop only)
 hhe Figma frame is placed by hand (absolute positions, not auto-layout), so every layout here is rebuilt with flex/grid — never transcribed coordinates.
 Wide screens (> 1440px): content sits in a centred `max-width: 1440px` container with the same side margins; full-bleed bands (quote band, manifesto, conversation, footer) stretch to the viewport edge; type stops growing at its 1440 size.

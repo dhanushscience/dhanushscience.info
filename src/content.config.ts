@@ -14,6 +14,7 @@ const blog = defineCollection({
     thumbnail: z.object({ light: image, dark: image }).nullish(),
     cover: image,
     coverDark: image,
+    audio: z.string().nullish(), // e.g. /audio/my-note.mp3
     draft: z.boolean().default(false),
   }),
 });
