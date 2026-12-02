@@ -13,7 +13,7 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
     <summary>
       <img class="alog__thumb" src="/img/headphone.webp" width="228" height="243" alt="">
       <span class="alog__name">audio log</span>
-      <span class="alog__sub">Direct neural-to-audio broadcasts</span>
+      <span class="alog__sub">{title}</span>
       <span class="alog__mini"></span>
       <svg class="alog__chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
     </summary>
@@ -112,7 +112,7 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
 
     // one player, two places: under the intro on narrow screens, top of the right column on wide ones
     const wide = matchMedia('(min-width: 1200px)');
-    const lead = document.querySelector('.reader .lead')!;
+    const lead = document.querySelector('.reader .meta')!;
     const side = document.querySelector('.reader .side')!;
     const place = () => (wide.matches ? side.prepend(el) : lead.after(el));
     wide.addEventListener('change', place);
@@ -132,7 +132,7 @@ const bars = [...six, ...small, ...nine, ...small, ...nine, ...small, 24.132, 24
   summary::-webkit-details-marker { display: none; }
   .alog__thumb { grid-area: pic; width: 68px; height: auto; transition: transform var(--dur-fast) var(--ease-out); }
   .alog__name { grid-area: name; font: 600 18px/1.2 var(--font-display); white-space: nowrap; }
-  .alog__sub { grid-area: sub; }
+  .alog__sub { grid-area: sub; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; } /* long titles end in "…", the card keeps its size */
   .alog__mini { grid-area: mini; color: var(--accent); }
   .alog__chev { grid-area: chev; }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) { summary:hover .alog__thumb { transform: rotate(-6deg) scale(1.06); } }

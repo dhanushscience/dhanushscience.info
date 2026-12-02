@@ -28,6 +28,7 @@ content:
     fields:
       - { name: title, label: "Title (aim for under 60 characters)", type: string, required: true }
       - { name: description, label: "Short description (card + Google result, aim for 120-155 characters)", type: text, required: true }
+      - { name: subtitle, label: "Subtitle (optional, one line that sharpens the question; never give the answer)", type: string }
       - { name: date, label: Date, type: date, required: true }
       - name: thumbnail
         label: "Thumbnail (blog and home card: 1600x1000 px, PNG or JPG, filled to the edges)"
@@ -40,5 +41,48 @@ content:
       - { name: audio, label: "Audio log (MP3 or M4A, empty = no player)", type: file, options: { media: audio, extensions: [mp3, m4a] } }
       - { name: comingSoon, label: "Coming soon (teaser card on the home and blog pages; the post cannot be opened until you switch this off)", type: boolean, default: false }
       - { name: draft, label: Draft (hide from the site), type: boolean, default: false }
-      - { name: body, label: Post, type: rich-text, description: "Dark mode image: upload photo.png and photo-dark.png, then insert only photo.png" }
+      - name: body
+        label: Post
+        type: rich-text
+        description: |-
+          Format (details: private/BLOG-TEMPLATE.md). Do not type a Heading 1; the title is the H1.
+          1) First: a quote starting with the bold line "The 30-second version" + 3-5 bullets. Nothing above it.
+          2) Hook (2 paragraphs), then sections as Heading 2, each a CLAIM, not a label.
+          3) Under each Heading 2, an italic line starting "Short version:" (skip it in the last section).
+          4) End with the reader question as the very last line, in bold.
+          Dark mode image: upload photo.png and photo-dark.png, then insert only photo.png.
+        default: |-
+          > **The 30-second version**
+          >
+          > - The belief most people hold.
+          > - The moment it broke for me.
+          > - What I saw that I had missed.
+          > - The new idea, in one sentence.
+          > - One thing to try.
+
+          Hook: open with a scene, a contradiction, a prediction or a confession. The stakes must be clear by the end of the second paragraph.
+
+          Second paragraph of the hook.
+
+          ## A heading that makes a claim, not a label
+
+          *Short version: One or two sentences that sum up this section.*
+
+          Build the belief: present the common view fairly, so the reader agrees with it.
+
+          ## A heading that names what broke
+
+          *Short version: Same pattern for every section.*
+
+          The main story, with sensory detail.
+
+          ## A heading that states the new idea
+
+          **The new idea, in one bold sentence.**
+
+          The method: steps, questions or an exercise the reader can try today.
+
+          The final paragraph lands the idea and echoes the title's question.
+
+          **The reader question goes here, as the very last line?**
 
