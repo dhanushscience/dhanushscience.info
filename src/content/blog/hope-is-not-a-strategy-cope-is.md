@@ -3,7 +3,7 @@ title: Hope Is Not a Strategy, COPE Is
 description: >-
   Why most builds die in the middle, and the four letters that keep the motor
   running.
-date: 2026-12-12
+date: 2026-12-02
 thumbnail:
   light: /images/blog/03_Hope Is Not a Strategy COPE Is.png
 audio: /audio/hope-is-not-a-strategy-cope-is.m4a
