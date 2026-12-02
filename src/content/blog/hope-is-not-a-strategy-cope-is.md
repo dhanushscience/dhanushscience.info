@@ -34,7 +34,7 @@ And I have not touched it.
 
 \[Image: The SPECTRA Build journey \]  
 Link: [More Info](https://drive.google.com/file/d/1G3TB9y0rk_YwBldajNDMylb3C4QBWVsy/view) | Version 1: [YouTube short](https://youtube.com/shorts/okCUOF1j3_Q) | Version 3: [Linkedin post](https://lnkd.in/p/dJThKYjC)  
-  
+
 For a long time I could not explain why. I was curious. I was obsessed with building it from scratch. I believed I could do it. So what was missing?
 
 ## Hope is not a strategy
@@ -87,7 +87,7 @@ Looking back, the purpose that would have saved Spectra was not "help everyone."
 
 *Short version: obsession is refusing to stop at "it works."*
 
-Kaver's first version worked. But it used a lot of battery, and we knew it could be better. So we broke the problem down from first principles: what is the one thing it needs to detect, so it can trigger?
+Kaver's first version worked. But it used a lot of power, and we knew it could be better. So we broke the problem down from first principles: what is the one thing it needs to detect, so it can trigger?
 
 We tried lasers first. A slight breeze, a tiny shift in the sensor or the laser, and detection failed. So we switched to a Doppler sensor, an idea that came out of the team arguing it through. Then we kept optimizing for efficiency.
 
