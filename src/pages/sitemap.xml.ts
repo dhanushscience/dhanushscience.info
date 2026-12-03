@@ -10,6 +10,7 @@ export async function GET({ site }: APIContext) {
   const body = [
     url('/', posts[0]?.data.date),
     url('/blog/', posts[0]?.data.date),
+    url('/achievements/'),
     ...Array.from({ length: Math.max(0, Math.ceil(cards / 9) - 1) }, (_, i) => url(`/blog/${i + 2}/`, posts[0]?.data.date)), // page size 9 = [...page].astro
     ...posts.map((p) => url(`/blog/${p.id}/`, p.data.date)),
   ].join('');

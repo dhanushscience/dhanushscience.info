@@ -5,7 +5,7 @@
 
 .project__grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(35 * var(--u)) calc(30 * var(--u));
-  grid-template-rows: calc(405 * var(--u)); grid-auto-rows: calc(306 * var(--u));
+  grid-template-rows: calc(405 * var(--u)); grid-auto-rows: minmax(calc(306 * var(--u)), auto);
   margin-top: calc(67 * var(--u));
 }
 
@@ -25,6 +25,12 @@
   font-weight: 600; font-size: var(--fs-small); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .gh:active { transform: scale(0.98); }
+/* EXPLORE holds two buttons (GitHub + Achievements): in flow at the card bottom so narrow 3-column widths grow the row instead of overlapping the text */
+.card--invert { display: flex; flex-direction: column; padding-bottom: calc(28 * var(--u)); }
+.card--invert .gh { position: static; flex: none; margin: auto 0 0 calc(-7 * var(--u)); max-width: calc(100% + 7 * var(--u)); }
+.card--invert .gh + .gh { margin-top: calc(8 * var(--u)); }
+.card--invert .card__text { margin-bottom: calc(16 * var(--u)); }
+.gh--line { background: transparent; color: var(--invert-fg); }
 
 /* product drawings: light-grey line art placed per the Figma layout, title/text sit above */
 .card__art { position: absolute; height: auto; z-index: 0; pointer-events: none; transition: transform var(--dur-base) var(--ease-out); }
@@ -74,7 +80,7 @@ img[src$="jiva.webp"].card__art { width: calc(179 * var(--u)); right: calc(54 * 
   .card.spectra { padding-top: 80px; min-height: 340px; }
   .card.spectra .card__text { margin-top: 24px; }
   .card { padding-bottom: 40px; min-height: 306px; }
-  .card--invert { padding-bottom: 120px; }
+  .card--invert { padding-bottom: 32px; }
 }
 /* mobile: 1 column */
 @media (max-width: 768px) {
@@ -95,8 +101,9 @@ img[src$="jiva.webp"].card__art { width: calc(179 * var(--u)); right: calc(54 * 
   /* taller drawings: keep the text clear of them */
   .card:has(img[src$="synapse.webp"], img[src$="lane.webp"], img[src$="jiva.webp"]) .card__text { margin-top: 44px; }
   .card.spectra .card__text { margin-top: 24px; }
-  .card--invert { padding-bottom: 104px; }
-  .gh { left: 24px; right: 24px; width: auto; max-width: none; }
+  .card--invert { padding-bottom: 32px; }
+  .card--invert .gh { margin-left: 0; width: auto; max-width: none; }
+  .card--invert .card__text { margin-bottom: 28px; }
   .oasis { height: auto; margin-top: 70px; padding: 32px 24px; }
   .oasis__device { width: 140px; right: 20px; top: -50px; }
   .oasis .card__text { margin-top: 104px; }
