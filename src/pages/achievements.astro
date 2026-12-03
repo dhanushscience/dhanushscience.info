@@ -116,6 +116,38 @@ const stats = [
         })(t0);
       }, { threshold: 0.4 }).observe(document.querySelector('.ach__hero')); // .ach__stats is display: contents (no box to observe)
     })();</script>
+    <!-- hero parallax: on scroll the word sinks slower than the page while the photo lifts, so the head rises further through it -->
+    <script is:inline>(function(){
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var hero = document.querySelector('.ach__hero'), word = hero.querySelector('.ach__word'), photo = hero.querySelector('.ach__photo'),
+          stats = hero.querySelectorAll('.ach__stats > div'), wide = matchMedia('(min-width: 1280px)'), queued = false;
+      function move(el, px) { if (el) el.style.transform = 'translate3d(0,' + px.toFixed(1) + 'px,0)'; }
+      function draw() {
+        queued = false;
+        var y = Math.min(Math.max(scrollY, 0), 260); // effect ends once the hero is mostly scrolled past
+        move(word, y * 0.14); move(photo, y * -0.06);
+        // side-by-side layout: the numbers ride with the word (one back layer), so their spacing never changes
+        stats.forEach(function (el) { move(el, wide.matches ? y * 0.14 : 0); });
+        move(document.querySelector('.ach__jump'), wide.matches ? y * 0.14 : 0); // the category boxes too (looked up here: they come after this script)
+      }
+      addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+      draw();
+
+      // mouse depth, same feel as the home hero (data-mouse -14 / 6): the word drifts against the pointer, the photo with it.
+      // Uses the CSS `translate` property so it adds to the scroll parallax on `transform`. Mouse/trackpad only.
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      var layers = [{ el: word, a: -14 }, { el: photo, a: 6 }], tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+      function step() {
+        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08; // eased follow, roughly GSAP power3.out over 0.8s
+        layers.forEach(function (l) { l.el.style.translate = (cx * l.a).toFixed(2) + 'px ' + (cy * l.a).toFixed(2) + 'px'; });
+        running = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001;
+        if (running) requestAnimationFrame(step);
+      }
+      addEventListener('pointermove', function (e) {
+        tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1;
+        if (!running) { running = true; requestAnimationFrame(step); }
+      }, { passive: true });
+    })();</script>
 
     <nav class="ach__jump" aria-label="Categories">
       {groups.map((g) => <a class="btn btn--line" href={`#${g.id}`}>{g.title} <span>{g.items.length}</span></a>)}
@@ -153,8 +185,9 @@ const stats = [
 <style>
   .ach { padding-block: calc(28 * var(--u)) calc(96 * var(--u)); }
   /* hero grid: word across the top; photo in the middle column (pulled up into the word); one stat per row in each side column */
-  .ach__hero { --word: clamp(40px, 12vw, calc(172 * var(--u))); display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, calc(1000 * var(--u))) minmax(130px, 1fr); grid-template-rows: auto auto auto; column-gap: calc(16 * var(--u)); }
-  .ach__word { grid-column: 1 / -1; position: relative; z-index: 0; font: 600 var(--word) / 1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; text-align: center; }
+  .ach__hero { --word: clamp(40px, 12vw, calc(172 * var(--u))); display: grid; max-width: calc(var(--word) * 7.02); margin-inline: auto; /* = the word's width (Sora 600, -0.03em), so the stats line up with the A and the s */
+    grid-template-columns: minmax(120px, 1fr) minmax(0, calc(1000 * var(--u))) minmax(120px, 1fr); grid-template-rows: auto auto auto; column-gap: calc(16 * var(--u)); }
+  .ach__word { grid-column: 1 / -1; position: relative; will-change: transform; z-index: 0; font: 600 var(--word) / 1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; text-align: center; }
   .ach__photo { grid-column: 2; grid-row: 2 / 4; position: relative; z-index: 1; width: 100%; height: auto; margin-top: calc(-0.62 * var(--word)); pointer-events: none; }
   /* no boxes: big number, a short iridescent bar, small label */
   .ach__stats { display: contents; }
@@ -163,7 +196,7 @@ const stats = [
   .ach__stats div:nth-child(even) { grid-row: 3; align-self: end; }
   .ach__stats div:nth-child(-n+2) { grid-column: 1; }
   .ach__stats div:nth-child(n+3) { grid-column: 3; justify-self: end; align-items: flex-end; text-align: right; }
-  .ach__stats dd { margin: 0; font: 600 var(--fs-title) / 1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .ach__stats dd { margin: 0; font: 600 clamp(40px, 5.556vw, calc(80 * var(--u))) / 1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .ach__stats dt { font-size: var(--fs-small); line-height: 1.3; }
   .ach__stats dt::before { content: ""; display: block; width: calc(48 * var(--u)); height: 4px; margin: calc(12 * var(--u)) 0 calc(10 * var(--u)); background: var(--iridescent); }
   .ach__stats div:nth-child(n+3) dt::before { margin-left: auto; }
@@ -201,7 +234,7 @@ const stats = [
 
   @media (max-width: 1279px) {
     /* no side room: stats in a row under the photo */
-    .ach__hero { grid-template-columns: repeat(4, 1fr); grid-template-rows: none; gap: 24px; }
+    .ach__hero { max-width: none; grid-template-columns: repeat(4, 1fr); grid-template-rows: none; gap: 24px; }
     .ach__photo { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: min(100%, calc(940 * var(--u))); }
     .ach__stats div, .ach__stats div:nth-child(n) { grid-column: auto; grid-row: auto; justify-self: start; align-self: start; align-items: flex-start; text-align: left; max-width: none; padding-top: 8px; }
     .ach__stats div:nth-child(n+3) dt::before { margin-left: 0; }

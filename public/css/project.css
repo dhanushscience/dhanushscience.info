@@ -27,10 +27,15 @@
 .gh:active { transform: scale(0.98); }
 /* EXPLORE holds two buttons (GitHub + Achievements): in flow at the card bottom so narrow 3-column widths grow the row instead of overlapping the text */
 .card--invert { display: flex; flex-direction: column; padding-bottom: calc(28 * var(--u)); }
-.card--invert .gh { position: static; flex: none; margin: auto 0 0 calc(-7 * var(--u)); max-width: calc(100% + 7 * var(--u)); }
+.card--invert .gh { position: relative; left: auto; bottom: auto; flex: none; margin: auto 0 0 calc(-7 * var(--u)); max-width: calc(100% + 7 * var(--u)); }
 .card--invert .gh + .gh { margin-top: calc(8 * var(--u)); }
 .card--invert .card__text { margin-bottom: calc(16 * var(--u)); }
 .gh--line { background: transparent; color: var(--invert-fg); }
+/* outline variant wipes a plain fill like the other stroke buttons (.btn--line), not the iridescent one */
+.gh--line::before { background: var(--invert-fg); }
+@media (hover: hover) and (pointer: fine) {
+  :root .gh--line:is(:hover, :focus-visible) { background: transparent; color: var(--invert-bg); }
+}
 
 /* product drawings: light-grey line art placed per the Figma layout, title/text sit above */
 .card__art { position: absolute; height: auto; z-index: 0; pointer-events: none; transition: transform var(--dur-base) var(--ease-out); }
