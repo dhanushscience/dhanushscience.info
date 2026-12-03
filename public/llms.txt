@@ -3,7 +3,7 @@
 > Dhanush S. (Dhanush Science) is an entrepreneur and technology builder who makes embedded systems, voice AI and connected devices. He is the creator of the open-source Project OASIS.
 
 ## Who is Dhanush Science?
-Dhanush S., known online as Dhanush Science, builds embedded systems, voice AI and connected devices. His work spans hardware, firmware and software, from a wireless voice-first computer interface (Project OASIS) to medical and safety devices. His approach: learn through creation, experiment across disciplines, understand how things work, and bring ideas into reality. Credentials shown on the site: 10 of 14 hackathon projects awarded, and 100+ minds inspired and guided.
+Dhanush S., known online as Dhanush Science, builds embedded systems, voice AI and connected devices. His work spans hardware, firmware and software, from a wireless voice-first computer interface (Project OASIS) to medical and safety devices. His approach: learn through creation, experiment across disciplines, understand how things work, and bring ideas into reality. Credentials shown on the site: 10 of 12 hackathon projects awarded, and 100+ minds inspired and guided.
 
 ## What has he built?
 - [OASIS](https://dhanushscience.github.io/PROJECT-OASIS/): a wireless three-button pad and offline Windows app. Hold to dictate or trigger commands locally, with context-aware buttons that adapt to your active window.

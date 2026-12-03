@@ -1,0 +1,233 @@
+---
+import Base from '../layouts/Base.astro';
+
+// From the user's achievements sheet (Dec 2026). Written newest first; shown best result first (stable sort keeps date order within a tier). cert = Drive certificate link.
+type Item = { name: string; when: string; result: string; team?: string; cert?: string };
+const d = (id: string) => `https://drive.google.com/file/d/${id}/view`;
+
+const groups: { id: string; title: string; items: Item[] }[] = [
+  { id: 'hackathons', title: 'Hackathons', items: [
+    { name: 'Smart India Hackathon 2025 (Hardware)', when: 'Dec 2025', result: 'Joint Winner', team: 'Kaver S A, Anagha N G, Harshith M, Koushik Gowda S M, Usha S Gowda' },
+    { name: 'Hacxerve 2.0 Hackathon, Best Idea', when: 'Sep 2025', result: 'Winner', team: 'Ashritha H A' },
+    { name: 'Hacksprint 2025, PESM', when: 'May 2025', result: 'Second place', team: 'Sinchana R, Varshini B, Spoorthi', cert: d('12o5Wj13pPc71atiUEj5AFIPc39seGXb0') },
+    { name: 'MRIOTHON 2025', when: 'Apr 2025', result: 'Participated', team: 'Sinchana R, Varshini B, Sahana', cert: d('1yPfe3b5sBbZFBhHW7pKj4JwLdshSI20A') },
+    { name: "Hacxerve '24 Hackathon, Best Idea", when: 'Feb 2025', result: 'Winner', team: 'Darshan S, Praveen M S, Koushik', cert: d('13Opn-h9wf1vIzu2VSXemPoPAycxOXr48') },
+    { name: 'Smart India Hackathon 2024 (Hardware)', when: 'Dec 2024', result: 'Finalist', team: 'Kaver S A, Anagha N G, Praveen M S, Abhinava S, Ashritha H A', cert: d('1KJcTUQlHD8d5FjzTdwDRIG9hWONVW_Xo') },
+    { name: 'Hack Kshetra 2024', when: 'Oct 2024', result: 'Winner', team: 'Kaver S A, Anagha N G', cert: d('1IbtZ7twTfssuRd2kJypIMAyP4qhAW4M3') },
+    { name: 'Create-a-thon 2024', when: 'Feb 2024', result: 'Participated', team: 'Kaver, Pavan, Darshan', cert: d('1p3BMaPU64Wrprwo6wymh7AIxsMWSShQV') },
+    { name: 'Infothon 2.0 Hackathon', when: 'Jan 2024', result: 'Winner', team: 'Kaver S A, Pavan Athreya, Darshan S', cert: d('159T633gF9dEAcUQWcUgZ_RQ7GSYbNUof') },
+    { name: 'Girl Geek 2023 Hackathon', when: 'Dec 2023', result: 'Winner', team: 'Ashritha H A, Disha C, Disha D', cert: d('1gqISZXpk9lgNIO73e4RJfgnQrBJgW3Fr') },
+    { name: 'IEEE Runtime 24-hour Hackathon', when: 'Aug 2023', result: 'Third place', team: 'Kaver S A, Pavan Athreya, Darshan S, Monish Yadav, Dhanush N', cert: d('1KcsNQ5mfF55qpOFGxv3PgwQM_ox440aa') },
+    { name: 'Hack-n-Lead Hackathon', when: 'Jun 2023', result: 'Winner', team: 'Mayur V, Manjunath, Nikhil', cert: d('1St3f8RRg101-uI6TevL_4-j2mS7uprCh') },
+  ] },
+  { id: 'entrepreneurship', title: 'Entrepreneurship', items: [
+    { name: 'IIC Regional Meet 2025', when: 'Dec 2025', result: 'Participated' },
+    { name: 'IIT Madras EDD Summit 2025, Enigma', when: 'Mar 2025', result: 'Third place', cert: d('1oew1fRIbnqZU7o7BE6_z2J4zuvIMNsyE') },
+    { name: 'IIT Bombay EUREKA Pitchfest, Semi-final', when: 'Nov 2024', result: 'Participated', team: 'Kaver' },
+    { name: 'EUREKA PitchFest 2024', when: 'Sep 2024', result: 'First place', team: 'Kaver S A', cert: d('1-OzjyJPy2NCnLz8l6m0JAOiD-JdEq8DL') },
+    { name: 'The Entrepreneurial Ascent 2024', when: 'Jun 2024', result: 'Runner-up', team: 'Kaver S A', cert: d('1cMC1FZhol9EwKO98rvmNaMskdd2Kj_zR') },
+    { name: 'TiE U Pitchfest 2024', when: 'Apr 2024', result: 'Finalist', cert: d('1N_WC7pqYxlM4FN0bzyWML36g8KFKrbCt') },
+  ] },
+  { id: 'ideas', title: 'Idea competitions', items: [
+    { name: 'Idea Generation, IIC VVCE', when: 'Apr 2025', result: 'First place', team: 'Darshan S', cert: d('1iPYA0upiS2O3W7yy1CEnLrXRpFfGPbot') },
+    { name: 'Idea Generation, IIC VVCE', when: 'Nov 2024', result: 'First place', team: 'Deekshith K M', cert: d('1ICyQxSFSQZw-JJBKjNVXUAjb_Ie0ZUiO') },
+    { name: 'Idea Generation, IIC VVCE', when: 'Jul 2024', result: 'First place', cert: d('1V6RN7pC0a1hP2TYoZOLnOONw74TgNLP7') },
+    { name: 'Idea Generation, IIC VVCE', when: 'Nov 2023', result: 'Second place', cert: d('1l4_tKMinoOcR12iIjP2DtCargGvj7sbp') },
+    { name: 'Susthiraa Bamboo Idea Generation', when: 'Sep 2023', result: 'First place', cert: d('1lx5dMPCfePJaWJiJ488vzFbNiwfhEK-O') },
+    { name: 'ISHRAE Idea Generation', when: 'Jun 2023', result: 'First place', team: 'Chethan V', cert: d('1PyTCeHkCt6Kn_W8vrC3uxyo2jkmWhDGh') },
+    { name: 'Idea Generation, IIC VVCE', when: 'Dec 2022', result: 'Third place', team: 'Pavan Athreya', cert: d('1LzDBBehpcCbaitod7oDhpRogasRT0rmR') },
+  ] },
+  { id: 'projects', title: 'Projects & tech contests', items: [
+    { name: 'Mini Project, IIC VVCE', when: 'Apr 2025', result: 'First place', team: 'Koushik Gowda', cert: d('145rYQKAJ1FFne6_if9-YHh_19f7qrM8n') },
+    { name: 'DRONEACHARYA 2.0, Best Innovation', when: 'Apr 2025', result: 'Winner', team: 'Kaver S A, Vedanth M S, Praveen M S', cert: d('1qmIef1krOC06bljhSvtLZsltVy0T8VnC') },
+    { name: 'IROCU 2025 Drone Building (ISRO)', when: 'Jan – Apr 2025', result: 'Participated', team: 'Kaver S A, Vedanth M S, Praveen M S, Skanda N, Chinmay, Sundharraj, Punith, Kshitij, Amogh' },
+    { name: 'GSSS Project Expo 2024', when: 'Dec 2024', result: 'First place', team: 'Praveen M S', cert: d('1tWtdrTtFKvbJzvXJXlbLKGoaklZSog_m') },
+    { name: 'Roborikishi', when: 'Dec 2024', result: 'Participated', team: 'Ashritha, Anagha, Abhinava', cert: d('1f-a4VGKoFiAcLxUVq_Mj-0PQYJyP9abp') },
+    { name: 'Mini Project, IIC VVCE', when: 'Nov 2024', result: 'First place', team: 'Ashritha H A', cert: d('1w1aFaKUHm7icrM5cwvqUPZsUeqaFruZa') },
+    { name: 'KSIT Robo Build Competition', when: 'Nov 2024', result: 'Participated', team: 'Kaver, Anagha, Abhinava', cert: d('1ivbT7Rj-2WUNMnAU25dvlAPTJW_O0uAH') },
+    { name: 'GSSS Mini Project Expo', when: 'Jul 2024', result: 'Second place', team: 'Kaver S A', cert: d('1VgLofFpAMiWfvM0sndPm8nVSmrq-7s4O') },
+    { name: 'Tech X Robo Race', when: 'Jul 2024', result: 'Second place', team: 'Kaver S A, Anagha N G, Kshitsh', cert: d('1tMRjyS074MXUBWDK8J7vWylAagUpTgA5') },
+    { name: 'Tech X Line Follower', when: 'Jul 2024', result: 'First place', team: 'Kaver S A, Anagha N G, Kshitsh', cert: d('17yGm3DFvoOnvtHRCRznkWoxhvDpfcNtg') },
+    { name: 'Tech X Protoverse', when: 'Jul 2024', result: 'Participated', team: 'Kaver, Anagha, Kshitsh', cert: d('1xnqw5BZldiIHxhm1kA9r7LnDMMh5vOhl') },
+    { name: 'Tech X UI Design', when: 'Jul 2024', result: 'Participated', team: 'Kaver, Anagha, Kshitsh', cert: d('1b3vwNCYnRXu_bi8GiqW4kIwZ0kz_yXYJ') },
+    { name: 'Rocketry Quiz', when: 'Jun 2024', result: 'First place', cert: d('186wIHABGMp66995rFaAP_G97DnZXV5XX') },
+    { name: 'JVTM Project Expo', when: 'Feb 2024', result: 'Third place', team: 'Darshan S', cert: d('1zI3rciJXCkHMoUpGSWGeyqpfcDx9zYwf') },
+    { name: 'IUCEE IASF 2024', when: 'Jan 2024', result: 'Winner', team: 'Aapti Poonacha, Chethan V', cert: d('1MgaohHEUC9UexrHH-0WiF5MlKzLt6Vp3') },
+    { name: 'Vaidyuthak, NIE', when: 'Dec 2023', result: 'Participated', team: 'Kaver', cert: d('11rivFGc9NwAlSZxQwzxeqrSFEGXRE8E7') },
+    { name: 'Application of Mathematics presentation', when: 'Dec 2023', result: 'Third place', team: 'Darshan S', cert: d('1py3ULlfEvFmR3gUk7-I1UHu9XfLbGQLf') },
+    { name: 'Mini Project, IIC VVCE', when: 'Nov 2023', result: 'First place', team: 'Kaver S A', cert: d('1-JWxyKG71k71la-Cu5dDOCVMTBmGAtay') },
+    { name: 'ISHRAE Thermo Charades', when: 'Jun 2023', result: 'Second place', team: 'Chethan V, Dhanush N', cert: d('1QJlihO1ZXpJvU9W4JxeHiIFbtJSw5s75') },
+    { name: 'IEEE Components Recognition Competition', when: 'Feb 2023', result: 'Second place', cert: d('1tyIl5y38dQI1XDv7v29SK9xZqYqU1yHu') },
+    { name: 'Math Application Competition', when: 'Jan 2023', result: 'Participated', cert: d('1yQpdj9Zy-euloQFjRbCVjoWdGcuGOOnt') },
+  ] },
+  { id: 'workshops', title: 'Workshops & recognition', items: [
+    { name: 'PCB Etching Workshop', when: 'Mar 2026', result: 'Conducted' },
+    { name: 'IoT & ESP Workshop', when: 'Oct 2025', result: 'Conducted' },
+    { name: 'Symbiot 2025', when: 'May 2025', result: 'Conducted' },
+    { name: 'Idea to Enterprise (E-Week 2025)', when: 'Mar 2025', result: 'Conducted', cert: d('1jXq5rcW6yT_qWrQwoAyQ11MJ9RH28wcZ') },
+    { name: 'Best Achiever Award 2024–25', when: '2024–25', result: 'Winner', cert: d('1RHs06Ac6OnklRfhrxl__j-yJf8dnLToT') },
+    { name: 'IEEE Student Congress PCB Workshop', when: 'Jul 2024', result: 'Conducted', team: 'Kaver S A' },
+    { name: 'Symbiot 2024', when: 'May 2024', result: 'Conducted' },
+    { name: 'Pragyatha ’23 PCB Workshop', when: 'Dec 2023', result: 'Attended', cert: d('1WSoqR4ZTrFp2-amjv3MYga40mFPHI5qC') },
+    { name: 'VIT Chennai UAV Workshop, Best Attendee', when: 'Jun 2023', result: 'Winner', cert: d('15S0P-zZocCTvloGG1LzxZ41aurpbMwkJ') },
+  ] },
+];
+
+const isWin = (r: string) => !/Participated|Attended|Conducted|Lead/.test(r);
+// result -> tier; tiers are listed in display order
+const tiers = ['Wins', '2nd', '3rd', 'Finalist', 'Lead', 'Conducted', 'Participated'];
+const tier = (r: string) =>
+  /Winner|First/.test(r) ? 'Wins' : /Second|Runner/.test(r) ? '2nd' : /Third/.test(r) ? '3rd'
+  : r === 'Finalist' || r === 'Lead' || r === 'Conducted' ? r : 'Participated';
+for (const g of groups) g.items.sort((a, b) => tiers.indexOf(tier(a.result)) - tiers.indexOf(tier(b.result)));
+const split = (items: Item[]) => tiers.map((t) => [t, items.filter((i) => tier(i.result) === t).length] as const).filter(([, n]) => n);
+const all = groups.flatMap((g) => g.items);
+const stats = [
+  [all.length, 'events'],
+  [all.filter((i) => isWin(i.result) && i.result !== 'Finalist').length, 'wins & podiums'],
+  [groups[0].items.filter((i) => isWin(i.result)).length, 'hackathon wins & placings'],
+  [all.filter((i) => i.result === 'Conducted').length, 'workshops & events run'],
+] as const;
+---
+<Base title="Achievements | Dhanush Science" description="Hackathons, idea competitions, pitchfests and project expos Dhanush Science has taken part in and won since 2022, with certificates." shareTitle="Achievements">
+  <section class="ach wrap" id="top">
+    <!-- big word sits behind the photo; the head rises through it -->
+    <div class="ach__hero">
+      <h1 class="ach__word">Achievements</h1>
+      <img class="ach__photo" src="/img/achievements-desk.webp" srcset="/img/achievements-desk.webp 1100w, /img/achievements-desk@2x.webp 2000w" sizes="(max-width: 768px) 100vw, calc(1000 * var(--u))" width="1100" height="536" alt="Dhanush soldering a circuit board at a desk under a lamp" fetchpriority="high" decoding="async">
+      <!-- desktop: two stats each side of the photo; below 1025px they drop under it -->
+      <dl class="ach__stats">
+        {stats.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}
+      </dl>
+    </div>
+    <!-- count-up: runs before first paint so the final numbers never flash; no JS or reduced motion = static numbers -->
+    <script is:inline>(function(){
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var els = document.querySelectorAll('.ach__stats dd');
+      els.forEach(function (el) { el.dataset.n = el.textContent; el.textContent = '0'; });
+      new IntersectionObserver(function (es, io) {
+        if (!es.some(function (e) { return e.isIntersecting; })) return;
+        io.disconnect();
+        var t0 = performance.now(), dur = 1600;
+        (function tick(t) {
+          var p = Math.min((t - t0) / dur, 1), k = 1 - Math.pow(1 - p, 4); // fast start, slow settle
+          els.forEach(function (el) { el.textContent = Math.round(el.dataset.n * k); });
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      }, { threshold: 0.4 }).observe(document.querySelector('.ach__hero')); // .ach__stats is display: contents (no box to observe)
+    })();</script>
+
+    <nav class="ach__jump" aria-label="Categories">
+      {groups.map((g) => <a class="btn btn--line" href={`#${g.id}`}>{g.title} <span>{g.items.length}</span></a>)}
+    </nav>
+
+    {groups.map((g) => (
+      <section class="ach__group" id={g.id} aria-labelledby={`${g.id}-h`}>
+        <div class="ach__head">
+          <h2 id={`${g.id}-h`}>{g.title}</h2>
+          <dl class="ach__split">
+            <div class="ach__total"><dt>Total</dt><dd>{g.items.length}</dd></div>
+            {split(g.items).map(([t, n]) => <div><dt>{t}</dt><dd>{n}</dd></div>)}
+          </dl>
+        </div>
+        <ol class="ach__list">
+          {g.items.map((i) => (
+            <li class="ach__row">
+              <span class="ach__when">{i.when}</span>
+              <div class="ach__what">
+                <h3>{i.name}</h3>
+                {i.team && <p>with {i.team}</p>}
+              </div>
+              <span class:list={['ach__result', isWin(i.result) && 'is-win']}>{i.result}</span>
+              {i.cert
+                ? <a class="ach__cert" href={i.cert} target="_blank" rel="noopener" aria-label={`Certificate: ${i.name} (opens Google Drive)`}>Certificate ↗</a>
+                : <span class="ach__cert" aria-hidden="true"></span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .ach { padding-block: calc(28 * var(--u)) calc(96 * var(--u)); }
+  /* hero grid: word across the top; photo in the middle column (pulled up into the word); one stat per row in each side column */
+  .ach__hero { --word: clamp(40px, 12vw, calc(172 * var(--u))); display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, calc(1000 * var(--u))) minmax(130px, 1fr); grid-template-rows: auto auto auto; column-gap: calc(16 * var(--u)); }
+  .ach__word { grid-column: 1 / -1; position: relative; z-index: 0; font: 600 var(--word) / 1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; text-align: center; }
+  .ach__photo { grid-column: 2; grid-row: 2 / 4; position: relative; z-index: 1; width: 100%; height: auto; margin-top: calc(-0.62 * var(--word)); pointer-events: none; }
+  /* no boxes: big number, a short iridescent bar, small label */
+  .ach__stats { display: contents; }
+  .ach__stats div { position: relative; z-index: 2; display: flex; flex-direction: column-reverse; justify-content: flex-end; max-width: calc(200 * var(--u)); padding-block: calc(16 * var(--u)) 0; }
+  .ach__stats div:nth-child(odd) { grid-row: 2; align-self: start; }
+  .ach__stats div:nth-child(even) { grid-row: 3; align-self: end; }
+  .ach__stats div:nth-child(-n+2) { grid-column: 1; }
+  .ach__stats div:nth-child(n+3) { grid-column: 3; justify-self: end; align-items: flex-end; text-align: right; }
+  .ach__stats dd { margin: 0; font: 600 var(--fs-title) / 1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .ach__stats dt { font-size: var(--fs-small); line-height: 1.3; }
+  .ach__stats dt::before { content: ""; display: block; width: calc(48 * var(--u)); height: 4px; margin: calc(12 * var(--u)) 0 calc(10 * var(--u)); background: var(--iridescent); }
+  .ach__stats div:nth-child(n+3) dt::before { margin-left: auto; }
+
+  /* category links: outlined boxes so they read as clickable; hover = the site's fill wipe (.btn--line in base.css) */
+  .ach__jump { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(12 * var(--u)); margin-top: calc(40 * var(--u)); }
+  .ach__jump a.btn { min-height: 48px; padding: 0 calc(20 * var(--u)); gap: 10px; font-size: var(--fs-small); }
+  .ach__jump span { color: var(--accent); font-weight: 600; transition: color 200ms var(--ease-out) 110ms; }
+  @media (hover: hover) and (pointer: fine) { .ach__jump a:is(:hover, :focus-visible) span { color: var(--bg); } }
+
+  .ach__group { margin-top: calc(72 * var(--u)); scroll-margin-top: 24px; }
+  .ach__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px calc(32 * var(--u)); padding-bottom: calc(16 * var(--u)); }
+  .ach__group h2 { font: 600 var(--fs-card-title) / 1.2 var(--font-display); }
+  .ach__split { display: flex; flex-wrap: wrap; gap: 8px calc(28 * var(--u)); }
+  .ach__split div { display: flex; align-items: baseline; gap: 6px; font-size: var(--fs-small); }
+  .ach__split dt { opacity: .7; }
+  .ach__split dd { margin: 0; font: 600 var(--fs-body) / 1.2 var(--font-display); }
+  .ach__split .ach__total { padding-right: calc(28 * var(--u)); border-right: 1px solid var(--outline-soft); }
+  .ach__list { list-style: none; padding: 0; border-top: 1px solid var(--fg); }
+  .ach__row {
+    display: grid; grid-template-columns: calc(150 * var(--u)) 1fr calc(150 * var(--u)) calc(130 * var(--u));
+    gap: calc(24 * var(--u)); align-items: baseline;
+    padding-block: calc(20 * var(--u)); border-bottom: 1px solid var(--outline-soft);
+  }
+  .ach__when { font-size: var(--fs-small); }
+  .ach__what h3 { font: 600 var(--fs-body) / 1.35 var(--font-display); }
+  .ach__what p { margin-top: 4px; font-size: var(--fs-small); line-height: 1.4; opacity: .7; }
+  .ach__result { font-size: var(--fs-small); font-weight: 500; opacity: .7; }
+  .ach__result.is-win { opacity: 1; font-weight: 600; }
+  .ach__result.is-win::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--accent); vertical-align: 1px; }
+  .ach__cert { justify-self: end; font-size: var(--fs-small); font-weight: 500; color: var(--fg); white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); }
+  a.ach__cert { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+  .ach a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { a.ach__cert:hover { color: var(--accent); } }
+
+  @media (max-width: 1279px) {
+    /* no side room: stats in a row under the photo */
+    .ach__hero { grid-template-columns: repeat(4, 1fr); grid-template-rows: none; gap: 24px; }
+    .ach__photo { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: min(100%, calc(940 * var(--u))); }
+    .ach__stats div, .ach__stats div:nth-child(n) { grid-column: auto; grid-row: auto; justify-self: start; align-self: start; align-items: flex-start; text-align: left; max-width: none; padding-top: 8px; }
+    .ach__stats div:nth-child(n+3) dt::before { margin-left: 0; }
+  }
+  @media (max-width: 768px) {
+    .ach { padding-block: 40px 64px; }
+    .ach__hero { grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+    .ach__stats dt { font-size: 14px; }
+    .ach__jump { justify-content: flex-start; }
+    /* category boxes: one swipeable row, bleeding to the screen edges */
+    .ach__jump { flex-wrap: nowrap; overflow-x: auto; margin: 32px calc(-1 * var(--gutter)) 0; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .ach__jump::-webkit-scrollbar { display: none; }
+    .ach__jump a.btn { flex: none; padding: 0 16px; }
+    .ach__group { margin-top: 48px; }
+    /* section breakdown: small tiles, number over label, 3 per row */
+    .ach__head { padding-bottom: 16px; }
+    .ach__split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+    .ach__split div, .ach__split .ach__total { flex-direction: column-reverse; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 0; background: var(--card); font-size: 13px; }
+    .ach__split dd { font-size: 20px; }
+    /* phones: date + result on one line, then the event, then the certificate link */
+    .ach__row { grid-template-columns: 1fr auto; gap: 6px 16px; padding-block: 18px; }
+    .ach__what { grid-column: 1 / -1; grid-row: 2; }
+    .ach__when { grid-row: 1; }
+    .ach__result { grid-row: 1; justify-self: end; }
+    .ach__cert { grid-column: 1 / -1; justify-self: start; }
+    span.ach__cert { display: none; }
+    a.ach__cert { margin-block: -6px -12px; }
+  }
+</style>
