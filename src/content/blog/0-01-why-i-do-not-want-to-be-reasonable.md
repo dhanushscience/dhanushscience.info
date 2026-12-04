@@ -7,6 +7,7 @@ date: 2026-11-30
 thumbnail:
   light: /images/blog/02_TheDelusional_L.png
 audio: /audio/0-01-why-i-do-not-want-to-be-reasonable.m4a
+comingSoon: false
 draft: false
 ---
 > **The 30-second version**
@@ -19,7 +20,7 @@ draft: false
 
 ---
 
-## 1. You were not born afraid of taking risks
+## You were not born afraid of taking risks
 
 When you were born, you were an extreme risk taker.
 
@@ -42,7 +43,7 @@ I have heard these words more times than I can count, from family and from frien
 
 I call this the **0.01%** It is not a real statistic. It is the small fraction of people who believe they can do something long before the evidence agrees with them. Some call it delusional confidence. I think delusion is necessary, because **nobody has ever built something new by waiting until everyone agreed it was possible.**
 
-## 2. The conveyor belt
+## The conveyor belt
 
 *Short version: Everyone around me was on the same belt. I did not want to run a race just because everyone else understood it.*
 
@@ -66,7 +67,7 @@ That question broke the base of my assumptions. I realised I was burning far too
 
 Not everyone has to understand your vision. Not everyone has to run the same race. I refused to spend years on a path simply because it was the one the people around me already understood.
 
-## 3. All the rules in this world are made up
+## All the rules in this world are made up
 
 *Short version: Most of the walls around you are assumptions disguised as rules. Before you accept one, ask why it is even there.*
 
@@ -76,7 +77,7 @@ Almost every rule in this world was made up by someone. Some protect you, like a
 
 So I question everything. When I hit a wall, I ask: **why is this wall even there in the first place?** Sometimes there is a real reason, and I respect it. But often, the only thing holding the wall up is that nobody ever asked.
 
-## 4. Self-belief is not common
+## Self-belief is not common
 
 *Short version: Do not ask "Is this a good move?" Ask "Is it safe?" If the downside is temporary and the upside is life-changing, trust yourself.*
 
@@ -99,7 +100,7 @@ But belief alone is not enough. One of my earlier attempts taught me that the ha
 
 **I would say if that decision does not kill you should take that risk!** 
 
-## 5. I did not know how, but I knew "I will"
+## I did not know how, but I knew "I will"
 
 *Short version: When I saw an Instagram ad, I did not think "someone else already built that." I thought "I can build my own."*
 
@@ -119,7 +120,7 @@ So I closed Instagram and started. I drew a block diagram, and found the first p
 
 **Believing you can figure it out is often the only qualification you need to start.**
 
-## 6. Nobody in this world is disciplined
+## Nobody in this world is disciplined
 
 *Short version: People who work 12-18 hours a day are not running on willpower or discipline . They run on quiet belief and the discomfort of falling behind.*
 
@@ -131,7 +132,7 @@ The second is **discomfort**. When you see people around you working better than
 
 **This is the reason competition is so important.**
 
-## 7. Your Environment = Your Power
+## Your Environment = Your Power
 
 *Short version: As a fresher, I pitched against seniors without feeling ready. We won third place, and the questions it raised still push me forward.*
 
@@ -155,7 +156,7 @@ I did not wait until I had a senior's experience or felt ready. I registered, fo
 
 That is why I believe in choosing an environment that challenges you. For me, hackathons and competitions became that environment. You do not manufacture drive. **You create an environment that allows you only one outcome**. So find the people who create that environment, and stay close to them.
 
-## 8. "Life is this, I like This"
+## "Life is this, I like This"
 
 *Short version: Most people raise their effort only when the stakes are high. The best keep their standards even when nothing seems to be on the line.*
 
@@ -165,7 +166,7 @@ Most people put in more effort when the stakes are high, and ease off when they 
 
 Self-belief is not just the confidence you feel before a big moment. **It is how you show up when nothing seems to be on the line.**
 
-## 9. Positive feedback loop
+## Positive feedback loop
 
 *Short version: Not every experiment works. But every one teaches you that you can figure things out, and that is where real self-belief comes from.*
 
@@ -175,7 +176,7 @@ And the biggest thing an experiment leaves behind is belief "*I figured it out l
 
 **Self-belief is not something you are born with. It is something you collect, one attempt at a time.**
 
-## 10. Be the Unreasonable one
+## Be the Unreasonable one
 
 *Short version: Every person who built something new looked delusional before it worked. That item on your bucket list does not need everyone's belief. It needs yours.*
 
