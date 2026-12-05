@@ -87,9 +87,9 @@ If I had been at BlackBerry, I would have bought an iPhone on day one and taken 
 ![beast.png](/images/blog/beast.png)
 
 *Split* is the one film on this list that is not about a founder. Kevin has 23 different identities living inside one body. His therapist, Dr. Karen Fletcher, believes each identity can change the body itself. One of his identities needs insulin for diabetes. The others do not, in the same body.  
-  
+
 Some of the identities believe in a 24th, which they call the Beast. They describe him as stronger than any human, with skin as hard as rhino's. Nobody has ever seen him. They believe in him anyway, and by the end of the film, that belief has a body.  
-  
+
 The line that stayed with me is simple: "We are what we believe we are". **Belief comes before the evidence, not after it.** I wrote about building that kind of belief in [0.01%](/blog/0-01-why-i-do-not-want-to-be-reasonable/).
 
 ## When everything breaks you, purpose gets you back up
@@ -132,7 +132,9 @@ It also taught me to protect the "how". I share the what and the why of my ideas
 
 *The Playlist* tells the Spotify story from a different chair in each episode: the founder, the lawyer, the coder, the artist. 
 
-It also shows two ways to change an industry. Uber fought the rules and paid for it in lawsuits and bans. Spotify spent years getting music labels to agree, and it lasted. **Both changed their world. Pick your path, and know the price.**
+It also shows two ways to change an industry. Uber fought the rules and paid for it in lawsuits and bans. Spotify spent years getting music labels to agree, and it lasted. **Both changed their world. Pick your path, and know the price.**  
+  
+For my friends reading: *"If someone made a series about me, and one episode was told from your side, what would that episode show about me? The good and the bad"*
 
 ## Watch once to feel it, and again to rehearse it
 
@@ -155,4 +157,4 @@ I still have devices that only I use. I still want to make a dent. Until I find 
 
 So, stop watching movies just to kill time. Watch them to borrow time from people who have already lived it. 
 
-**Which film have you watched again and again, without once asking what you would have done?**
+**Which film have changed you?**
