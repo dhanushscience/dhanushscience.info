@@ -157,4 +157,4 @@ I still have devices that only I use. I still want to make a dent. Until I find 
 
 So, stop watching movies just to kill time. Watch them to borrow time from people who have already lived it. 
 
-**Which film have changed you?**
+**Which film has changed you?**
