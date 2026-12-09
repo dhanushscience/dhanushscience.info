@@ -17,6 +17,7 @@ Dhanush S., known online as Dhanush Science, builds embedded systems, voice AI a
 
 ## Site
 - [Home](https://dhanushscience.info/): intro, projects (#project), about (#about), people who shaped him (#people), start a conversation (#conversation).
+- [Achievements](https://dhanushscience.info/achievements/): hackathons, idea competitions, pitchfests, project expos and workshops since 2022, with certificates.
 - [Logbook](https://dhanushscience.info/blog/): writing on what he is learning, building, breaking and questioning.
 - [RSS feed](https://dhanushscience.info/rss.xml)
 
