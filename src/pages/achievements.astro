@@ -1,77 +1,19 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-// From the user's achievements sheet (Dec 2026). Written newest first; shown best result first (stable sort keeps date order within a tier). cert = Drive certificate link.
-type Item = { name: string; when: string; result: string; team?: string; cert?: string };
-const d = (id: string) => `https://drive.google.com/file/d/${id}/view`;
-
-const groups: { id: string; title: string; items: Item[] }[] = [
-  { id: 'hackathons', title: 'Hackathons', items: [
-    { name: 'Smart India Hackathon 2025 (Hardware)', when: 'Dec 2025', result: 'Joint Winner', team: 'Kaver S A, Anagha N G, Harshith M, Koushik Gowda S M, Usha S Gowda' },
-    { name: 'Hacxerve 2.0 Hackathon, Best Idea', when: 'Sep 2025', result: 'Winner', team: 'Ashritha H A' },
-    { name: 'Hacksprint 2025, PESM', when: 'May 2025', result: 'Second place', team: 'Sinchana R, Varshini B, Spoorthi', cert: d('12o5Wj13pPc71atiUEj5AFIPc39seGXb0') },
-    { name: 'MRIOTHON 2025', when: 'Apr 2025', result: 'Participated', team: 'Sinchana R, Varshini B, Sahana', cert: d('1yPfe3b5sBbZFBhHW7pKj4JwLdshSI20A') },
-    { name: "Hacxerve '24 Hackathon, Best Idea", when: 'Feb 2025', result: 'Winner', team: 'Darshan S, Praveen M S, Koushik', cert: d('13Opn-h9wf1vIzu2VSXemPoPAycxOXr48') },
-    { name: 'Smart India Hackathon 2024 (Hardware)', when: 'Dec 2024', result: 'Finalist', team: 'Kaver S A, Anagha N G, Praveen M S, Abhinava S, Ashritha H A', cert: d('1KJcTUQlHD8d5FjzTdwDRIG9hWONVW_Xo') },
-    { name: 'Hack Kshetra 2024', when: 'Oct 2024', result: 'Winner', team: 'Kaver S A, Anagha N G', cert: d('1IbtZ7twTfssuRd2kJypIMAyP4qhAW4M3') },
-    { name: 'Create-a-thon 2024', when: 'Feb 2024', result: 'Participated', team: 'Kaver, Pavan, Darshan', cert: d('1p3BMaPU64Wrprwo6wymh7AIxsMWSShQV') },
-    { name: 'Infothon 2.0 Hackathon', when: 'Jan 2024', result: 'Winner', team: 'Kaver S A, Pavan Athreya, Darshan S', cert: d('159T633gF9dEAcUQWcUgZ_RQ7GSYbNUof') },
-    { name: 'Girl Geek 2023 Hackathon', when: 'Dec 2023', result: 'Winner', team: 'Ashritha H A, Disha C, Disha D', cert: d('1gqISZXpk9lgNIO73e4RJfgnQrBJgW3Fr') },
-    { name: 'IEEE Runtime 24-hour Hackathon', when: 'Aug 2023', result: 'Third place', team: 'Kaver S A, Pavan Athreya, Darshan S, Monish Yadav, Dhanush N', cert: d('1KcsNQ5mfF55qpOFGxv3PgwQM_ox440aa') },
-    { name: 'Hack-n-Lead Hackathon', when: 'Jun 2023', result: 'Winner', team: 'Mayur V, Manjunath, Nikhil', cert: d('1St3f8RRg101-uI6TevL_4-j2mS7uprCh') },
-  ] },
-  { id: 'entrepreneurship', title: 'Entrepreneurship', items: [
-    { name: 'IIC Regional Meet 2025', when: 'Dec 2025', result: 'Participated' },
-    { name: 'IIT Madras EDD Summit 2025, Enigma', when: 'Mar 2025', result: 'Third place', cert: d('1oew1fRIbnqZU7o7BE6_z2J4zuvIMNsyE') },
-    { name: 'IIT Bombay EUREKA Pitchfest, Semi-final', when: 'Nov 2024', result: 'Participated', team: 'Kaver' },
-    { name: 'EUREKA PitchFest 2024', when: 'Sep 2024', result: 'First place', team: 'Kaver S A', cert: d('1-OzjyJPy2NCnLz8l6m0JAOiD-JdEq8DL') },
-    { name: 'The Entrepreneurial Ascent 2024', when: 'Jun 2024', result: 'Runner-up', team: 'Kaver S A', cert: d('1cMC1FZhol9EwKO98rvmNaMskdd2Kj_zR') },
-    { name: 'TiE U Pitchfest 2024', when: 'Apr 2024', result: 'Finalist', cert: d('1N_WC7pqYxlM4FN0bzyWML36g8KFKrbCt') },
-  ] },
-  { id: 'ideas', title: 'Idea competitions', items: [
-    { name: 'Idea Generation, IIC VVCE', when: 'Apr 2025', result: 'First place', team: 'Darshan S', cert: d('1iPYA0upiS2O3W7yy1CEnLrXRpFfGPbot') },
-    { name: 'Idea Generation, IIC VVCE', when: 'Nov 2024', result: 'First place', team: 'Deekshith K M', cert: d('1ICyQxSFSQZw-JJBKjNVXUAjb_Ie0ZUiO') },
-    { name: 'Idea Generation, IIC VVCE', when: 'Jul 2024', result: 'First place', cert: d('1V6RN7pC0a1hP2TYoZOLnOONw74TgNLP7') },
-    { name: 'Idea Generation, IIC VVCE', when: 'Nov 2023', result: 'Second place', cert: d('1l4_tKMinoOcR12iIjP2DtCargGvj7sbp') },
-    { name: 'Susthiraa Bamboo Idea Generation', when: 'Sep 2023', result: 'First place', cert: d('1lx5dMPCfePJaWJiJ488vzFbNiwfhEK-O') },
-    { name: 'ISHRAE Idea Generation', when: 'Jun 2023', result: 'First place', team: 'Chethan V', cert: d('1PyTCeHkCt6Kn_W8vrC3uxyo2jkmWhDGh') },
-    { name: 'Idea Generation, IIC VVCE', when: 'Dec 2022', result: 'Third place', team: 'Pavan Athreya', cert: d('1LzDBBehpcCbaitod7oDhpRogasRT0rmR') },
-  ] },
-  { id: 'projects', title: 'Projects & tech contests', items: [
-    { name: 'Mini Project, IIC VVCE', when: 'Apr 2025', result: 'First place', team: 'Koushik Gowda', cert: d('145rYQKAJ1FFne6_if9-YHh_19f7qrM8n') },
-    { name: 'DRONEACHARYA 2.0, Best Innovation', when: 'Apr 2025', result: 'Winner', team: 'Kaver S A, Vedanth M S, Praveen M S', cert: d('1qmIef1krOC06bljhSvtLZsltVy0T8VnC') },
-    { name: 'IROCU 2025 Drone Building (ISRO)', when: 'Jan – Apr 2025', result: 'Participated', team: 'Kaver S A, Vedanth M S, Praveen M S, Skanda N, Chinmay, Sundharraj, Punith, Kshitij, Amogh' },
-    { name: 'GSSS Project Expo 2024', when: 'Dec 2024', result: 'First place', team: 'Praveen M S', cert: d('1tWtdrTtFKvbJzvXJXlbLKGoaklZSog_m') },
-    { name: 'Roborikishi', when: 'Dec 2024', result: 'Participated', team: 'Ashritha, Anagha, Abhinava', cert: d('1f-a4VGKoFiAcLxUVq_Mj-0PQYJyP9abp') },
-    { name: 'Mini Project, IIC VVCE', when: 'Nov 2024', result: 'First place', team: 'Ashritha H A', cert: d('1w1aFaKUHm7icrM5cwvqUPZsUeqaFruZa') },
-    { name: 'KSIT Robo Build Competition', when: 'Nov 2024', result: 'Participated', team: 'Kaver, Anagha, Abhinava', cert: d('1ivbT7Rj-2WUNMnAU25dvlAPTJW_O0uAH') },
-    { name: 'GSSS Mini Project Expo', when: 'Jul 2024', result: 'Second place', team: 'Kaver S A', cert: d('1VgLofFpAMiWfvM0sndPm8nVSmrq-7s4O') },
-    { name: 'Tech X Robo Race', when: 'Jul 2024', result: 'Second place', team: 'Kaver S A, Anagha N G, Kshitsh', cert: d('1tMRjyS074MXUBWDK8J7vWylAagUpTgA5') },
-    { name: 'Tech X Line Follower', when: 'Jul 2024', result: 'First place', team: 'Kaver S A, Anagha N G, Kshitsh', cert: d('17yGm3DFvoOnvtHRCRznkWoxhvDpfcNtg') },
-    { name: 'Tech X Protoverse', when: 'Jul 2024', result: 'Participated', team: 'Kaver, Anagha, Kshitsh', cert: d('1xnqw5BZldiIHxhm1kA9r7LnDMMh5vOhl') },
-    { name: 'Tech X UI Design', when: 'Jul 2024', result: 'Participated', team: 'Kaver, Anagha, Kshitsh', cert: d('1b3vwNCYnRXu_bi8GiqW4kIwZ0kz_yXYJ') },
-    { name: 'Rocketry Quiz', when: 'Jun 2024', result: 'First place', cert: d('186wIHABGMp66995rFaAP_G97DnZXV5XX') },
-    { name: 'JVTM Project Expo', when: 'Feb 2024', result: 'Third place', team: 'Darshan S', cert: d('1zI3rciJXCkHMoUpGSWGeyqpfcDx9zYwf') },
-    { name: 'IUCEE IASF 2024', when: 'Jan 2024', result: 'Winner', team: 'Aapti Poonacha, Chethan V', cert: d('1MgaohHEUC9UexrHH-0WiF5MlKzLt6Vp3') },
-    { name: 'Vaidyuthak, NIE', when: 'Dec 2023', result: 'Participated', team: 'Kaver', cert: d('11rivFGc9NwAlSZxQwzxeqrSFEGXRE8E7') },
-    { name: 'Application of Mathematics presentation', when: 'Dec 2023', result: 'Third place', team: 'Darshan S', cert: d('1py3ULlfEvFmR3gUk7-I1UHu9XfLbGQLf') },
-    { name: 'Mini Project, IIC VVCE', when: 'Nov 2023', result: 'First place', team: 'Kaver S A', cert: d('1-JWxyKG71k71la-Cu5dDOCVMTBmGAtay') },
-    { name: 'ISHRAE Thermo Charades', when: 'Jun 2023', result: 'Second place', team: 'Chethan V, Dhanush N', cert: d('1QJlihO1ZXpJvU9W4JxeHiIFbtJSw5s75') },
-    { name: 'IEEE Components Recognition Competition', when: 'Feb 2023', result: 'Second place', cert: d('1tyIl5y38dQI1XDv7v29SK9xZqYqU1yHu') },
-    { name: 'Math Application Competition', when: 'Jan 2023', result: 'Participated', cert: d('1yQpdj9Zy-euloQFjRbCVjoWdGcuGOOnt') },
-  ] },
-  { id: 'workshops', title: 'Workshops & recognition', items: [
-    { name: 'PCB Etching Workshop', when: 'Mar 2026', result: 'Conducted' },
-    { name: 'IoT & ESP Workshop', when: 'Oct 2025', result: 'Conducted' },
-    { name: 'Symbiot 2025', when: 'May 2025', result: 'Conducted' },
-    { name: 'Idea to Enterprise (E-Week 2025)', when: 'Mar 2025', result: 'Conducted', cert: d('1jXq5rcW6yT_qWrQwoAyQ11MJ9RH28wcZ') },
-    { name: 'Best Achiever Award 2024–25', when: '2024–25', result: 'Winner', cert: d('1RHs06Ac6OnklRfhrxl__j-yJf8dnLToT') },
-    { name: 'IEEE Student Congress PCB Workshop', when: 'Jul 2024', result: 'Conducted', team: 'Kaver S A' },
-    { name: 'Symbiot 2024', when: 'May 2024', result: 'Conducted' },
-    { name: 'Pragyatha ’23 PCB Workshop', when: 'Dec 2023', result: 'Attended', cert: d('1WSoqR4ZTrFp2-amjv3MYga40mFPHI5qC') },
-    { name: 'VIT Chennai UAV Workshop, Best Attendee', when: 'Jun 2023', result: 'Winner', cert: d('15S0P-zZocCTvloGG1LzxZ41aurpbMwkJ') },
-  ] },
-];
+// Entries live in src/content/achievements (edited in Pages CMS). Newest first here; shown best result first (stable sort keeps date order within a tier).
+const entries = (await getCollection('achievements')).map((e) => e.data).sort((a, b) => +b.date - +a.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const items = entries.map((e) => ({ ...e, when: e.dateText || fmt(e.date), cert: e.certificate }));
+type Item = (typeof items)[number];
+const groups = [
+  { id: 'hackathons', title: 'Hackathons' },
+  { id: 'entrepreneurship', title: 'Entrepreneurship' },
+  { id: 'ideas', title: 'Idea competitions' },
+  { id: 'projects', title: 'Projects & tech contests' },
+  { id: 'workshops', title: 'Workshops & recognition' },
+].map((g) => ({ ...g, items: items.filter((i) => i.category === g.id) })).filter((g) => g.items.length);
 
 const isWin = (r: string) => !/Participated|Attended|Conducted|Lead/.test(r);
 // result -> tier; tiers are listed in display order
@@ -85,7 +27,7 @@ const all = groups.flatMap((g) => g.items);
 const stats = [
   [all.length, 'events'],
   [all.filter((i) => isWin(i.result) && i.result !== 'Finalist').length, 'wins & podiums'],
-  [groups[0].items.filter((i) => isWin(i.result)).length, 'hackathon wins & placings'],
+  [all.filter((i) => i.category === 'hackathons' && isWin(i.result)).length, 'hackathon wins & placings'],
   [all.filter((i) => i.result === 'Conducted').length, 'workshops & events run'],
 ] as const;
 const jsonLd = [{
@@ -179,7 +121,7 @@ const jsonLd = [{
               </div>
               <span class:list={['ach__result', isWin(i.result) && 'is-win']}>{i.result}</span>
               {i.cert
-                ? <a class="ach__cert" href={i.cert} target="_blank" rel="noopener" aria-label={`Certificate: ${i.name} (opens Google Drive)`}>Certificate ↗</a>
+                ? <a class="ach__cert" href={i.cert} target="_blank" rel="noopener" aria-label={`Certificate: ${i.name} (opens in a new tab)`}>Certificate ↗</a>
                 : <span class="ach__cert" aria-hidden="true"></span>}
             </li>
           ))}

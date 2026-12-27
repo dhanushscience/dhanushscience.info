@@ -77,4 +77,24 @@ html[data-theme="dark"] .icon-moon { opacity: 1; transform: none; }
   .bfoot__social a { grid-template-columns: 9em auto; font-size: 18px; }
   .bfoot__social li + li { margin-top: 12px; }
 }
-}
+
+/* long-form text from the CMS: blog posts and project pages */
+.prose { line-height: 1.7; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.2em; }
+.prose h2 { font: 600 clamp(24px, 2.083vw, calc(30 * var(--u))) / 1.25 var(--font-display); margin-top: 2em; }
+.prose h3 { font: 600 20px/1.3 var(--font-display); margin-top: 1.8em; }
+.prose a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose strong { font-weight: 600; }
+.prose img { margin: 1.8em auto; border-radius: 10px; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: .5em; }
+.prose li::marker { color: var(--accent); }
+.prose blockquote { background: var(--card); padding: 22px clamp(18px, 3vw, 30px); }
+.prose blockquote > * + * { margin-top: .8em; }
+.prose code { font-size: .88em; background: var(--card); padding: .15em .4em; }
+.prose pre { background: var(--card); padding: 20px; overflow-x: auto; font-size: 15px; }
+.prose pre code { background: none; padding: 0; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { border: 1px solid var(--accent-30); padding: 8px 12px; text-align: left; }
+.prose hr { border: 0; border-top: 1px solid var(--accent-30); margin-block: 2.4em; }

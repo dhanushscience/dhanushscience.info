@@ -32,13 +32,13 @@
 {"@type":"ProfilePage","@id":"https://dhanushscience.info/#profile","url":"https://dhanushscience.info/","name":"Dhanush Science","mainEntity":{"@id":"https://dhanushscience.info/#person"},"isPartOf":{"@id":"https://dhanushscience.info/#site"}},
 {"@type":"ItemList","@id":"https://dhanushscience.info/#projects","name":"Projects by Dhanush Science","itemListElement":[
 {"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"OASIS","url":"https://dhanushscience.github.io/PROJECT-OASIS/","description":"A wireless three-button pad and offline Windows app. Hold to dictate or trigger commands locally, with context-aware buttons that adapt to your active window.","creator":{"@id":"https://dhanushscience.info/#person"}}},
-{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"SPECTRA","url":"https://dhanushscience.info/#project","description":"Static test rig for solid-propellant rocket motors with automated countdown ignition, thrust measurement, and data logging.","creator":{"@id":"https://dhanushscience.info/#person"}}},
-{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"PERCEPT","url":"https://dhanushscience.info/#project","description":"Non-contact thermal imaging and mathematical modelling estimate intraocular pressure for rapid, painless glaucoma screening.","creator":{"@id":"https://dhanushscience.info/#person"}}},
-{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"PASSVAULT","url":"https://dhanushscience.info/#project","description":"Offline hardware credential key with biometric fingerprint authentication that auto-types your logins.","creator":{"@id":"https://dhanushscience.info/#person"}}},
-{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"SYNAPSE","url":"https://dhanushscience.info/#project","description":"Low-cost, switch-controlled tendon actuation restores grasp, release, and daily hand function for paralysis patients.","creator":{"@id":"https://dhanushscience.info/#person"}}},
-{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"LANE","url":"https://dhanushscience.info/#project","description":"Image processing and LiDAR system analyzing speed, distance, time, and road rules to guide safe heavy vehicle overtaking.","creator":{"@id":"https://dhanushscience.info/#person"}}},
-{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"JIVA","url":"https://dhanushscience.info/#project","description":"Battery-free CPR guide device with real-time compression depth and BPM feedback, and hospital dispatch telemetry.","creator":{"@id":"https://dhanushscience.info/#person"}}},
-{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"EXPLORE: open-source work on GitHub","url":"https://github.com/dhanushscience","description":"Firmware sandboxes, low-level microcode, experimental schematics, and source repos are published openly.","creator":{"@id":"https://dhanushscience.info/#person"}}}
+{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"SPECTRA","url":"https://dhanushscience.info/projects/spectra/","description":"Static test rig for solid-propellant rocket motors with automated countdown ignition, thrust measurement, and data logging.","creator":{"@id":"https://dhanushscience.info/#person"}}},
+{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"PERCEPT","url":"https://dhanushscience.info/projects/percept/","description":"Non-contact thermal imaging and mathematical modelling estimate intraocular pressure for rapid, painless glaucoma screening.","creator":{"@id":"https://dhanushscience.info/#person"}}},
+{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"PASSVAULT","url":"https://dhanushscience.info/projects/passvault/","description":"Offline hardware credential key with biometric fingerprint authentication that auto-types your logins.","creator":{"@id":"https://dhanushscience.info/#person"}}},
+{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"SYNAPSE","url":"https://dhanushscience.info/projects/synapse/","description":"Low-cost, switch-controlled tendon actuation restores grasp, release, and daily hand function for paralysis patients.","creator":{"@id":"https://dhanushscience.info/#person"}}},
+{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"LANE","url":"https://dhanushscience.info/projects/lane/","description":"Image processing and LiDAR system analyzing speed, distance, time, and road rules to guide safe heavy vehicle overtaking.","creator":{"@id":"https://dhanushscience.info/#person"}}},
+{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"JIVA","url":"https://dhanushscience.info/projects/jiva/","description":"Battery-free CPR guide device with real-time compression depth and BPM feedback, and hospital dispatch telemetry.","creator":{"@id":"https://dhanushscience.info/#person"}}},
+{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"EXPLORE: all projects","url":"https://dhanushscience.info/projects/","description":"Firmware sandboxes, low-level microcode, experimental schematics, and source repos are published openly.","creator":{"@id":"https://dhanushscience.info/#person"}}}
 ]}
 ]}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -423,41 +423,48 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentEle
           <a class="btn btn--accent" href="https://dhanushscience.github.io/PROJECT-OASIS/" target="_blank" rel="noopener" data-cursor="Open">Try the beta <svg class="icon-arrow" width="26" height="11" viewBox="0 0 25.5438 11.0459" fill="currentColor" aria-hidden="true"><path d="M0 5.52297V6.27297H24.7938V5.52297V4.77297H0V5.52297ZM25.3241 6.0533C25.617 5.76041 25.617 5.28553 25.3241 4.99264L20.5511 0.21967C20.2582 -0.0732231 19.7834 -0.0732231 19.4905 0.21967C19.1976 0.512564 19.1976 0.987437 19.4905 1.28033L23.7331 5.52297L19.4905 9.76561C19.1976 10.0585 19.1976 10.5334 19.4905 10.8263C19.7834 11.1192 20.2582 11.1192 20.5511 10.8263L25.3241 6.0533Z"/></svg></a>
         </div>
         <img class="oasis__device" src="/img/oasis-device.webp" srcset="/img/oasis-device.webp 1x, /img/oasis-device@2x.webp 2x" width="232" height="387" alt="The OASIS three-button pad" loading="lazy" decoding="async">
+        <a class="card__link" href="/projects/oasis/" data-cursor="Open"><span class="visually-hidden">OASIS project page</span></a>
       </article>
       <article class="card spectra" data-reveal-item>
         <h3 class="card__title">SPECTRA</h3>
         <p class="card__text">Static test rig for solid-propellant rocket motors with automated countdown ignition, thrust measurement, and data logging.</p>
         <img class="card__art" src="/img/projects/spectra.webp" width="367" height="604" alt="" loading="lazy" decoding="async">
+        <a class="card__link" href="/projects/spectra/" data-cursor="Open"><span class="visually-hidden">SPECTRA project page</span></a>
       </article>
       <article class="card" data-reveal-item>
         <h3 class="card__title">PERCEPT</h3>
         <p class="card__text">Non-contact thermal imaging and mathematical modelling estimate intraocular pressure for rapid, painless glaucoma screening.</p>
         <img class="card__art" src="/img/projects/percept.webp" width="568" height="208" alt="" loading="lazy" decoding="async">
+        <a class="card__link" href="/projects/percept/" data-cursor="Open"><span class="visually-hidden">PERCEPT project page</span></a>
       </article>
       <article class="card" data-reveal-item>
         <h3 class="card__title">PASSVAULT</h3>
         <p class="card__text">Offline hardware credential key with biometric fingerprint authentication that auto-types your logins.</p>
         <img class="card__art" src="/img/projects/passvault.webp" width="636" height="191" alt="" loading="lazy" decoding="async">
+        <a class="card__link" href="/projects/passvault/" data-cursor="Open"><span class="visually-hidden">PASSVAULT project page</span></a>
       </article>
       <article class="card" data-reveal-item>
         <h3 class="card__title">SYNAPSE</h3>
         <p class="card__text">Low-cost, switch-controlled tendon actuation restores grasp, release, and daily hand function for paralysis patients.</p>
         <img class="card__art" src="/img/projects/synapse.webp" width="558" height="275" alt="" loading="lazy" decoding="async">
+        <a class="card__link" href="/projects/synapse/" data-cursor="Open"><span class="visually-hidden">SYNAPSE project page</span></a>
       </article>
       <article class="card" data-reveal-item>
         <h3 class="card__title">LANE</h3>
         <p class="card__text">Image processing and LiDAR system analyzing speed, distance, time, and road rules to guide safe heavy vehicle overtaking.</p>
         <img class="card__art" src="/img/projects/lane.webp" width="412" height="334" alt="" loading="lazy" decoding="async">
+        <a class="card__link" href="/projects/lane/" data-cursor="Open"><span class="visually-hidden">LANE project page</span></a>
       </article>
       <article class="card" data-reveal-item>
         <h3 class="card__title">JIVA</h3>
         <p class="card__text">Battery-free CPR guide device with real-time compression depth and BPM feedback, and hospital dispatch telemetry.</p>
         <img class="card__art" src="/img/projects/jiva.webp" width="358" height="261" alt="" loading="lazy" decoding="async">
+        <a class="card__link" href="/projects/jiva/" data-cursor="Open"><span class="visually-hidden">JIVA project page</span></a>
       </article>
       <article class="card card--invert" data-reveal-item>
         <h3 class="card__title">EXPLORE</h3>
         <p class="card__text">Firmware sandboxes, low-level microcode, experimental schematics, and source repos are published openly.</p>
-        <a class="gh gh--line" href="https://github.com/dhanushscience" target="_blank" rel="noopener" data-cursor="Open">GITHUB.COM/DHANUSHSCIENCE</a>
+        <a class="gh gh--line" href="/projects/" data-cursor="Open">ALL PROJECTS</a>
         <a class="gh" href="/achievements/" data-cursor="Open">ACHIEVEMENTS</a>
       </article>
     </div>

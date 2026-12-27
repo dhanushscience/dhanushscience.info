@@ -10,7 +10,7 @@ Personal portfolio for Dhanush Science. One page: an existing scroll-driven intr
 - Commit/push only when the user asks.
 
 ## Stack (keep it this way unless the user says otherwise)
-- Astro project, but **the home page is a static file: `public/index.html`** (intro + new main page). Plain HTML/CSS/vanilla JS, no framework inside it. Astro only builds the blog (`src/pages/blog`, posts in `src/content/blog`, edited via Pages CMS `.pages.yml`), RSS, sitemap, 404.
+- Astro project, but **the home page is a static file: `public/index.html`** (intro + new main page). Plain HTML/CSS/vanilla JS, no framework inside it. Astro only builds the blog, projects and achievements pages (`src/pages`, content in `src/content/{blog,projects,achievements}`, edited via Pages CMS `.pages.yml`), RSS, sitemap, 404.
 - Run locally: `npm ci` once, then `npx astro dev` → http://localhost:4321/. Check `npx astro build` passes before any commit.
 - Files in `public/` are served from the site root: `public/img/a.webp` → `/img/a.webp`. Always use root-absolute paths (`/img/…`, `/fonts/…`) in `public/index.html`.
 - Don't touch `public/CNAME`, the deploy workflow, or blog files unless asked. Nav `BLOG` → `/blog/`.
