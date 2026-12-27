@@ -25,7 +25,7 @@
   font-weight: 600; font-size: var(--fs-small); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .gh:active { transform: scale(0.98); }
-/* EXPLORE holds two buttons (GitHub + Achievements): in flow at the card bottom so narrow 3-column widths grow the row instead of overlapping the text */
+/* EXPLORE holds two buttons (All projects + Achievements): in flow at the card bottom so narrow 3-column widths grow the row instead of overlapping the text */
 .card--invert { display: flex; flex-direction: column; padding-bottom: calc(28 * var(--u)); }
 .card--invert .gh { position: relative; left: auto; bottom: auto; flex: none; margin: auto 0 0 calc(-7 * var(--u)); max-width: calc(100% + 7 * var(--u)); }
 .card--invert .gh + .gh { margin-top: calc(8 * var(--u)); }
@@ -36,6 +36,10 @@
 @media (hover: hover) and (pointer: fine) {
   :root .gh--line:is(:hover, :focus-visible) { background: transparent; color: var(--invert-bg); }
 }
+
+/* whole card opens the project page; OASIS keeps its own buttons above the link */
+.card__link { position: absolute; inset: 0; z-index: 3; }
+.oasis__actions { z-index: 4; }
 
 /* product drawings: light-grey line art placed per the Figma layout, title/text sit above */
 .card__art { position: absolute; height: auto; z-index: 0; pointer-events: none; transition: transform var(--dur-base) var(--ease-out); }
@@ -112,6 +116,6 @@ img[src$="jiva.webp"].card__art { width: calc(179 * var(--u)); right: calc(54 * 
   .oasis { height: auto; margin-top: 70px; padding: 32px 24px; }
   .oasis__device { width: 140px; right: 20px; top: -50px; }
   .oasis .card__text { margin-top: 104px; }
-  .oasis__actions { position: static; flex-direction: column; margin-top: 28px; gap: 12px; }
+  .oasis__actions { position: relative; inset: auto; flex-direction: column; margin-top: 28px; gap: 12px; }
   .oasis__actions .btn, .oasis__actions .btn--solid, .oasis__actions .btn--accent { width: 100%; height: 56px; }
 }

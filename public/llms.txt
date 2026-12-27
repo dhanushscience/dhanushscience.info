@@ -7,16 +7,17 @@ Dhanush S., known online as Dhanush Science, builds embedded systems, voice AI a
 
 ## What has he built?
 - [OASIS](https://dhanushscience.github.io/PROJECT-OASIS/): a wireless three-button pad and offline Windows app. Hold to dictate or trigger commands locally, with context-aware buttons that adapt to your active window.
-- SPECTRA: static test rig for solid-propellant rocket motors with automated countdown ignition, thrust measurement, and data logging.
-- PERCEPT: non-contact thermal imaging and mathematical modelling estimate intraocular pressure for rapid, painless glaucoma screening.
-- PASSVAULT: offline hardware credential key with biometric fingerprint authentication that auto-types your logins.
-- SYNAPSE: low-cost, switch-controlled tendon actuation restores grasp, release, and daily hand function for paralysis patients.
-- LANE: image processing and LiDAR system analyzing speed, distance, time, and road rules to guide safe heavy vehicle overtaking.
-- JIVA: battery-free CPR guide device with real-time compression depth and BPM feedback, and hospital dispatch telemetry.
+- [SPECTRA](https://dhanushscience.info/projects/spectra/): static test rig for solid-propellant rocket motors with automated countdown ignition, thrust measurement, and data logging.
+- [PERCEPT](https://dhanushscience.info/projects/percept/): non-contact thermal imaging and mathematical modelling estimate intraocular pressure for rapid, painless glaucoma screening.
+- [PASSVAULT](https://dhanushscience.info/projects/passvault/): offline hardware credential key with biometric fingerprint authentication that auto-types your logins.
+- [SYNAPSE](https://dhanushscience.info/projects/synapse/): low-cost, switch-controlled tendon actuation restores grasp, release, and daily hand function for paralysis patients.
+- [LANE](https://dhanushscience.info/projects/lane/): image processing and LiDAR system analyzing speed, distance, time, and road rules to guide safe heavy vehicle overtaking.
+- [JIVA](https://dhanushscience.info/projects/jiva/): battery-free CPR guide device with real-time compression depth and BPM feedback, and hospital dispatch telemetry.
 - [Open-source work on GitHub](https://github.com/dhanushscience): firmware sandboxes, low-level microcode, experimental schematics, and source repos.
 
 ## Site
 - [Home](https://dhanushscience.info/): intro, projects (#project), about (#about), people who shaped him (#people), start a conversation (#conversation).
+- [Projects](https://dhanushscience.info/projects/): every project, split into hardware and software, with the problem it solves and links.
 - [Achievements](https://dhanushscience.info/achievements/): hackathons, idea competitions, pitchfests, project expos and workshops since 2022, with certificates.
 - [Logbook](https://dhanushscience.info/blog/): writing on what he is learning, building, breaking and questioning.
 - [RSS feed](https://dhanushscience.info/rss.xml)

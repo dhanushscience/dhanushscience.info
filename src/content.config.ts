@@ -21,4 +21,34 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const isLink = (u?: string | null) => /^https?:\/\/\S+$/.test(u ?? '');
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    type: z.array(z.enum(['hardware', 'software'])).min(1),
+    problem: z.string().nullish(),
+    image, // e.g. /img/projects/percept.webp
+    links: z.array(z.object({ label: z.string().nullish(), url: z.string().nullish() })).nullish()
+      .transform((l) => (l ?? []).filter((x) => x.label && isLink(x.url)) as { label: string; url: string }[]),
+    order: z.number().nullish(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const achievements = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/achievements' }),
+  schema: z.object({
+    name: z.string(),
+    category: z.enum(['hackathons', 'entrepreneurship', 'ideas', 'projects', 'workshops']),
+    date: z.coerce.date(),
+    dateText: z.string().nullish(), // shown instead of "Dec 2025"
+    result: z.string(),
+    team: z.string().nullish(),
+    certificate: z.string().nullish().transform((u) => (isLink(u) ? u! : undefined)),
+  }),
+});
+
+export const collections = { blog, projects, achievements };

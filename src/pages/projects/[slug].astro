@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Themed from '../../components/Themed.astro';
+import { clip, themeImages, uploaded } from '../../themed';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => !p.data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, type, problem, links } = project.data;
+const image = uploaded(project.data.image);
+const details = themeImages(project.rendered?.html ?? '').trim();
+const url = `https://dhanushscience.info/projects/${project.id}/`;
+const names = { hardware: 'Hardware', software: 'Software' };
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'CreativeWork', name: title, description: summary, url, creator: { '@type': 'Person', name: 'Dhanush S.', url: 'https://dhanushscience.info/' } },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dhanushscience.info/' },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://dhanushscience.info/projects/' },
+      { '@type': 'ListItem', position: 3, name: title, item: url },
+    ],
+  },
+];
+---
+<Base title={`${title} | Dhanush Science`} description={summary} shareTitle={title} shareDescription={clip(summary)} jsonLd={jsonLd}>
+  <article class="project" id="top">
+    <a class="back" href="/projects/"><span aria-hidden="true">←</span> All projects</a>
+    <h1>{title}</h1>
+    <p class="type">{type.map((t) => names[t]).join(' + ')}</p>
+    <p class="summary">{summary}</p>
+    {links.length > 0 && (
+      <ul class="links">
+        {links.map((l) => <li><a class="btn btn--line" href={l.url} target="_blank" rel="noopener">{l.label} <span aria-hidden="true">↗</span></a></li>)}
+      </ul>
+    )}
+    {image && <div class="shot"><Themed light={image} alt={title} width={1600} height={1000} /></div>}
+    {problem && <section class="problem"><h2>The problem it solves</h2><p>{problem}</p></section>}
+    {details && <div class="prose" set:html={details} />}
+  </article>
+</Base>
+
+<style>
+  .project { max-width: calc(68ch + 2 * var(--gutter)); margin-inline: auto; padding: calc(72 * var(--u)) var(--gutter) calc(96 * var(--u)); font-size: var(--fs-body); }
+  .back { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; font-weight: 500; font-size: 16px; transition: color var(--dur-fast) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .back:hover { color: var(--accent); } }
+  h1 { margin-top: 8px; font: 600 clamp(32px, 3.333vw, calc(48 * var(--u))) / 1.15 var(--font-display); overflow-wrap: anywhere; }
+  .type { margin-top: 12px; font-weight: 500; font-size: 15px; color: var(--accent); }
+  .summary { margin-top: 20px; line-height: 1.6; }
+  .links { list-style: none; padding: 0; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .links a { min-height: 48px; padding: 8px 20px; font-size: var(--fs-small); white-space: normal; }
+  .shot { margin-top: 40px; padding: calc(32 * var(--u)); background: var(--card); }
+  .shot :global(img) { width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+  .problem { margin-top: 48px; }
+  .problem h2 { font: 600 clamp(24px, 2.083vw, calc(30 * var(--u))) / 1.25 var(--font-display); }
+  .problem p { margin-top: 1em; line-height: 1.7; white-space: pre-line; overflow-wrap: break-word; }
+  .prose { margin-top: 48px; }
+  @media (max-width: 768px) { .project { padding-block: 24px 64px; } }
+</style>

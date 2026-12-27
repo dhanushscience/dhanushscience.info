@@ -11,6 +11,12 @@ media:
     output: /audio
     extensions: [mp3, m4a]
     rename: safe
+  - name: projects
+    label: Project images
+    input: public/img/projects
+    output: /img/projects
+    extensions: [png, jpg, jpeg, webp, gif]
+    rename: safe
 content:
   - name: blog
     label: Blog posts
@@ -85,4 +91,87 @@ content:
           The final paragraph lands the idea and echoes the title's question.
 
           **The reader question goes here, as the very last line?**
-
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, type, order]
+      primary: title
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: Project title, type: string, required: true }
+      - { name: summary, label: "Short description (card + Google result, aim for 120-155 characters)", type: text, required: true }
+      - name: type
+        label: "Section (pick both if it is hardware and software)"
+        type: select
+        required: true
+        options:
+          multiple: true
+          min: 1
+          values:
+            - { value: hardware, label: Hardware }
+            - { value: software, label: Software }
+      - { name: problem, label: "What problem does it solve? (empty = hidden)", type: text }
+      - { name: image, label: "Image (shown whole, never cropped; for dark mode also upload photo-dark.png next to photo.png)", type: image, options: { media: projects } }
+      - name: links
+        label: "Links (GitHub, demo, website...; empty = no buttons)"
+        type: object
+        list:
+          collapsible:
+            summary: "{label}"
+        fields:
+          - { name: label, label: "Button text (e.g. View on GitHub)", type: string, required: true }
+          - name: url
+            label: Web address
+            type: string
+            required: true
+            pattern: { regex: "^https?://\\S+$", message: "Paste the full address, starting with https://" }
+      - { name: order, label: "Position in the list (1 = first, empty = last)", type: number }
+      - { name: draft, label: Draft (hide from the site), type: boolean, default: false }
+      - { name: body, label: "Details (how it works, specs, status; use Heading 2 for sections)", type: rich-text, options: { media: projects } }
+  - name: achievements
+    label: Achievements
+    type: collection
+    path: src/content/achievements
+    filename: "{fields.date}-{primary}.json"
+    format: json
+    view:
+      fields: [name, category, result, date]
+      primary: name
+      sort: [date, name]
+      search: [name, team, result]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: name, label: Event or award, type: string, required: true }
+      - name: category
+        label: Section
+        type: select
+        required: true
+        options:
+          values: # same ids as src/content.config.ts
+            - { value: hackathons, label: Hackathons }
+            - { value: entrepreneurship, label: Entrepreneurship }
+            - { value: ideas, label: Idea competitions }
+            - { value: projects, label: "Projects & tech contests" }
+            - { value: workshops, label: "Workshops & recognition" }
+      - { name: date, label: "Date (the page shows month and year)", type: date, required: true }
+      - { name: dateText, label: "Date wording (optional, replaces the month and year, e.g. Jan – Apr 2025)", type: string }
+      - name: result
+        label: Result
+        type: select
+        required: true
+        options:
+          values: [Winner, Joint Winner, First place, Second place, Runner-up, Third place, Finalist, Conducted, Attended, Participated]
+      - { name: team, label: "Team mates, separated by commas (optional)", type: string }
+      - name: certificate
+        label: "Certificate link (optional, e.g. a Google Drive share link)"
+        type: string
+        pattern: { regex: "^https?://\\S+$", message: "Paste the full address, starting with https://" }
